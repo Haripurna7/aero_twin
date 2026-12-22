@@ -1,12 +1,42 @@
-
-.venv/
+# Python
 __pycache__/
 *.py[cod]
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# IDE settings
 .vscode/
 .idea/
+
+# Testing and coverage
 .pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
 .ipynb_checkpoints/
+
+# Model checkpoints
 *.pth
 *.pt
 *.ckpt
+
+# Generated plots and temporary outputs
+*.png
+*.jpg
+*.jpeg
+*.csv
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
