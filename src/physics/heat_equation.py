@@ -10,8 +10,8 @@ class HeatEquation:
         k=7.5,
         source=0.0,
         length_scale=0.01,
-        time_scale=10.0,
-        temperature_scale=100.0
+        time_scale=0.1,
+        temperature_scale=100.0,
     ):
         self.rho = rho
         self.cp = cp
@@ -23,49 +23,55 @@ class HeatEquation:
         self.temperature_scale = temperature_scale
 
         self.diffusion = (
-            k * time_scale /
-            (rho * cp * length_scale**2)
+            k * time_scale
+            / (rho * cp * length_scale**2)
         )
 
         self.source_term = (
-            source * time_scale /
-            (rho * cp * temperature_scale)
+            source * time_scale
+            / (rho * cp * temperature_scale)
         )
+
+    @staticmethod
+    def _gradient(output, points):
+        """
+        Calculate gradients safely, including constant functions.
+        """
+        if not output.requires_grad:
+            return torch.zeros_like(points)
+
+        gradient = torch.autograd.grad(
+            outputs=output,
+            inputs=points,
+            grad_outputs=torch.ones_like(output),
+            create_graph=True,
+            allow_unused=True,
+        )[0]
+
+        if gradient is None:
+            return torch.zeros_like(points)
+
+        return gradient
 
     def derivatives(self, model, points):
         points = points.clone().detach().requires_grad_(True)
 
         temperature = model(points)
 
-        grad = torch.autograd.grad(
-            temperature,
-            points,
-            grad_outputs=torch.ones_like(temperature),
-            create_graph=True
-        )[0]
+        grad = self._gradient(temperature, points)
 
         u_x = grad[:, 0:1]
         u_y = grad[:, 1:2]
         u_z = grad[:, 2:3]
         u_t = grad[:, 3:4]
 
-        u_xx = torch.autograd.grad(
-            u_x, points,
-            grad_outputs=torch.ones_like(u_x),
-            create_graph=True
-        )[0][:, 0:1]
+        grad_x = self._gradient(u_x, points)
+        grad_y = self._gradient(u_y, points)
+        grad_z = self._gradient(u_z, points)
 
-        u_yy = torch.autograd.grad(
-            u_y, points,
-            grad_outputs=torch.ones_like(u_y),
-            create_graph=True
-        )[0][:, 1:2]
-
-        u_zz = torch.autograd.grad(
-            u_z, points,
-            grad_outputs=torch.ones_like(u_z),
-            create_graph=True
-        )[0][:, 2:3]
+        u_xx = grad_x[:, 0:1]
+        u_yy = grad_y[:, 1:2]
+        u_zz = grad_z[:, 2:3]
 
         laplacian = u_xx + u_yy + u_zz
 
