@@ -1,0 +1,447 @@
+
+import sys
+import json
+from pathlib import Path
+
+import torch
+import matplotlib.pyplot as plt
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.models.pinn_model import PINN
+from src.physics.heat_equation import HeatEquation
+from src.data.data_generator import generate_analytical_dataset
+from src.data.analytical_solution import analytical_solution
+from src.evaluation.metrics import calculate_metrics
+
+
+RESULTS_DIR = ROOT / "results"
+BASELINE_DIR = RESULTS_DIR / "evaluations" / "baseline"
+EXPERIMENTS_DIR = RESULTS_DIR / "experiments"
+MODELS_DIR = RESULTS_DIR / "models"
+
+OUTPUT_DIR = RESULTS_DIR / "evaluations"
+PLOT_DIR = RESULTS_DIR / "plots"
+
+EVALUATION_SAMPLES = 5000
+EVALUATION_SEED = 2026
+GRID_SIZE = 30
+BOUNDARY_TIMES = [0.0, 0.25, 0.5, 0.75, 1.0]
+
+MODEL_CONFIGS = {
+    "baseline": {
+        "model_path": MODELS_DIR / "baseline" / "pinn_model.pth",
+        "summary_path": BASELINE_DIR / "training_summary.json",
+    },
+    "experiment_A": {
+        "model_path": EXPERIMENTS_DIR / "experiment_A" / "pinn_model.pth",
+        "summary_path": EXPERIMENTS_DIR / "experiment_A" / "experiment_summary.json",
+    },
+    "experiment_B": {
+        "model_path": EXPERIMENTS_DIR / "experiment_B" / "pinn_model.pth",
+        "summary_path": EXPERIMENTS_DIR / "experiment_B" / "experiment_summary.json",
+    },
+}
+
+
+def load_json(path):
+    if not path.exists():
+        raise FileNotFoundError(f"Required file not found: {path}")
+
+    with open(path, "r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+def load_model(model_path, device):
+    if not model_path.exists():
+        raise FileNotFoundError(f"Model checkpoint not found: {model_path}")
+
+    model = PINN().to(device)
+
+    state_dict = torch.load(
+        model_path,
+        map_location=device,
+        weights_only=True,
+    )
+
+    model.load_state_dict(state_dict)
+    model.eval()
+
+    return model
+
+
+
+def create_constraint_points(device):
+    axis = torch.linspace(0.0, 1.0, GRID_SIZE)
+
+    # Initial-condition evaluation: 3D grid
+    X, Y, Z = torch.meshgrid(
+        axis,
+        axis,
+        axis,
+        indexing="ij",
+    )
+
+    initial_points = torch.stack(
+        [
+            X.reshape(-1),
+            Y.reshape(-1),
+            Z.reshape(-1),
+            torch.zeros(GRID_SIZE ** 3),
+        ],
+        dim=1,
+    )
+
+    initial_targets = analytical_solution(
+        initial_points,
+        HeatEquation().diffusion,
+    )
+
+    # Boundary evaluation: proper 2D grids
+    U, V = torch.meshgrid(
+        axis,
+        axis,
+        indexing="ij",
+    )
+
+    zeros = torch.zeros_like(U)
+    ones = torch.ones_like(U)
+
+    boundary_faces = {
+        "x_zero": (zeros, U, V),
+        "x_one": (ones, U, V),
+        "y_zero": (U, zeros, V),
+        "y_one": (U, ones, V),
+        "z_zero": (U, V, zeros),
+        "z_one": (U, V, ones),
+    }
+
+    boundary_points = {}
+
+    for face_name, (x, y, z) in boundary_faces.items():
+        points_at_all_times = []
+
+        for tau in BOUNDARY_TIMES:
+            time_values = torch.full_like(x, tau)
+
+            points = torch.stack(
+                [
+                    x.reshape(-1),
+                    y.reshape(-1),
+                    z.reshape(-1),
+                    time_values.reshape(-1),
+                ],
+                dim=1,
+            )
+
+            points_at_all_times.append(points)
+
+        boundary_points[face_name] = torch.cat(
+            points_at_all_times,
+            dim=0,
+        )
+
+    return (
+        initial_points.to(device),
+        initial_targets.to(device),
+        {
+            name: points.to(device)
+            for name, points in boundary_points.items()
+        },
+    )
+
+    axis = torch.linspace(0.0, 1.0, GRID_SIZE)
+
+    X, Y, Z = torch.meshgrid(
+        axis,
+        axis,
+        axis,
+        indexing="ij",
+    )
+
+    x = X.reshape(-1)
+    y = Y.reshape(-1)
+    z = Z.reshape(-1)
+
+    initial_points = torch.stack(
+        [x, y, z, torch.zeros_like(x)],
+        dim=1,
+    )
+
+    initial_targets = analytical_solution(
+        initial_points,
+        HeatEquation().diffusion,
+    )
+
+    boundary_faces = {
+        "x_zero": lambda t: torch.stack(
+            [torch.zeros_like(x), y, z, t], dim=1
+        ),
+        "x_one": lambda t: torch.stack(
+            [torch.ones_like(x), y, z, t], dim=1
+        ),
+        "y_zero": lambda t: torch.stack(
+            [x, torch.zeros_like(y), z, t], dim=1
+        ),
+        "y_one": lambda t: torch.stack(
+            [x, torch.ones_like(y), z, t], dim=1
+        ),
+        "z_zero": lambda t: torch.stack(
+            [x, y, torch.zeros_like(z), t], dim=1
+        ),
+        "z_one": lambda t: torch.stack(
+            [x, y, torch.ones_like(z), t], dim=1
+        ),
+    }
+
+    boundary_points = {}
+
+    for face_name, create_face in boundary_faces.items():
+        points_at_all_times = []
+
+        for tau in BOUNDARY_TIMES:
+            t = torch.full_like(x, tau)
+            points_at_all_times.append(create_face(t))
+
+        boundary_points[face_name] = torch.cat(
+            points_at_all_times,
+            dim=0,
+        )
+
+    return (
+        initial_points.to(device),
+        initial_targets.to(device),
+        {
+            name: points.to(device)
+            for name, points in boundary_points.items()
+        },
+    )
+
+
+def evaluate_constraints(model, initial_points, initial_targets, boundary_points):
+    with torch.no_grad():
+        initial_predictions = model(initial_points)
+
+    initial_metrics = calculate_metrics(
+        initial_predictions,
+        initial_targets,
+    )
+
+    face_metrics = {}
+    all_boundary_predictions = []
+
+    for face_name, points in boundary_points.items():
+        with torch.no_grad():
+            predictions = model(points)
+
+        targets = torch.zeros_like(predictions)
+
+        face_metrics[face_name] = calculate_metrics(
+            predictions,
+            targets,
+        )
+
+        all_boundary_predictions.append(predictions)
+
+    combined_predictions = torch.cat(
+        all_boundary_predictions,
+        dim=0,
+    )
+
+    combined_targets = torch.zeros_like(combined_predictions)
+
+    combined_boundary_metrics = calculate_metrics(
+        combined_predictions,
+        combined_targets,
+    )
+
+    return {
+        "initial_condition": initial_metrics,
+        "boundary_all_faces_all_times": combined_boundary_metrics,
+        "boundary_per_face_all_times": face_metrics,
+    }
+
+
+def evaluate_model(
+    name,
+    config,
+    evaluation_points,
+    evaluation_targets,
+    constraint_points,
+    device,
+):
+    print(f"\nEvaluating: {name}")
+
+    model = load_model(config["model_path"], device)
+
+    with torch.no_grad():
+        predictions = model(evaluation_points)
+
+    prediction_metrics = calculate_metrics(
+        predictions,
+        evaluation_targets,
+    )
+
+    initial_points, initial_targets, boundary_points = constraint_points
+
+    constraint_metrics = evaluate_constraints(
+        model,
+        initial_points,
+        initial_targets,
+        boundary_points,
+    )
+
+    training_summary = load_json(config["summary_path"])
+
+    if name == "baseline":
+        loss_weights = {
+            "pde": 1.0,
+            "initial": 1.0,
+            "boundary": 1.0,
+        }
+    else:
+        loss_weights = training_summary["loss_weights"]
+
+    result = {
+        "model": name,
+        "epochs": training_summary["epochs"],
+        "dataset_samples": training_summary["dataset_samples"],
+        "training_seed": training_summary["seed"] if name == "baseline"
+        else training_summary["training_seed"],
+        "loss_weights": loss_weights,
+        "training_metrics": {
+            "final_total_loss": training_summary["final_total_loss"],
+            "final_data_loss": training_summary["final_data_loss"],
+            "final_pde_loss": training_summary["final_pde_loss"],
+            "final_initial_loss": training_summary["final_initial_loss"],
+            "final_boundary_loss": training_summary["final_boundary_loss"],
+            "final_validation_loss": training_summary["final_validation_loss"],
+        },
+        "independent_prediction_metrics": prediction_metrics,
+        "constraint_metrics": constraint_metrics,
+    }
+
+    print("MAE:", prediction_metrics["mae"])
+    print("RMSE:", prediction_metrics["rmse"])
+    print("Relative L2:", prediction_metrics["relative_l2_error"])
+
+    return result
+
+
+def generate_plots(results):
+    names = [result["model"] for result in results]
+
+    mae_values = [
+        result["independent_prediction_metrics"]["mae"]
+        for result in results
+    ]
+
+    rmse_values = [
+        result["independent_prediction_metrics"]["rmse"]
+        for result in results
+    ]
+
+    validation_values = [
+        result["training_metrics"]["final_validation_loss"]
+        for result in results
+    ]
+
+    positions = range(len(names))
+    width = 0.35
+
+    plt.figure(figsize=(9, 5))
+    plt.bar(
+        [position - width / 2 for position in positions],
+        mae_values,
+        width,
+        label="MAE",
+    )
+    plt.bar(
+        [position + width / 2 for position in positions],
+        rmse_values,
+        width,
+        label="RMSE",
+    )
+
+    plt.xticks(list(positions), names)
+    plt.ylabel("Error")
+    plt.title("Independent Prediction Error Comparison")
+    plt.legend()
+    plt.grid(axis="y", alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(PLOT_DIR / "model_comparison_mae_rmse.png", dpi=300)
+    plt.close()
+
+    plt.figure(figsize=(9, 5))
+    plt.bar(names, validation_values)
+    plt.ylabel("Validation MSE")
+    plt.title("Validation Loss Comparison")
+    plt.grid(axis="y", alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(PLOT_DIR / "model_comparison_validation_loss.png", dpi=300)
+    plt.close()
+
+
+def main():
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    PLOT_DIR.mkdir(parents=True, exist_ok=True)
+
+    device = torch.device(
+        "cuda" if torch.cuda.is_available() else "cpu"
+    )
+
+    physics = HeatEquation()
+
+    evaluation_points, evaluation_targets = generate_analytical_dataset(
+        n_samples=EVALUATION_SAMPLES,
+        diffusion=physics.diffusion,
+        seed=EVALUATION_SEED,
+    )
+
+    evaluation_points = evaluation_points.to(device)
+    evaluation_targets = evaluation_targets.to(device)
+
+    constraint_points = create_constraint_points(device)
+
+    results = []
+
+    for name, config in MODEL_CONFIGS.items():
+        result = evaluate_model(
+            name=name,
+            config=config,
+            evaluation_points=evaluation_points,
+            evaluation_targets=evaluation_targets,
+            constraint_points=constraint_points,
+            device=device,
+        )
+
+        results.append(result)
+
+    comparison = {
+        "project": "AeroTwin",
+        "evaluation_reference": "Analytical heat-equation solution",
+        "evaluation_samples": EVALUATION_SAMPLES,
+        "evaluation_seed": EVALUATION_SEED,
+        "constraint_grid_size": GRID_SIZE,
+        "boundary_evaluation_times": BOUNDARY_TIMES,
+        "device": str(device),
+        "models": results,
+    }
+
+    output_path = OUTPUT_DIR / "model_comparison.json"
+
+    with open(output_path, "w", encoding="utf-8") as file:
+        json.dump(comparison, file, indent=4, allow_nan=False)
+
+    generate_plots(results)
+
+    print("\n========== MODEL COMPARISON COMPLETED ==========")
+    print("Comparison:", output_path)
+    print("Plots:")
+    print(PLOT_DIR / "model_comparison_mae_rmse.png")
+    print(PLOT_DIR / "model_comparison_validation_loss.png")
+
+
+if __name__ == "__main__":
+    main()
