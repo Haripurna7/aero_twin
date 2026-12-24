@@ -4,14 +4,25 @@ import torch
 from scripts.compare_models import (
     GRID_SIZE,
     BOUNDARY_TIMES,
+    MODEL_CONFIGS,
     create_constraint_points,
     evaluate_constraints,
+    extract_training_metadata,
 )
 
 
 class DummyModel(torch.nn.Module):
     def forward(self, points):
         return points[:, 0:1] + 0.1
+
+
+def test_all_four_models_are_configured():
+    assert set(MODEL_CONFIGS) == {
+        "baseline",
+        "experiment_A",
+        "experiment_B",
+        "experiment_C_adaptive",
+    }
 
 
 def test_initial_grid_has_expected_shape():
@@ -105,3 +116,37 @@ def test_zero_reference_boundary_relative_l2_is_none():
         result["boundary_all_faces_all_times"]["relative_l2_error"]
         is None
     )
+
+
+def test_adaptive_training_metadata_is_extracted():
+    summary = {
+        "training_seed": 42,
+        "configuration": {
+            "lambda_pde": 1.0,
+            "lambda_ic": 1.0,
+            "lambda_bc": 1.0,
+        },
+        "final_training_losses": {
+            "total": 0.02,
+            "data": 0.005,
+            "pde": 0.001,
+            "initial": 0.006,
+            "boundary": 0.008,
+            "validation": 0.006,
+        },
+    }
+
+    weights, seed, metrics = extract_training_metadata(
+        "experiment_C_adaptive",
+        summary,
+    )
+
+    assert weights == {
+        "pde": 1.0,
+        "initial": 1.0,
+        "boundary": 1.0,
+    }
+
+    assert seed == 42
+    assert metrics["final_total_loss"] == 0.02
+    assert metrics["final_validation_loss"] == 0.006

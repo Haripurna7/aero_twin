@@ -42,6 +42,10 @@ MODEL_CONFIGS = {
         "model_path": EXPERIMENTS_DIR / "experiment_B" / "pinn_model.pth",
         "summary_path": EXPERIMENTS_DIR / "experiment_B" / "experiment_summary.json",
     },
+    "experiment_C_adaptive": {
+        "model_path": EXPERIMENTS_DIR / "experiment_C_adaptive" / "pinn_model.pth",
+        "summary_path": EXPERIMENTS_DIR / "experiment_C_adaptive" / "experiment_summary.json",
+    },
 }
 
 
@@ -71,11 +75,9 @@ def load_model(model_path, device):
     return model
 
 
-
 def create_constraint_points(device):
     axis = torch.linspace(0.0, 1.0, GRID_SIZE)
 
-    # Initial-condition evaluation: 3D grid
     X, Y, Z = torch.meshgrid(
         axis,
         axis,
@@ -98,7 +100,6 @@ def create_constraint_points(device):
         HeatEquation().diffusion,
     )
 
-    # Boundary evaluation: proper 2D grids
     U, V = torch.meshgrid(
         axis,
         axis,
@@ -151,75 +152,13 @@ def create_constraint_points(device):
         },
     )
 
-    axis = torch.linspace(0.0, 1.0, GRID_SIZE)
 
-    X, Y, Z = torch.meshgrid(
-        axis,
-        axis,
-        axis,
-        indexing="ij",
-    )
-
-    x = X.reshape(-1)
-    y = Y.reshape(-1)
-    z = Z.reshape(-1)
-
-    initial_points = torch.stack(
-        [x, y, z, torch.zeros_like(x)],
-        dim=1,
-    )
-
-    initial_targets = analytical_solution(
-        initial_points,
-        HeatEquation().diffusion,
-    )
-
-    boundary_faces = {
-        "x_zero": lambda t: torch.stack(
-            [torch.zeros_like(x), y, z, t], dim=1
-        ),
-        "x_one": lambda t: torch.stack(
-            [torch.ones_like(x), y, z, t], dim=1
-        ),
-        "y_zero": lambda t: torch.stack(
-            [x, torch.zeros_like(y), z, t], dim=1
-        ),
-        "y_one": lambda t: torch.stack(
-            [x, torch.ones_like(y), z, t], dim=1
-        ),
-        "z_zero": lambda t: torch.stack(
-            [x, y, torch.zeros_like(z), t], dim=1
-        ),
-        "z_one": lambda t: torch.stack(
-            [x, y, torch.ones_like(z), t], dim=1
-        ),
-    }
-
-    boundary_points = {}
-
-    for face_name, create_face in boundary_faces.items():
-        points_at_all_times = []
-
-        for tau in BOUNDARY_TIMES:
-            t = torch.full_like(x, tau)
-            points_at_all_times.append(create_face(t))
-
-        boundary_points[face_name] = torch.cat(
-            points_at_all_times,
-            dim=0,
-        )
-
-    return (
-        initial_points.to(device),
-        initial_targets.to(device),
-        {
-            name: points.to(device)
-            for name, points in boundary_points.items()
-        },
-    )
-
-
-def evaluate_constraints(model, initial_points, initial_targets, boundary_points):
+def evaluate_constraints(
+    model,
+    initial_points,
+    initial_targets,
+    boundary_points,
+):
     with torch.no_grad():
         initial_predictions = model(initial_points)
 
@@ -263,6 +202,62 @@ def evaluate_constraints(model, initial_points, initial_targets, boundary_points
     }
 
 
+def extract_training_metadata(name, summary):
+    if name == "baseline":
+        loss_weights = {
+            "pde": 1.0,
+            "initial": 1.0,
+            "boundary": 1.0,
+        }
+
+        training_seed = summary["seed"]
+
+        training_metrics = {
+            "final_total_loss": summary["final_total_loss"],
+            "final_data_loss": summary["final_data_loss"],
+            "final_pde_loss": summary["final_pde_loss"],
+            "final_initial_loss": summary["final_initial_loss"],
+            "final_boundary_loss": summary["final_boundary_loss"],
+            "final_validation_loss": summary["final_validation_loss"],
+        }
+
+    elif name == "experiment_C_adaptive":
+        configuration = summary["configuration"]
+        losses = summary["final_training_losses"]
+
+        loss_weights = {
+            "pde": configuration["lambda_pde"],
+            "initial": configuration["lambda_ic"],
+            "boundary": configuration["lambda_bc"],
+        }
+
+        training_seed = summary["training_seed"]
+
+        training_metrics = {
+            "final_total_loss": losses["total"],
+            "final_data_loss": losses["data"],
+            "final_pde_loss": losses["pde"],
+            "final_initial_loss": losses["initial"],
+            "final_boundary_loss": losses["boundary"],
+            "final_validation_loss": losses["validation"],
+        }
+
+    else:
+        loss_weights = summary["loss_weights"]
+        training_seed = summary["training_seed"]
+
+        training_metrics = {
+            "final_total_loss": summary["final_total_loss"],
+            "final_data_loss": summary["final_data_loss"],
+            "final_pde_loss": summary["final_pde_loss"],
+            "final_initial_loss": summary["final_initial_loss"],
+            "final_boundary_loss": summary["final_boundary_loss"],
+            "final_validation_loss": summary["final_validation_loss"],
+        }
+
+    return loss_weights, training_seed, training_metrics
+
+
 def evaluate_model(
     name,
     config,
@@ -294,33 +289,25 @@ def evaluate_model(
 
     training_summary = load_json(config["summary_path"])
 
-    if name == "baseline":
-        loss_weights = {
-            "pde": 1.0,
-            "initial": 1.0,
-            "boundary": 1.0,
-        }
-    else:
-        loss_weights = training_summary["loss_weights"]
+    loss_weights, training_seed, training_metrics = (
+        extract_training_metadata(name, training_summary)
+    )
 
     result = {
         "model": name,
         "epochs": training_summary["epochs"],
         "dataset_samples": training_summary["dataset_samples"],
-        "training_seed": training_summary["seed"] if name == "baseline"
-        else training_summary["training_seed"],
+        "training_seed": training_seed,
         "loss_weights": loss_weights,
-        "training_metrics": {
-            "final_total_loss": training_summary["final_total_loss"],
-            "final_data_loss": training_summary["final_data_loss"],
-            "final_pde_loss": training_summary["final_pde_loss"],
-            "final_initial_loss": training_summary["final_initial_loss"],
-            "final_boundary_loss": training_summary["final_boundary_loss"],
-            "final_validation_loss": training_summary["final_validation_loss"],
-        },
+        "training_metrics": training_metrics,
         "independent_prediction_metrics": prediction_metrics,
         "constraint_metrics": constraint_metrics,
     }
+
+    if name == "experiment_C_adaptive":
+        result["sampling_configuration"] = training_summary[
+            "configuration"
+        ]
 
     print("MAE:", prediction_metrics["mae"])
     print("RMSE:", prediction_metrics["rmse"])
@@ -350,13 +337,15 @@ def generate_plots(results):
     positions = range(len(names))
     width = 0.35
 
-    plt.figure(figsize=(9, 5))
+    plt.figure(figsize=(10, 5))
+
     plt.bar(
         [position - width / 2 for position in positions],
         mae_values,
         width,
         label="MAE",
     )
+
     plt.bar(
         [position + width / 2 for position in positions],
         rmse_values,
@@ -364,22 +353,33 @@ def generate_plots(results):
         label="RMSE",
     )
 
-    plt.xticks(list(positions), names)
+    plt.xticks(list(positions), names, rotation=15)
     plt.ylabel("Error")
     plt.title("Independent Prediction Error Comparison")
     plt.legend()
     plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
-    plt.savefig(PLOT_DIR / "model_comparison_mae_rmse.png", dpi=300)
+
+    plt.savefig(
+        PLOT_DIR / "model_comparison_mae_rmse.png",
+        dpi=300,
+    )
+
     plt.close()
 
-    plt.figure(figsize=(9, 5))
+    plt.figure(figsize=(10, 5))
     plt.bar(names, validation_values)
+    plt.xticks(rotation=15)
     plt.ylabel("Validation MSE")
     plt.title("Validation Loss Comparison")
     plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
-    plt.savefig(PLOT_DIR / "model_comparison_validation_loss.png", dpi=300)
+
+    plt.savefig(
+        PLOT_DIR / "model_comparison_validation_loss.png",
+        dpi=300,
+    )
+
     plt.close()
 
 
