@@ -11,6 +11,7 @@ from src.training.sampling import (
     sample_collocation_points,
     sample_initial_points,
     sample_boundary_points,
+    select_residual_based_points,
 )
 
 
@@ -29,9 +30,16 @@ def train_pinn(
     lambda_pde=1.0,
     lambda_ic=1.0,
     lambda_bc=1.0,
+    adaptive_pde_sampling=False,
+    n_pde_candidates=1024,
+    adaptive_fraction=0.75,
 ):
     """
     Train a PINN using analytical temperature data and physics losses.
+
+    Adaptive PDE sampling is optional. When enabled, candidate points are
+    ranked by absolute PDE residual and combined with randomly selected
+    candidates to maintain spatial exploration.
 
     Returns:
         model: trained PINN
@@ -81,6 +89,34 @@ def train_pinn(
 
     if isinstance(seed, bool) or not isinstance(seed, int):
         raise TypeError("seed must be an integer.")
+
+    if not isinstance(adaptive_pde_sampling, bool):
+        raise TypeError("adaptive_pde_sampling must be a boolean.")
+
+    if adaptive_pde_sampling:
+        if (
+            isinstance(n_pde_candidates, bool)
+            or not isinstance(n_pde_candidates, int)
+            or n_pde_candidates <= 0
+        ):
+            raise ValueError(
+                "n_pde_candidates must be a positive integer."
+            )
+
+        if n_pde_candidates < n_pde:
+            raise ValueError(
+                "n_pde_candidates must be greater than or equal to n_pde."
+            )
+
+        if (
+            isinstance(adaptive_fraction, bool)
+            or not isinstance(adaptive_fraction, (int, float))
+            or not math.isfinite(adaptive_fraction)
+            or not 0 <= adaptive_fraction <= 1
+        ):
+            raise ValueError(
+                "adaptive_fraction must be between 0 and 1."
+            )
 
     torch.manual_seed(seed)
 
@@ -153,11 +189,37 @@ def train_pinn(
         batch_points = train_points[batch_indices]
         batch_temperatures = train_temperatures[batch_indices]
 
-        pde_points = sample_collocation_points(
-            n_pde,
-            device=device,
-            generator=generator,
-        )
+        if adaptive_pde_sampling:
+            candidate_points = sample_collocation_points(
+                n_pde_candidates,
+                device=device,
+                generator=generator,
+            )
+
+            # Residual evaluation requires automatic differentiation.
+            with torch.enable_grad():
+                candidate_residuals = physics.residual(
+                    model,
+                    candidate_points,
+                )
+
+            pde_points = select_residual_based_points(
+                candidate_points=candidate_points,
+                residuals=candidate_residuals.detach(),
+                n_points=n_pde,
+                adaptive_fraction=adaptive_fraction,
+                generator=generator,
+            )
+
+            del candidate_residuals
+
+        else:
+            # Preserve the original uniform sampling path.
+            pde_points = sample_collocation_points(
+                n_pde,
+                device=device,
+                generator=generator,
+            )
 
         initial_points = sample_initial_points(
             n_initial,

@@ -1,4 +1,3 @@
-
 import sys
 import json
 from pathlib import Path
@@ -10,12 +9,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.models import pinn_model
+from src.physics.heat_equation import HeatEquation
 
 
 MODEL_PATH = ROOT / "results" / "models" / "baseline" / "pinn_model.pth"
 OUTPUT_PATH = ROOT / "results" / "evaluations" / "baseline" / "constraint_diagnostics.json"
 
 GRID_SIZE = 30
+PDE_SAMPLE_SIZE = 5000
+PDE_SAMPLE_SEED = 2026
 
 
 def calculate_error(predictions, targets):
@@ -26,6 +28,17 @@ def calculate_error(predictions, targets):
         "rmse": torch.sqrt(torch.mean(errors ** 2)).item(),
         "max_absolute_error": torch.max(torch.abs(errors)).item(),
     }
+
+
+def sample_interior_points(n_points, device, seed):
+    generator = torch.Generator(device=device)
+    generator.manual_seed(seed)
+
+    return torch.rand(
+        (n_points, 4),
+        generator=generator,
+        device=device,
+    )
 
 
 def main():
@@ -56,6 +69,11 @@ def main():
     model.load_state_dict(state_dict)
     model.eval()
 
+    physics = HeatEquation()
+
+    results = {}
+
+    # 1. Initial condition: tau = 0
     axis = torch.linspace(0, 1, GRID_SIZE)
     X, Y, Z = torch.meshgrid(axis, axis, axis, indexing="ij")
 
@@ -63,12 +81,12 @@ def main():
     y = Y.reshape(-1)
     z = Z.reshape(-1)
 
-    results = {}
-
-    # 1. Initial condition: tau = 0
     tau = torch.zeros_like(x)
 
-    initial_points = torch.stack([x, y, z, tau], dim=1).to(device)
+    initial_points = torch.stack(
+        [x, y, z, tau],
+        dim=1,
+    ).to(device)
 
     initial_targets = (
         torch.sin(torch.pi * x)
@@ -84,7 +102,7 @@ def main():
         initial_targets,
     )
 
-    # 2. Evaluate all six boundary faces.
+    # 2. Evaluate all six boundary faces at tau = 0.
     boundary_faces = {
         "x_zero": torch.stack(
             [torch.zeros_like(x), y, z, torch.zeros_like(x)], dim=1
@@ -117,17 +135,45 @@ def main():
                 targets,
             )
 
+    # 3. Evaluate PDE residual at reproducible interior points.
+    pde_points = sample_interior_points(
+        PDE_SAMPLE_SIZE,
+        device,
+        PDE_SAMPLE_SEED,
+    )
+
+    # Gradients must remain enabled for the second-order PDE derivatives.
+    with torch.enable_grad():
+        pde_residual = physics.residual(model, pde_points)
+
+    if not torch.isfinite(pde_residual).all():
+        raise ValueError("Non-finite values found in PDE residual.")
+
+    pde_targets = torch.zeros_like(pde_residual)
+
+    results["pde_residual"] = calculate_error(
+        pde_residual.detach(),
+        pde_targets,
+    )
+
+    results["pde_residual"]["sample_count"] = PDE_SAMPLE_SIZE
+    results["pde_residual"]["random_seed"] = PDE_SAMPLE_SEED
+
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     with open(OUTPUT_PATH, "w", encoding="utf-8") as file:
-        json.dump(results, file, indent=4)
+        json.dump(results, file, indent=4, allow_nan=False)
 
     print("========== AEROTWIN CONSTRAINT DIAGNOSTICS ==========")
 
     for name, metrics in results.items():
         print(f"\n{name}")
+
         for metric, value in metrics.items():
-            print(f"  {metric}: {value:.6f}")
+            if isinstance(value, (int, float)):
+                print(f"  {metric}: {value:.6f}")
+            else:
+                print(f"  {metric}: {value}")
 
     print("\nSaved diagnostics:", OUTPUT_PATH)
 

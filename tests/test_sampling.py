@@ -111,3 +111,63 @@ def test_sampling_supports_reproducible_generator():
     )
 
     assert torch.equal(points_a, points_b)
+
+def test_residual_based_sampling_selects_high_residual_points():
+    from src.training.sampling import select_residual_based_points
+
+    candidates = torch.rand(100, 4)
+    residuals = torch.arange(100, dtype=torch.float32).unsqueeze(1)
+
+    selected = select_residual_based_points(
+        candidates,
+        residuals,
+        n_points=20,
+        adaptive_fraction=0.75,
+    )
+
+    assert selected.shape == (20, 4)
+
+    # The first 15 selected points must have the largest residuals.
+    assert torch.equal(selected[:15], candidates[85:100].flip(0))
+
+
+def test_residual_based_sampling_is_reproducible():
+    from src.training.sampling import select_residual_based_points
+
+    candidates = torch.rand(100, 4)
+    residuals = torch.rand(100, 1)
+
+    generator_a = torch.Generator().manual_seed(42)
+    generator_b = torch.Generator().manual_seed(42)
+
+    selected_a = select_residual_based_points(
+        candidates, residuals, 20, generator=generator_a
+    )
+    selected_b = select_residual_based_points(
+        candidates, residuals, 20, generator=generator_b
+    )
+
+    assert torch.equal(selected_a, selected_b)
+
+
+def test_residual_based_sampling_rejects_invalid_fraction():
+    from src.training.sampling import select_residual_based_points
+
+    with pytest.raises(ValueError):
+        select_residual_based_points(
+            torch.rand(20, 4),
+            torch.rand(20, 1),
+            10,
+            adaptive_fraction=1.5,
+        )
+
+
+def test_residual_based_sampling_rejects_insufficient_candidates():
+    from src.training.sampling import select_residual_based_points
+
+    with pytest.raises(ValueError):
+        select_residual_based_points(
+            torch.rand(5, 4),
+            torch.rand(5, 1),
+            10,
+        )
