@@ -139,8 +139,12 @@ def build_spatial_grid(regions, regions_per_axis):
             raise ValueError("Non-finite regional MAE")
 
         if not np.isnan(grid[y_index, x_index]):
+            region_name = region.get(
+                "region_id",
+                f"grid_index={grid_index}",
+            )
             raise ValueError(
-                f"Duplicate spatial region: {region['region_id']}"
+                f"Duplicate spatial region: {region_name}"
             )
 
         grid[y_index, x_index] = region["mae"]
@@ -172,11 +176,11 @@ def plot_spatial_heatmaps(spatial_data):
 
     for tau in reference_times:
         fig, axes = plt.subplots(
-    2,
-    regions_per_axis,
-    figsize=(15, 9),
-    squeeze=False,
-    constrained_layout=True,
+            2,
+            regions_per_axis,
+            figsize=(15, 9),
+            squeeze=False,
+            constrained_layout=True,
         )
 
         grids = {}
@@ -190,6 +194,7 @@ def plot_spatial_heatmaps(spatial_data):
             ]
 
             if len(matching) != 1:
+                plt.close(fig)
                 raise ValueError(
                     f"Expected one spatial slice for "
                     f"{model_name} at tau={tau}"
@@ -198,9 +203,11 @@ def plot_spatial_heatmaps(spatial_data):
             regions = matching[0].get("regions")
 
             if not isinstance(regions, list):
+                plt.close(fig)
                 raise ValueError("Invalid spatial regions")
 
             if len(regions) != regions_per_axis ** 3:
+                plt.close(fig)
                 raise ValueError(
                     f"Expected {regions_per_axis ** 3} regions "
                     f"for {model_name} at tau={tau}"
@@ -226,6 +233,7 @@ def plot_spatial_heatmaps(spatial_data):
         vmax = max(all_values)
 
         if vmax <= 0:
+            plt.close(fig)
             raise ValueError("Spatial MAE values must be positive")
 
         image = None
@@ -286,7 +294,6 @@ def plot_spatial_heatmaps(spatial_data):
             fontsize=15,
         )
 
-
         output_path = (
             OUTPUT_DIR / f"spatial_mae_heatmap_tau_{tau:.1f}.png"
         )
@@ -316,6 +323,7 @@ def plot_worst_region_comparison(spatial_data):
             regions = time_slice["regions"]
 
             if not regions:
+                plt.close(fig)
                 raise ValueError("Empty spatial region list")
 
             worst = max(
