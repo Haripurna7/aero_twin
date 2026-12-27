@@ -1,0 +1,338 @@
+{
+    "project": "AeroTwin",
+    "evaluation_reference": "Analytical heat-equation solution",
+    "evaluation_samples": 5000,
+    "evaluation_seed": 2026,
+    "constraint_grid_size": 30,
+    "boundary_evaluation_times": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+    ],
+    "device": "cpu",
+    "models": [
+        {
+            "model": "baseline",
+            "epochs": 500,
+            "dataset_samples": 10000,
+            "training_seed": 42,
+            "loss_weights": {
+                "pde": 1.0,
+                "initial": 1.0,
+                "boundary": 1.0
+            },
+            "training_metrics": {
+                "final_total_loss": 0.0199136920273304,
+                "final_data_loss": 0.004769768565893173,
+                "final_pde_loss": 0.0003325153375044465,
+                "final_initial_loss": 0.005915770307183266,
+                "final_boundary_loss": 0.008895638398826122,
+                "final_validation_loss": 0.005167111288756132
+            },
+            "independent_prediction_metrics": {
+                "mae": 0.059088464826345444,
+                "rmse": 0.07365844398736954,
+                "max_absolute_error": 0.30485665798187256,
+                "relative_l2_error": 0.21309661865234375
+            },
+            "constraint_metrics": {
+                "initial_condition": {
+                    "mae": 0.06312498450279236,
+                    "rmse": 0.07991629093885422,
+                    "max_absolute_error": 0.42853814363479614,
+                    "relative_l2_error": 0.23782917857170105
+                },
+                "boundary_all_faces_all_times": {
+                    "mae": 0.07158074527978897,
+                    "rmse": 0.09337544441223145,
+                    "max_absolute_error": 0.42853814363479614,
+                    "relative_l2_error": null
+                },
+                "boundary_per_face_all_times": {
+                    "x_zero": {
+                        "mae": 0.06976766139268875,
+                        "rmse": 0.09618627279996872,
+                        "max_absolute_error": 0.42853814363479614,
+                        "relative_l2_error": null
+                    },
+                    "x_one": {
+                        "mae": 0.07903072983026505,
+                        "rmse": 0.09680590778589249,
+                        "max_absolute_error": 0.3731239438056946,
+                        "relative_l2_error": null
+                    },
+                    "y_zero": {
+                        "mae": 0.08263090997934341,
+                        "rmse": 0.10782836377620697,
+                        "max_absolute_error": 0.42853814363479614,
+                        "relative_l2_error": null
+                    },
+                    "y_one": {
+                        "mae": 0.06532301008701324,
+                        "rmse": 0.08324994891881943,
+                        "max_absolute_error": 0.3731239438056946,
+                        "relative_l2_error": null
+                    },
+                    "z_zero": {
+                        "mae": 0.07115292549133301,
+                        "rmse": 0.08980268985033035,
+                        "max_absolute_error": 0.42853814363479614,
+                        "relative_l2_error": null
+                    },
+                    "z_one": {
+                        "mae": 0.06157922372221947,
+                        "rmse": 0.08407510071992874,
+                        "max_absolute_error": 0.3731239438056946,
+                        "relative_l2_error": null
+                    }
+                }
+            }
+        },
+        {
+            "model": "experiment_A",
+            "epochs": 500,
+            "dataset_samples": 10000,
+            "training_seed": 42,
+            "loss_weights": {
+                "pde": 1.0,
+                "initial": 5.0,
+                "boundary": 5.0
+            },
+            "training_metrics": {
+                "final_total_loss": 0.14128755033016205,
+                "final_data_loss": 0.008802560158073902,
+                "final_pde_loss": 0.001230917638167739,
+                "final_initial_loss": 0.010023712180554867,
+                "final_boundary_loss": 0.016227101907134056,
+                "final_validation_loss": 0.008038252592086792
+            },
+            "independent_prediction_metrics": {
+                "mae": 0.07361273467540741,
+                "rmse": 0.09083949029445648,
+                "max_absolute_error": 0.3177091181278229,
+                "relative_l2_error": 0.26280203461647034
+            },
+            "constraint_metrics": {
+                "initial_condition": {
+                    "mae": 0.08031215518712997,
+                    "rmse": 0.09913747012615204,
+                    "max_absolute_error": 0.4628649353981018,
+                    "relative_l2_error": 0.29503095149993896
+                },
+                "boundary_all_faces_all_times": {
+                    "mae": 0.09256897121667862,
+                    "rmse": 0.11480853706598282,
+                    "max_absolute_error": 0.47621116042137146,
+                    "relative_l2_error": null
+                },
+                "boundary_per_face_all_times": {
+                    "x_zero": {
+                        "mae": 0.08279462158679962,
+                        "rmse": 0.10360786318778992,
+                        "max_absolute_error": 0.47621116042137146,
+                        "relative_l2_error": null
+                    },
+                    "x_one": {
+                        "mae": 0.09654469788074493,
+                        "rmse": 0.12064796686172485,
+                        "max_absolute_error": 0.28746670484542847,
+                        "relative_l2_error": null
+                    },
+                    "y_zero": {
+                        "mae": 0.10559599101543427,
+                        "rmse": 0.12792308628559113,
+                        "max_absolute_error": 0.47621116042137146,
+                        "relative_l2_error": null
+                    },
+                    "y_one": {
+                        "mae": 0.0849275216460228,
+                        "rmse": 0.10176771134138107,
+                        "max_absolute_error": 0.22630397975444794,
+                        "relative_l2_error": null
+                    },
+                    "z_zero": {
+                        "mae": 0.11954355239868164,
+                        "rmse": 0.1439047008752823,
+                        "max_absolute_error": 0.47621116042137146,
+                        "relative_l2_error": null
+                    },
+                    "z_one": {
+                        "mae": 0.06600742042064667,
+                        "rmse": 0.07978685945272446,
+                        "max_absolute_error": 0.2193664163351059,
+                        "relative_l2_error": null
+                    }
+                }
+            }
+        },
+        {
+            "model": "experiment_B",
+            "epochs": 500,
+            "dataset_samples": 10000,
+            "training_seed": 42,
+            "loss_weights": {
+                "pde": 1.0,
+                "initial": 10.0,
+                "boundary": 10.0
+            },
+            "training_metrics": {
+                "final_total_loss": 0.30221107602119446,
+                "final_data_loss": 0.010127042420208454,
+                "final_pde_loss": 0.00391400745138526,
+                "final_initial_loss": 0.01128463912755251,
+                "final_boundary_loss": 0.017532363533973694,
+                "final_validation_loss": 0.010443507693707943
+            },
+            "independent_prediction_metrics": {
+                "mae": 0.08176472038030624,
+                "rmse": 0.10297919064760208,
+                "max_absolute_error": 0.3183106780052185,
+                "relative_l2_error": 0.29792261123657227
+            },
+            "constraint_metrics": {
+                "initial_condition": {
+                    "mae": 0.08624342083930969,
+                    "rmse": 0.10630176961421967,
+                    "max_absolute_error": 0.4542205333709717,
+                    "relative_l2_error": 0.3163518011569977
+                },
+                "boundary_all_faces_all_times": {
+                    "mae": 0.09687528014183044,
+                    "rmse": 0.11830835044384003,
+                    "max_absolute_error": 0.46155664324760437,
+                    "relative_l2_error": null
+                },
+                "boundary_per_face_all_times": {
+                    "x_zero": {
+                        "mae": 0.08542758971452713,
+                        "rmse": 0.10527990013360977,
+                        "max_absolute_error": 0.46155664324760437,
+                        "relative_l2_error": null
+                    },
+                    "x_one": {
+                        "mae": 0.10380000621080399,
+                        "rmse": 0.12635856866836548,
+                        "max_absolute_error": 0.32449808716773987,
+                        "relative_l2_error": null
+                    },
+                    "y_zero": {
+                        "mae": 0.10690522193908691,
+                        "rmse": 0.12808334827423096,
+                        "max_absolute_error": 0.46155664324760437,
+                        "relative_l2_error": null
+                    },
+                    "y_one": {
+                        "mae": 0.09142234921455383,
+                        "rmse": 0.10845614224672318,
+                        "max_absolute_error": 0.23909008502960205,
+                        "relative_l2_error": null
+                    },
+                    "z_zero": {
+                        "mae": 0.12834584712982178,
+                        "rmse": 0.15022337436676025,
+                        "max_absolute_error": 0.46155664324760437,
+                        "relative_l2_error": null
+                    },
+                    "z_one": {
+                        "mae": 0.06535068154335022,
+                        "rmse": 0.07871288061141968,
+                        "max_absolute_error": 0.22768014669418335,
+                        "relative_l2_error": null
+                    }
+                }
+            }
+        },
+        {
+            "model": "experiment_C_adaptive",
+            "epochs": 500,
+            "dataset_samples": 10000,
+            "training_seed": 42,
+            "loss_weights": {
+                "pde": 1.0,
+                "initial": 1.0,
+                "boundary": 1.0
+            },
+            "training_metrics": {
+                "final_total_loss": 0.019844239577651024,
+                "final_data_loss": 0.004906653426587582,
+                "final_pde_loss": 0.000393919472116977,
+                "final_initial_loss": 0.006889034062623978,
+                "final_boundary_loss": 0.007654632441699505,
+                "final_validation_loss": 0.006296089384704828
+            },
+            "independent_prediction_metrics": {
+                "mae": 0.06485236436128616,
+                "rmse": 0.08153489977121353,
+                "max_absolute_error": 0.3496492803096771,
+                "relative_l2_error": 0.23588348925113678
+            },
+            "constraint_metrics": {
+                "initial_condition": {
+                    "mae": 0.06746608018875122,
+                    "rmse": 0.0857965499162674,
+                    "max_absolute_error": 0.4888818860054016,
+                    "relative_l2_error": 0.25532862544059753
+                },
+                "boundary_all_faces_all_times": {
+                    "mae": 0.07662142068147659,
+                    "rmse": 0.09918072074651718,
+                    "max_absolute_error": 0.4918109178543091,
+                    "relative_l2_error": null
+                },
+                "boundary_per_face_all_times": {
+                    "x_zero": {
+                        "mae": 0.07603398710489273,
+                        "rmse": 0.10395457595586777,
+                        "max_absolute_error": 0.4918109178543091,
+                        "relative_l2_error": null
+                    },
+                    "x_one": {
+                        "mae": 0.07509749382734299,
+                        "rmse": 0.09302728623151779,
+                        "max_absolute_error": 0.3737204074859619,
+                        "relative_l2_error": null
+                    },
+                    "y_zero": {
+                        "mae": 0.09060756117105484,
+                        "rmse": 0.1190108060836792,
+                        "max_absolute_error": 0.4918109178543091,
+                        "relative_l2_error": null
+                    },
+                    "y_one": {
+                        "mae": 0.07327114790678024,
+                        "rmse": 0.08960436284542084,
+                        "max_absolute_error": 0.3737204074859619,
+                        "relative_l2_error": null
+                    },
+                    "z_zero": {
+                        "mae": 0.07858043164014816,
+                        "rmse": 0.1002453938126564,
+                        "max_absolute_error": 0.4918109178543091,
+                        "relative_l2_error": null
+                    },
+                    "z_one": {
+                        "mae": 0.06613786518573761,
+                        "rmse": 0.08554888516664505,
+                        "max_absolute_error": 0.3737204074859619,
+                        "relative_l2_error": null
+                    }
+                }
+            },
+            "sampling_configuration": {
+                "learning_rate": 0.001,
+                "batch_size": 256,
+                "n_pde": 256,
+                "n_pde_candidates": 1024,
+                "adaptive_fraction": 0.75,
+                "exploration_fraction": 0.25,
+                "n_initial": 128,
+                "n_boundary": 128,
+                "lambda_pde": 1.0,
+                "lambda_ic": 1.0,
+                "lambda_bc": 1.0
+            }
+        }
+    ]
+}

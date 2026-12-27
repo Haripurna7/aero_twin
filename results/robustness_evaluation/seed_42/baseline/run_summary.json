@@ -1,0 +1,15 @@
+{
+    "seed": 42,
+    "model": "baseline",
+    "epochs": 500,
+    "metrics": {
+        "mae": 0.05837549269199371,
+        "rmse": 0.07239847630262375,
+        "max_absolute_error": 0.2962779402732849,
+        "relative_l2_error": 0.21222445368766785,
+        "validation_loss": 0.005167111288756132
+    },
+    "adaptive_pde_sampling": false,
+    "n_pde_candidates": null,
+    "adaptive_fraction": null
+}

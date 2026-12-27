@@ -1,0 +1,133 @@
+{
+    "experiment": "multi_seed_robustness_evaluation",
+    "models": [
+        "baseline",
+        "experiment_C_adaptive"
+    ],
+    "training_seeds": [
+        42,
+        2026,
+        7
+    ],
+    "training_configuration": {
+        "epochs": 500,
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "n_pde": 256,
+        "n_initial": 128,
+        "n_boundary": 128,
+        "dataset_samples": 10000,
+        "validation_fraction": 0.2,
+        "experiment_C": {
+            "n_pde_candidates": 1024,
+            "adaptive_fraction": 0.75
+        }
+    },
+    "evaluation": {
+        "reference": "Analytical heat-equation solution",
+        "samples": 5000,
+        "seed": 314159,
+        "shared_independent_test_set": true,
+        "device": "cpu"
+    },
+    "standard_deviation": "sample (ddof=1)",
+    "per_seed_results": [
+        {
+            "seed": 42,
+            "baseline": {
+                "mae": 0.05837549269199371,
+                "rmse": 0.07239847630262375,
+                "max_absolute_error": 0.2962779402732849,
+                "relative_l2_error": 0.21222445368766785,
+                "validation_loss": 0.005167111288756132
+            },
+            "experiment_C_adaptive": {
+                "mae": 0.06335053592920303,
+                "rmse": 0.07928644120693207,
+                "max_absolute_error": 0.35339027643203735,
+                "relative_l2_error": 0.23241540789604187,
+                "validation_loss": 0.006296089384704828
+            }
+        },
+        {
+            "seed": 2026,
+            "baseline": {
+                "mae": 0.03161132335662842,
+                "rmse": 0.03976822644472122,
+                "max_absolute_error": 0.22455628216266632,
+                "relative_l2_error": 0.11657414585351944,
+                "validation_loss": 0.001550897373817861
+            },
+            "experiment_C_adaptive": {
+                "mae": 0.03156299144029617,
+                "rmse": 0.04052972048521042,
+                "max_absolute_error": 0.2612530589103699,
+                "relative_l2_error": 0.11880632489919662,
+                "validation_loss": 0.0015840488485991955
+            }
+        },
+        {
+            "seed": 7,
+            "baseline": {
+                "mae": 0.06266794353723526,
+                "rmse": 0.07947693020105362,
+                "max_absolute_error": 0.4281231462955475,
+                "relative_l2_error": 0.23297376930713654,
+                "validation_loss": 0.006328795105218887
+            },
+            "experiment_C_adaptive": {
+                "mae": 0.060111671686172485,
+                "rmse": 0.07519654184579849,
+                "max_absolute_error": 0.44193148612976074,
+                "relative_l2_error": 0.22042648494243622,
+                "validation_loss": 0.005617314483970404
+            }
+        }
+    ],
+    "aggregate_statistics": {
+        "baseline": {
+            "mae": {
+                "mean": 0.05088491986195246,
+                "standard_deviation": 0.016828842065104575
+            },
+            "rmse": {
+                "mean": 0.06388121098279953,
+                "standard_deviation": 0.021180253655191477
+            },
+            "max_absolute_error": {
+                "mean": 0.3163191229104996,
+                "standard_deviation": 0.10325262124685926
+            },
+            "relative_l2_error": {
+                "mean": 0.1872574562827746,
+                "standard_deviation": 0.06208648246275449
+            },
+            "validation_loss": {
+                "mean": 0.004348934589264293,
+                "standard_deviation": 0.0024918139008813013
+            }
+        },
+        "experiment_C_adaptive": {
+            "mae": {
+                "mean": 0.051675066351890564,
+                "standard_deviation": 0.017492690711648218
+            },
+            "rmse": {
+                "mean": 0.06500423451264699,
+                "standard_deviation": 0.021293970903883627
+            },
+            "max_absolute_error": {
+                "mean": 0.35219160715738934,
+                "standard_deviation": 0.09034517763356642
+            },
+            "relative_l2_error": {
+                "mean": 0.19054940591255823,
+                "standard_deviation": 0.062419835175721174
+            },
+            "validation_loss": {
+                "mean": 0.0044991509057581425,
+                "standard_deviation": 0.0025472630104105857
+            }
+        }
+    }
+}

@@ -1,0 +1,82 @@
+{
+    "experiment": "experiment_C_adaptive",
+    "description": "Residual-based adaptive PDE collocation sampling",
+    "reference": "Analytical heat-equation solution",
+    "epochs": 500,
+    "dataset_samples": 10000,
+    "evaluation_samples": 5000,
+    "evaluation_seed": 2026,
+    "training_seed": 42,
+    "device": "cpu",
+    "configuration": {
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "n_pde": 256,
+        "n_pde_candidates": 1024,
+        "adaptive_fraction": 0.75,
+        "exploration_fraction": 0.25,
+        "n_initial": 128,
+        "n_boundary": 128,
+        "lambda_pde": 1.0,
+        "lambda_ic": 1.0,
+        "lambda_bc": 1.0
+    },
+    "final_training_losses": {
+        "total": 0.019844239577651024,
+        "data": 0.004906653426587582,
+        "pde": 0.000393919472116977,
+        "initial": 0.006889034062623978,
+        "boundary": 0.007654632441699505,
+        "validation": 0.006296089384704828
+    },
+    "baseline": {
+        "independent_prediction_metrics": {
+            "mae": 0.059088464826345444,
+            "rmse": 0.07365844398736954,
+            "max_absolute_error": 0.30485665798187256,
+            "relative_l2_error": 0.21309661865234375
+        },
+        "constraint_metrics": {
+            "initial_condition": {
+                "mae": 0.0664195567369461,
+                "rmse": 0.08516477048397064,
+                "max_absolute_error": 0.42853814363479614,
+                "relative_l2_error": 0.27446553111076355
+            },
+            "boundary_conditions_all_faces_all_times": {
+                "mae": 0.0778401643037796,
+                "rmse": 0.10322652012109756,
+                "max_absolute_error": 0.42853814363479614,
+                "relative_l2_error": null
+            }
+        }
+    },
+    "adaptive": {
+        "independent_prediction_metrics": {
+            "mae": 0.06485236436128616,
+            "rmse": 0.08153489977121353,
+            "max_absolute_error": 0.3496492803096771,
+            "relative_l2_error": 0.23588348925113678
+        },
+        "constraint_metrics": {
+            "initial_condition": {
+                "mae": 0.07088705152273178,
+                "rmse": 0.09085623919963837,
+                "max_absolute_error": 0.4888818860054016,
+                "relative_l2_error": 0.29280775785446167
+            },
+            "boundary_conditions_all_faces_all_times": {
+                "mae": 0.08338304609060287,
+                "rmse": 0.10945449769496918,
+                "max_absolute_error": 0.4918109178543091,
+                "relative_l2_error": null
+            }
+        }
+    },
+    "metric_differences_adaptive_minus_baseline": {
+        "mae": 0.00576389953494072,
+        "rmse": 0.007876455783843994,
+        "max_absolute_error": 0.044792622327804565,
+        "relative_l2_error": 0.02278687059879303
+    }
+}

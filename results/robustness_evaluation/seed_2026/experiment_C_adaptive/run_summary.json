@@ -1,0 +1,15 @@
+{
+    "seed": 2026,
+    "model": "experiment_C_adaptive",
+    "epochs": 500,
+    "metrics": {
+        "mae": 0.03156299144029617,
+        "rmse": 0.04052972048521042,
+        "max_absolute_error": 0.2612530589103699,
+        "relative_l2_error": 0.11880632489919662,
+        "validation_loss": 0.0015840488485991955
+    },
+    "adaptive_pde_sampling": true,
+    "n_pde_candidates": 1024,
+    "adaptive_fraction": 0.75
+}

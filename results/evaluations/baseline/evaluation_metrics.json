@@ -1,0 +1,13 @@
+{
+    "evaluation_samples": 5000,
+    "evaluation_seed": 2026,
+    "training_seed": 42,
+    "device": "cpu",
+    "reference": "Analytical heat-equation solution",
+    "metrics": {
+        "mae": 0.059088464826345444,
+        "rmse": 0.07365844398736954,
+        "max_absolute_error": 0.30485665798187256,
+        "relative_l2_error": 0.21309661865234375
+    }
+}

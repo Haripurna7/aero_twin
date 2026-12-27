@@ -1,0 +1,14 @@
+{
+    "epochs": 500,
+    "dataset_samples": 10000,
+    "training_samples": 8000,
+    "validation_samples": 2000,
+    "seed": 42,
+    "device": "cpu",
+    "final_total_loss": 0.0199136920273304,
+    "final_data_loss": 0.004769768565893173,
+    "final_pde_loss": 0.0003325153375044465,
+    "final_initial_loss": 0.005915770307183266,
+    "final_boundary_loss": 0.008895638398826122,
+    "final_validation_loss": 0.005167111288756132
+}

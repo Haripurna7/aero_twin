@@ -1,0 +1,215 @@
+{
+    "project": "AeroTwin",
+    "evaluation_reference": "Analytical heat-equation solution",
+    "diffusion": 0.0030232183166720413,
+    "time_points": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+    ],
+    "spatial_samples": 5000,
+    "random_seed": 2026,
+    "device": "cpu",
+    "models": {
+        "baseline": {
+            "evaluation_reference": "Analytical heat-equation solution",
+            "random_seed": 2026,
+            "spatial_sample_count": 5000,
+            "spatial_sampling": "Uniform random coordinates reused at every time",
+            "time_slices": [
+                {
+                    "time": 0.0,
+                    "sample_count": 5000,
+                    "mae": 0.06365767121315002,
+                    "rmse": 0.08043486624956131,
+                    "max_absolute_error": 0.35996297001838684,
+                    "relative_l2_error": 0.22183635830879211
+                },
+                {
+                    "time": 0.1,
+                    "sample_count": 5000,
+                    "mae": 0.062755286693573,
+                    "rmse": 0.07902586460113525,
+                    "max_absolute_error": 0.3582392930984497,
+                    "relative_l2_error": 0.21991011500358582
+                },
+                {
+                    "time": 0.2,
+                    "sample_count": 5000,
+                    "mae": 0.06190350279211998,
+                    "rmse": 0.07772835344076157,
+                    "max_absolute_error": 0.3562072217464447,
+                    "relative_l2_error": 0.21824432909488678
+                },
+                {
+                    "time": 0.3,
+                    "sample_count": 5000,
+                    "mae": 0.06108503416180611,
+                    "rmse": 0.0765123963356018,
+                    "max_absolute_error": 0.3538387417793274,
+                    "relative_l2_error": 0.21676185727119446
+                },
+                {
+                    "time": 0.4,
+                    "sample_count": 5000,
+                    "mae": 0.06028676778078079,
+                    "rmse": 0.07535311579704285,
+                    "max_absolute_error": 0.3511086106300354,
+                    "relative_l2_error": 0.21539707481861115
+                },
+                {
+                    "time": 0.5,
+                    "sample_count": 5000,
+                    "mae": 0.059500642120838165,
+                    "rmse": 0.07423077523708344,
+                    "max_absolute_error": 0.3479960858821869,
+                    "relative_l2_error": 0.21409675478935242
+                },
+                {
+                    "time": 0.6,
+                    "sample_count": 5000,
+                    "mae": 0.0587218701839447,
+                    "rmse": 0.07313098758459091,
+                    "max_absolute_error": 0.3444835841655731,
+                    "relative_l2_error": 0.21282124519348145
+                },
+                {
+                    "time": 0.7,
+                    "sample_count": 5000,
+                    "mae": 0.05794554576277733,
+                    "rmse": 0.0720447525382042,
+                    "max_absolute_error": 0.3405582308769226,
+                    "relative_l2_error": 0.21154533326625824
+                },
+                {
+                    "time": 0.8,
+                    "sample_count": 5000,
+                    "mae": 0.057174451649188995,
+                    "rmse": 0.070968396961689,
+                    "max_absolute_error": 0.33620932698249817,
+                    "relative_l2_error": 0.21025854349136353
+                },
+                {
+                    "time": 0.9,
+                    "sample_count": 5000,
+                    "mae": 0.056414417922496796,
+                    "rmse": 0.06990351527929306,
+                    "max_absolute_error": 0.3314302861690521,
+                    "relative_l2_error": 0.20896583795547485
+                },
+                {
+                    "time": 1.0,
+                    "sample_count": 5000,
+                    "mae": 0.055670879781246185,
+                    "rmse": 0.06885673850774765,
+                    "max_absolute_error": 0.32626664638519287,
+                    "relative_l2_error": 0.2076873928308487
+                }
+            ]
+        },
+        "experiment_C_adaptive": {
+            "evaluation_reference": "Analytical heat-equation solution",
+            "random_seed": 2026,
+            "spatial_sample_count": 5000,
+            "spatial_sampling": "Uniform random coordinates reused at every time",
+            "time_slices": [
+                {
+                    "time": 0.0,
+                    "sample_count": 5000,
+                    "mae": 0.0677751749753952,
+                    "rmse": 0.086375892162323,
+                    "max_absolute_error": 0.41619378328323364,
+                    "relative_l2_error": 0.23822146654129028
+                },
+                {
+                    "time": 0.1,
+                    "sample_count": 5000,
+                    "mae": 0.0669322982430458,
+                    "rmse": 0.08508235961198807,
+                    "max_absolute_error": 0.4178794026374817,
+                    "relative_l2_error": 0.23676395416259766
+                },
+                {
+                    "time": 0.2,
+                    "sample_count": 5000,
+                    "mae": 0.06618645042181015,
+                    "rmse": 0.08395710587501526,
+                    "max_absolute_error": 0.419246107339859,
+                    "relative_l2_error": 0.23573331534862518
+                },
+                {
+                    "time": 0.3,
+                    "sample_count": 5000,
+                    "mae": 0.06551818549633026,
+                    "rmse": 0.08297467976808548,
+                    "max_absolute_error": 0.4202306866645813,
+                    "relative_l2_error": 0.23506972193717957
+                },
+                {
+                    "time": 0.4,
+                    "sample_count": 5000,
+                    "mae": 0.06491424888372421,
+                    "rmse": 0.08211071789264679,
+                    "max_absolute_error": 0.42077431082725525,
+                    "relative_l2_error": 0.23471368849277496
+                },
+                {
+                    "time": 0.5,
+                    "sample_count": 5000,
+                    "mae": 0.06436018645763397,
+                    "rmse": 0.08134191483259201,
+                    "max_absolute_error": 0.42082205414772034,
+                    "relative_l2_error": 0.2346067577600479
+                },
+                {
+                    "time": 0.6,
+                    "sample_count": 5000,
+                    "mae": 0.06384370476007462,
+                    "rmse": 0.08064603060483932,
+                    "max_absolute_error": 0.42032626271247864,
+                    "relative_l2_error": 0.2346910685300827
+                },
+                {
+                    "time": 0.7,
+                    "sample_count": 5000,
+                    "mae": 0.06334692239761353,
+                    "rmse": 0.0800020694732666,
+                    "max_absolute_error": 0.41924336552619934,
+                    "relative_l2_error": 0.2349104881286621
+                },
+                {
+                    "time": 0.8,
+                    "sample_count": 5000,
+                    "mae": 0.0628623366355896,
+                    "rmse": 0.07939048111438751,
+                    "max_absolute_error": 0.4175371527671814,
+                    "relative_l2_error": 0.23521071672439575
+                },
+                {
+                    "time": 0.9,
+                    "sample_count": 5000,
+                    "mae": 0.06237751618027687,
+                    "rmse": 0.07879357784986496,
+                    "max_absolute_error": 0.41517695784568787,
+                    "relative_l2_error": 0.23554134368896484
+                },
+                {
+                    "time": 1.0,
+                    "sample_count": 5000,
+                    "mae": 0.061882372945547104,
+                    "rmse": 0.07819585502147675,
+                    "max_absolute_error": 0.4121386706829071,
+                    "relative_l2_error": 0.2358563393354416
+                }
+            ]
+        }
+    }
+}

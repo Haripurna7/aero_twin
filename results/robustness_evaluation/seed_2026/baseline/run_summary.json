@@ -1,0 +1,15 @@
+{
+    "seed": 2026,
+    "model": "baseline",
+    "epochs": 500,
+    "metrics": {
+        "mae": 0.03161132335662842,
+        "rmse": 0.03976822644472122,
+        "max_absolute_error": 0.22455628216266632,
+        "relative_l2_error": 0.11657414585351944,
+        "validation_loss": 0.001550897373817861
+    },
+    "adaptive_pde_sampling": false,
+    "n_pde_candidates": null,
+    "adaptive_fraction": null
+}

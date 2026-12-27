@@ -1,0 +1,40 @@
+{
+    "experiment": "experiment_A",
+    "epochs": 500,
+    "dataset_samples": 10000,
+    "evaluation_samples": 5000,
+    "evaluation_seed": 2026,
+    "training_seed": 42,
+    "device": "cpu",
+    "loss_weights": {
+        "pde": 1.0,
+        "initial": 5.0,
+        "boundary": 5.0
+    },
+    "final_total_loss": 0.14128755033016205,
+    "final_data_loss": 0.008802560158073902,
+    "final_pde_loss": 0.001230917638167739,
+    "final_initial_loss": 0.010023712180554867,
+    "final_boundary_loss": 0.016227101907134056,
+    "final_validation_loss": 0.008038252592086792,
+    "independent_prediction_metrics": {
+        "mae": 0.07361273467540741,
+        "rmse": 0.09083949029445648,
+        "max_absolute_error": 0.3177091181278229,
+        "relative_l2_error": 0.26280203461647034
+    },
+    "constraint_metrics": {
+        "initial_condition": {
+            "mae": 0.08476672321557999,
+            "rmse": 0.10543118417263031,
+            "max_absolute_error": 0.4628649353981018,
+            "relative_l2_error": 0.3397792875766754
+        },
+        "boundary_conditions_all_faces_all_times": {
+            "mae": 0.09437071532011032,
+            "rmse": 0.11782091856002808,
+            "max_absolute_error": 0.47621116042137146,
+            "relative_l2_error": 26825952591872.0
+        }
+    }
+}
