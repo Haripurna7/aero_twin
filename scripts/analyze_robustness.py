@@ -1,5 +1,6 @@
 import json
 import math
+import statistics
 import sys
 from pathlib import Path
 
@@ -194,6 +195,46 @@ def validate_robustness_summary(summary, run_summaries=None):
         _validate_run_summaries(per_seed, run_summaries)
 
     return expected_aggregates
+
+
+def calculate_advanced_statistics(per_seed_results):
+    if not isinstance(per_seed_results, (list, tuple)):
+        raise TypeError("per_seed_results must be a list or tuple.")
+    if len(per_seed_results) < 2:
+        raise ValueError(
+            "At least two per-seed results are required to calculate "
+            "standard deviation."
+        )
+
+    statistics_by_model = {}
+    for model_name in MODEL_NAMES:
+        statistics_by_model[model_name] = {}
+        for metric in METRICS:
+            values = []
+            for result in per_seed_results:
+                if not isinstance(result, dict):
+                    raise TypeError("Each per-seed result must be a dictionary.")
+                model_metrics = result.get(model_name)
+                _validate_metrics(
+                    model_metrics,
+                    f"seed {result.get('seed')}.{model_name}",
+                )
+                values.append(float(model_metrics[metric]))
+
+            mean = statistics.mean(values)
+            standard_deviation = statistics.stdev(values)
+            statistics_by_model[model_name][metric] = {
+                "mean": mean,
+                "standard_deviation": standard_deviation,
+                "median": statistics.median(values),
+                "minimum": min(values),
+                "maximum": max(values),
+                "coefficient_of_variation": (
+                    standard_deviation / abs(mean) if mean != 0 else None
+                ),
+            }
+
+    return statistics_by_model
 
 
 def _validate_run_summaries(per_seed, run_summaries):

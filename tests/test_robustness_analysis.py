@@ -92,6 +92,78 @@ def test_summary_validation_recomputes_aggregates_and_checks_run_files():
     assert aggregates == summary["aggregate_statistics"]
 
 
+def test_advanced_statistics_calculate_summary_and_coefficient_of_variation():
+    summary = _valid_summary()
+
+    statistics_by_model = analyze_robustness.calculate_advanced_statistics(
+        summary["per_seed_results"]
+    )
+
+    assert statistics_by_model["baseline"]["mae"] == {
+        "mean": 2.0,
+        "standard_deviation": 1.0,
+        "median": 2.0,
+        "minimum": 1.0,
+        "maximum": 3.0,
+        "coefficient_of_variation": 0.5,
+    }
+
+
+def test_advanced_statistics_mark_zero_mean_coefficient_as_undefined():
+    summary = _valid_summary()
+    for result in summary["per_seed_results"]:
+        result["baseline"]["mae"] = 0.0
+
+    statistics_by_model = analyze_robustness.calculate_advanced_statistics(
+        summary["per_seed_results"]
+    )
+
+    assert statistics_by_model["baseline"]["mae"] == {
+        "mean": 0.0,
+        "standard_deviation": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "coefficient_of_variation": None,
+    }
+
+
+@pytest.mark.parametrize(
+    "rows,error,match",
+    [
+        ([], ValueError, "At least two"),
+        ([{}], ValueError, "At least two"),
+        ("not-a-sequence", TypeError, "list or tuple"),
+    ],
+)
+def test_advanced_statistics_reject_invalid_sample_collections(
+    rows,
+    error,
+    match,
+):
+    with pytest.raises(error, match=match):
+        analyze_robustness.calculate_advanced_statistics(rows)
+
+
+def test_advanced_statistics_reject_missing_and_non_finite_values():
+    summary = _valid_summary()
+    summary["per_seed_results"][0]["baseline"].pop("mae")
+
+    with pytest.raises(ValueError, match="exactly these metrics"):
+        analyze_robustness.calculate_advanced_statistics(
+            summary["per_seed_results"]
+        )
+
+    summary = _valid_summary()
+    summary["per_seed_results"][0]["experiment_C_adaptive"]["rmse"] = float(
+        "inf"
+    )
+    with pytest.raises(ValueError, match="finite number"):
+        analyze_robustness.calculate_advanced_statistics(
+            summary["per_seed_results"]
+        )
+
+
 @pytest.mark.parametrize(
     "mutation,error,match",
     [
