@@ -16,6 +16,14 @@ from src.models.checkpoint import save_checkpoint
 
 DATASET_PATH = ROOT / "results" / "datasets" / "thermal_dataset.pt"
 OUTPUT_DIR = ROOT / "results" / "models" / "baseline"
+EPOCHS = 500
+LEARNING_RATE = 0.001
+BATCH_SIZE = 256
+N_PDE = 256
+N_INITIAL = 128
+N_BOUNDARY = 128
+VALIDATION_FRACTION = 0.2
+TRAINING_SEED = 42
 
 
 def main():
@@ -42,22 +50,26 @@ def main():
     model, history = train_pinn(
         points=points,
         temperatures=temperatures,
-        epochs=500,
-        learning_rate=0.001,
-        batch_size=256,
-        n_pde=256,
-        n_initial=128,
-        n_boundary=128,
-        validation_fraction=0.2,
-        seed=42,
+        epochs=EPOCHS,
+        learning_rate=LEARNING_RATE,
+        batch_size=BATCH_SIZE,
+        n_pde=N_PDE,
+        n_initial=N_INITIAL,
+        n_boundary=N_BOUNDARY,
+        validation_fraction=VALIDATION_FRACTION,
+        seed=TRAINING_SEED,
         device=device,
     )
 
     save_checkpoint(model, model_path)
     save_torch_exclusive(history, history_path)
 
+    validation_samples = max(
+        1,
+        int(len(points) * VALIDATION_FRACTION),
+    )
     summary = {
-        "epochs": 500,
+        "epochs": EPOCHS,
         "optimization_steps": len(history["total_loss"]),
         "updates_per_epoch": 1,
         "training_step_semantics": (
@@ -66,9 +78,9 @@ def main():
             "pass over the training split."
         ),
         "dataset_samples": len(points),
-        "training_samples": int(len(points) * 0.8),
-        "validation_samples": len(points) - int(len(points) * 0.8),
-        "seed": 42,
+        "training_samples": len(points) - validation_samples,
+        "validation_samples": validation_samples,
+        "seed": TRAINING_SEED,
         "device": device,
         "final_total_loss": history["total_loss"][-1],
         "final_data_loss": history["data_loss"][-1],

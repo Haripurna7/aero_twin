@@ -348,7 +348,12 @@ def generate_experiment_report(
 
 
 def main():
-    report = generate_experiment_report()
+    report = generate_experiment_report(
+        model_comparison_path=MODEL_COMPARISON_PATH,
+        robustness_path=ROBUSTNESS_PATH,
+        error_distribution_path=ERROR_DISTRIBUTION_PATH,
+        output_path=OUTPUT_PATH,
+    )
     print(json.dumps(report, indent=4, allow_nan=False))
     print("Saved experiment report:", OUTPUT_PATH)
 

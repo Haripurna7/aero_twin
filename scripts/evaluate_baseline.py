@@ -18,6 +18,9 @@ from src.io_utils import ensure_paths_available, save_json_exclusive
 
 MODEL_PATH = ROOT / "results" / "models" / "baseline" / "pinn_model.pth"
 OUTPUT_PATH = ROOT / "results" / "evaluations" / "baseline" / "evaluation_metrics.json"
+EVALUATION_SAMPLES = 5000
+EVALUATION_SEED = 2026
+TRAINING_SEED = 42
 
 
 def main():
@@ -49,9 +52,9 @@ def main():
 
     # Independent evaluation dataset: separate seed from training.
     test_points, analytical_targets = generate_analytical_dataset(
-        n_samples=5000,
+        n_samples=EVALUATION_SAMPLES,
         diffusion=diffusion,
-        seed=2026,
+        seed=EVALUATION_SEED,
     )
 
     test_points = test_points.to(device)
@@ -67,8 +70,8 @@ def main():
 
     results = {
         "evaluation_samples": len(test_points),
-        "evaluation_seed": 2026,
-        "training_seed": 42,
+        "evaluation_seed": EVALUATION_SEED,
+        "training_seed": TRAINING_SEED,
         "device": str(device),
         "reference": "Analytical heat-equation solution",
         "metrics": metrics,

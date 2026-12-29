@@ -583,7 +583,10 @@ def main(argv=None):
         help="Request deterministic PyTorch kernels where supported.",
     )
     arguments = parser.parse_args(argv)
-    run_robustness_evaluation(deterministic=arguments.deterministic)
+    run_robustness_evaluation(
+        output_dir=OUTPUT_DIR,
+        deterministic=arguments.deterministic,
+    )
 
 
 if __name__ == "__main__":
