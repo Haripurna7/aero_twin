@@ -1,8 +1,13 @@
 
+import math
+import numbers
+
 import torch
 
 
 def _validate_points(points):
+    if not isinstance(points, torch.Tensor):
+        raise TypeError("points must be a PyTorch tensor.")
     if points.ndim != 2 or points.shape[1] != 4:
         raise ValueError(
             "Expected points with shape (batch_size, 4): X, Y, Z, tau."
@@ -10,6 +15,36 @@ def _validate_points(points):
 
     if points.shape[0] == 0:
         raise ValueError("Point batch cannot be empty.")
+    if not points.is_floating_point():
+        raise TypeError("points must have a floating-point dtype.")
+    if not torch.isfinite(points).all():
+        raise ValueError("points contain non-finite values.")
+    if not torch.all((points >= 0.0) & (points <= 1.0)):
+        raise ValueError("All input coordinates must lie in [0, 1].")
+
+
+def _validate_prediction(predictions, points, name):
+    if not isinstance(predictions, torch.Tensor):
+        raise TypeError(f"{name} model output must be a PyTorch tensor.")
+    if predictions.shape != (points.shape[0], 1):
+        raise ValueError(f"{name} model output must have shape (N, 1).")
+    if not torch.isfinite(predictions).all():
+        raise ValueError(f"{name} model output contains non-finite values.")
+
+
+def validate_loss_weights(lambda_pde, lambda_ic, lambda_bc):
+    weights = (lambda_pde, lambda_ic, lambda_bc)
+    for name, weight in zip(
+        ("lambda_pde", "lambda_ic", "lambda_bc"),
+        weights,
+    ):
+        if isinstance(weight, bool) or not isinstance(weight, numbers.Real):
+            raise TypeError(f"{name} must be a numeric scalar.")
+        if not math.isfinite(weight) or weight < 0:
+            raise ValueError(f"{name} must be non-negative and finite.")
+    if not any(weight > 0 for weight in weights):
+        raise ValueError("At least one loss weight must be positive.")
+    return weights
 
 
 def pde_loss(model, physics, points):
@@ -48,6 +83,7 @@ def initial_condition_loss(model, points):
     )
 
     prediction = model(points)
+    _validate_prediction(prediction, points, "initial-condition")
 
     return torch.mean((prediction - target) ** 2)
 
@@ -80,6 +116,7 @@ def boundary_condition_loss(model, points):
         )
 
     prediction = model(points)
+    _validate_prediction(prediction, points, "boundary-condition")
 
     return torch.mean(prediction ** 2)
 
@@ -97,13 +134,7 @@ def compute_total_loss(
     """
     Calculate all PINN loss components and their weighted total.
     """
-    weights = (lambda_pde, lambda_ic, lambda_bc)
-
-    if any(weight < 0 for weight in weights):
-        raise ValueError("Loss weights cannot be negative.")
-
-    if not any(weight > 0 for weight in weights):
-        raise ValueError("At least one loss weight must be positive.")
+    weights = validate_loss_weights(lambda_pde, lambda_ic, lambda_bc)
 
     loss_pde = pde_loss(model, physics, pde_points)
     loss_ic = initial_condition_loss(model, initial_points)

@@ -1,12 +1,15 @@
 
 import math
+import numbers
 
 import torch
 import torch.nn.functional as F
 
+from src.data.data_generator import validate_dataset
 from src.models.pinn_model import PINN
 from src.physics.heat_equation import HeatEquation
 from src.training.losses import compute_total_loss
+from src.training.losses import validate_loss_weights
 from src.training.sampling import (
     sample_collocation_points,
     sample_initial_points,
@@ -46,26 +49,10 @@ def train_pinn(
         history: dictionary containing training metrics
     """
 
-    if not isinstance(points, torch.Tensor):
-        raise TypeError("points must be a PyTorch tensor.")
-
-    if not isinstance(temperatures, torch.Tensor):
-        raise TypeError("temperatures must be a PyTorch tensor.")
-
-    if points.ndim != 2 or points.shape[1] != 4:
-        raise ValueError("points must have shape (N, 4).")
-
-    if temperatures.shape != (points.shape[0], 1):
-        raise ValueError("temperatures must have shape (N, 1).")
+    validate_dataset(points, temperatures)
 
     if points.shape[0] < 2:
         raise ValueError("At least two samples are required.")
-
-    if not torch.isfinite(points).all() or not torch.isfinite(temperatures).all():
-        raise ValueError("Dataset contains non-finite values.")
-
-    if not torch.all((points >= 0) & (points <= 1)):
-        raise ValueError("All input coordinates must lie in [0, 1].")
 
     if isinstance(epochs, bool) or not isinstance(epochs, int) or epochs <= 0:
         raise ValueError("epochs must be a positive integer.")
@@ -81,14 +68,33 @@ def train_pinn(
         if isinstance(count, bool) or not isinstance(count, int) or count <= 0:
             raise ValueError(f"{name} must be a positive integer.")
 
+    if isinstance(learning_rate, bool) or not isinstance(
+        learning_rate,
+        numbers.Real,
+    ):
+        raise TypeError("learning_rate must be numeric.")
+
     if not math.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("learning_rate must be positive and finite.")
 
-    if not 0 < validation_fraction < 1:
+    if (
+        isinstance(validation_fraction, bool)
+        or not isinstance(validation_fraction, numbers.Real)
+    ):
+        raise TypeError("validation_fraction must be numeric.")
+
+    if (
+        not math.isfinite(validation_fraction)
+        or not 0 < validation_fraction < 1
+    ):
         raise ValueError("validation_fraction must be between 0 and 1.")
 
     if isinstance(seed, bool) or not isinstance(seed, int):
         raise TypeError("seed must be an integer.")
+    if seed < 0:
+        raise ValueError("seed must be non-negative.")
+
+    validate_loss_weights(lambda_pde, lambda_ic, lambda_bc)
 
     if not isinstance(adaptive_pde_sampling, bool):
         raise TypeError("adaptive_pde_sampling must be a boolean.")
@@ -118,8 +124,6 @@ def train_pinn(
                 "adaptive_fraction must be between 0 and 1."
             )
 
-    torch.manual_seed(seed)
-
     if device is None:
         device = torch.device(
             "cuda" if torch.cuda.is_available() else "cpu"
@@ -129,6 +133,10 @@ def train_pinn(
 
     if device.type == "cuda" and not torch.cuda.is_available():
         raise ValueError("CUDA was requested but is not available.")
+    if device.type not in ("cpu", "cuda"):
+        raise ValueError(f"Unsupported training device: {device.type}")
+
+    torch.manual_seed(seed)
 
     points = points.to(device=device, dtype=torch.float32)
     temperatures = temperatures.to(device=device, dtype=torch.float32)
@@ -236,6 +244,16 @@ def train_pinn(
         optimizer.zero_grad()
 
         predictions = model(batch_points)
+        if not isinstance(predictions, torch.Tensor):
+            raise TypeError("Model predictions must be a PyTorch tensor.")
+        if predictions.shape != batch_temperatures.shape:
+            raise ValueError(
+                "Model predictions must have the same shape as targets."
+            )
+        if not torch.isfinite(predictions).all():
+            raise FloatingPointError(
+                f"Non-finite model prediction at epoch {epoch + 1}."
+            )
         loss_data = F.mse_loss(predictions, batch_temperatures)
 
         physics_losses = compute_total_loss(
@@ -250,18 +268,52 @@ def train_pinn(
         )
 
         total_loss = loss_data + physics_losses["total"]
+        losses = {
+            "total": total_loss,
+            "data": loss_data,
+            "pde": physics_losses["pde"],
+            "initial": physics_losses["initial"],
+            "boundary": physics_losses["boundary"],
+        }
+        for name, loss in losses.items():
+            if not torch.isfinite(loss):
+                raise FloatingPointError(
+                    f"Non-finite {name} loss at epoch {epoch + 1}."
+                )
 
         total_loss.backward()
+        for name, parameter in model.named_parameters():
+            if parameter.grad is not None and not torch.isfinite(
+                parameter.grad
+            ).all():
+                raise FloatingPointError(
+                    f"Non-finite gradient for {name} at epoch {epoch + 1}."
+                )
         optimizer.step()
+        if any(
+            not torch.isfinite(parameter).all()
+            for parameter in model.parameters()
+        ):
+            raise FloatingPointError(
+                f"Non-finite model parameter at epoch {epoch + 1}."
+            )
 
         model.eval()
 
         with torch.no_grad():
             validation_predictions = model(validation_points)
+            if validation_predictions.shape != validation_temperatures.shape:
+                raise ValueError(
+                    "Validation predictions must have the same shape as targets."
+                )
 
             validation_loss = F.mse_loss(
                 validation_predictions,
                 validation_temperatures,
+            )
+        if not torch.isfinite(validation_loss):
+            raise FloatingPointError(
+                f"Non-finite validation loss at epoch {epoch + 1}."
             )
 
         history["total_loss"].append(total_loss.item())

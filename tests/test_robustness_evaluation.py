@@ -30,6 +30,7 @@ def _seed_result(seed, baseline, adaptive):
         ((42,), ValueError),
         ((42, 42), ValueError),
         ((42, True), TypeError),
+        ((42, -7), ValueError),
         ((42, evaluate_robustness.EVALUATION_SEED), ValueError),
     ],
 )

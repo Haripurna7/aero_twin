@@ -1,4 +1,5 @@
 
+import pytest
 import torch
 
 from scripts.compare_models import (
@@ -8,6 +9,7 @@ from scripts.compare_models import (
     create_constraint_points,
     evaluate_constraints,
     extract_training_metadata,
+    load_json,
 )
 
 
@@ -150,3 +152,26 @@ def test_adaptive_training_metadata_is_extracted():
     assert seed == 42
     assert metrics["final_total_loss"] == 0.02
     assert metrics["final_validation_loss"] == 0.006
+
+
+def test_training_metadata_rejects_non_finite_loss():
+    summary = {
+        "seed": 42,
+        "final_total_loss": float("nan"),
+        "final_data_loss": 0.0,
+        "final_pde_loss": 0.0,
+        "final_initial_loss": 0.0,
+        "final_boundary_loss": 0.0,
+        "final_validation_loss": 0.0,
+    }
+
+    with pytest.raises(ValueError, match="finite"):
+        extract_training_metadata("baseline", summary)
+
+
+def test_model_comparison_json_rejects_non_finite_constant(tmp_path):
+    path = tmp_path / "comparison.json"
+    path.write_text('{"metric": NaN}', encoding="utf-8")
+
+    with pytest.raises(ValueError, match="Non-finite JSON"):
+        load_json(path)

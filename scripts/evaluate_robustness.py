@@ -50,6 +50,8 @@ def validate_seeds(seeds):
 
     if any(isinstance(seed, bool) or not isinstance(seed, int) for seed in seeds):
         raise TypeError("Each seed must be an integer.")
+    if any(seed < 0 for seed in seeds):
+        raise ValueError("Each seed must be non-negative.")
 
     if len(set(seeds)) != len(seeds):
         raise ValueError("seeds must be unique.")

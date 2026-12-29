@@ -4,6 +4,7 @@ import torch
 
 from src.data.data_generator import (
     generate_analytical_dataset,
+    load_dataset,
     save_dataset,
 )
 
@@ -64,6 +65,26 @@ def test_dataset_can_be_saved_and_loaded(tmp_path):
     assert torch.equal(loaded["temperatures"], temperatures)
 
 
+def test_dataset_load_validates_saved_payload(tmp_path):
+    points, temperatures = generate_analytical_dataset(10)
+    path = tmp_path / "valid.pt"
+    torch.save({"points": points, "temperatures": temperatures}, path)
+
+    loaded_points, loaded_temperatures = load_dataset(path)
+    assert torch.equal(loaded_points, points)
+    assert torch.equal(loaded_temperatures, temperatures)
+
+    invalid_path = tmp_path / "invalid.pt"
+    torch.save({"points": points}, invalid_path)
+    with pytest.raises(ValueError, match="exactly"):
+        load_dataset(invalid_path)
+
+
+def test_dataset_load_reports_missing_file(tmp_path):
+    with pytest.raises(FileNotFoundError, match="Dataset not found"):
+        load_dataset(tmp_path / "missing.pt")
+
+
 def test_invalid_sample_count_is_rejected():
     with pytest.raises(ValueError):
         generate_analytical_dataset(0)
@@ -112,3 +133,16 @@ def test_dataset_save_rejects_empty_dataset(tmp_path):
             torch.empty(0, 1),
             tmp_path / "empty.pt",
         )
+
+
+def test_dataset_generation_rejects_negative_seed():
+    with pytest.raises(ValueError, match="non-negative"):
+        generate_analytical_dataset(10, seed=-1)
+
+
+def test_dataset_save_rejects_out_of_range_normalized_temperature(tmp_path):
+    points, temperatures = generate_analytical_dataset(10)
+    temperatures[0, 0] = 1.1
+
+    with pytest.raises(ValueError, match=r"\[0, 1\]"):
+        save_dataset(points, temperatures, tmp_path / "invalid.pt")

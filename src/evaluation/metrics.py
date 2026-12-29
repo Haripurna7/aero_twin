@@ -1,4 +1,6 @@
 
+import math
+
 import torch
 
 
@@ -20,6 +22,10 @@ def calculate_metrics(predictions, targets):
         raise ValueError(
             "predictions and targets must have the same shape"
         )
+    if predictions.device != targets.device:
+        raise ValueError("predictions and targets must be on the same device")
+    if not predictions.is_floating_point() or not targets.is_floating_point():
+        raise TypeError("predictions and targets must be floating-point tensors")
 
     if predictions.numel() == 0:
         raise ValueError(
@@ -32,23 +38,42 @@ def calculate_metrics(predictions, targets):
     if not torch.isfinite(targets).all():
         raise ValueError("targets contain non-finite values")
 
-    errors = predictions - targets
+    calculations_predictions = predictions.to(dtype=torch.float64)
+    calculations_targets = targets.to(dtype=torch.float64)
+    errors = calculations_predictions - calculations_targets
+    if not torch.isfinite(errors).all():
+        raise FloatingPointError("Prediction errors are non-finite.")
 
-    mae = torch.mean(torch.abs(errors))
-    rmse = torch.sqrt(torch.mean(errors ** 2))
+    absolute_errors = torch.abs(errors)
+    mae = torch.sum(absolute_errors / errors.numel())
+
+    def stable_vector_norm(values):
+        scale = torch.max(torch.abs(values))
+        if scale.item() == 0.0:
+            return scale
+        return scale * torch.linalg.vector_norm(values / scale)
+
+    rmse = stable_vector_norm(errors) / math.sqrt(errors.numel())
     max_error = torch.max(torch.abs(errors))
 
-    denominator = torch.linalg.vector_norm(targets)
-    numerator = torch.linalg.vector_norm(errors)
+    denominator = stable_vector_norm(calculations_targets)
+    numerator = stable_vector_norm(errors)
 
     if denominator.item() == 0.0:
         relative_l2 = None
     else:
         relative_l2 = (numerator / denominator).item()
 
-    return {
+    result = {
         "mae": mae.item(),
         "rmse": rmse.item(),
         "max_absolute_error": max_error.item(),
         "relative_l2_error": relative_l2,
     }
+    if any(
+        not torch.isfinite(torch.tensor(value, dtype=torch.float64))
+        for value in result.values()
+        if value is not None
+    ):
+        raise FloatingPointError("Calculated metrics contain non-finite values.")
+    return result

@@ -53,3 +53,83 @@ def test_training_rejects_mismatched_targets():
 
     with pytest.raises(ValueError):
         train_pinn(points, temperatures[:10], epochs=1)
+
+
+@pytest.mark.parametrize(
+    "option,value,error",
+    [
+        ("learning_rate", float("nan"), ValueError),
+        ("learning_rate", "fast", TypeError),
+        ("validation_fraction", float("nan"), ValueError),
+        ("validation_fraction", True, TypeError),
+        ("seed", -1, ValueError),
+    ],
+)
+def test_training_rejects_invalid_numeric_options(option, value, error):
+    points, temperatures = generate_analytical_dataset(20)
+
+    with pytest.raises(error):
+        train_pinn(
+            points,
+            temperatures,
+            epochs=1,
+            **{option: value},
+        )
+
+
+def test_training_is_reproducible_with_same_seed():
+    points, temperatures = generate_analytical_dataset(24, seed=13)
+    arguments = {
+        "epochs": 2,
+        "batch_size": 8,
+        "n_pde": 4,
+        "n_initial": 4,
+        "n_boundary": 4,
+        "seed": 13,
+        "device": "cpu",
+    }
+
+    model_a, history_a = train_pinn(points, temperatures, **arguments)
+    model_b, history_b = train_pinn(points, temperatures, **arguments)
+
+    for value_a, value_b in zip(
+        model_a.state_dict().values(),
+        model_b.state_dict().values(),
+    ):
+        assert torch.equal(value_a, value_b)
+    assert history_a == history_b
+
+
+def test_training_rejects_empty_dataset():
+    with pytest.raises(ValueError, match="cannot be empty"):
+        train_pinn(torch.empty(0, 4), torch.empty(0, 1), epochs=1)
+
+
+def test_training_fails_fast_on_non_finite_loss(monkeypatch):
+    points, temperatures = generate_analytical_dataset(20)
+
+    def non_finite_loss(**kwargs):
+        loss = torch.tensor(float("nan"))
+        zero = torch.tensor(0.0)
+        return {
+            "total": loss,
+            "pde": loss,
+            "initial": zero,
+            "boundary": zero,
+        }
+
+    monkeypatch.setattr(
+        "src.training.trainer.compute_total_loss",
+        non_finite_loss,
+    )
+    with pytest.raises(FloatingPointError, match="Non-finite total loss"):
+        train_pinn(
+            points,
+            temperatures,
+            epochs=1,
+            batch_size=8,
+            n_pde=4,
+            n_initial=4,
+            n_boundary=4,
+            device="cpu",
+        )

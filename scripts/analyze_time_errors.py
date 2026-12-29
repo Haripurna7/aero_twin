@@ -11,6 +11,8 @@ sys.path.insert(0, str(ROOT))
 from src.models.pinn_model import PINN
 from src.physics.heat_equation import HeatEquation
 from src.evaluation.time_analysis import evaluate_time_slices
+from src.models.checkpoint import load_checkpoint
+from src.io_utils import ensure_paths_available, save_json_exclusive
 
 
 RESULTS_DIR = ROOT / "results"
@@ -37,20 +39,7 @@ SEED = 2026
 
 
 def load_model(model_path, device):
-    if not model_path.exists():
-        raise FileNotFoundError(
-            f"Model checkpoint not found: {model_path}"
-        )
-
-    model = PINN().to(device)
-
-    state_dict = torch.load(
-        model_path,
-        map_location=device,
-        weights_only=True,
-    )
-
-    model.load_state_dict(state_dict)
+    model = load_checkpoint(PINN(), model_path, device)
     model.eval()
 
     return model
@@ -62,7 +51,8 @@ def main():
     )
 
     diffusion = HeatEquation().diffusion
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_path = OUTPUT_DIR / "time_error_analysis.json"
+    ensure_paths_available((output_path,))
 
     results = {
         "project": "AeroTwin",
@@ -104,10 +94,7 @@ def main():
                 f"{item['max_absolute_error']:<15.6f}"
             )
 
-    output_path = OUTPUT_DIR / "time_error_analysis.json"
-
-    with open(output_path, "w", encoding="utf-8") as file:
-        json.dump(results, file, indent=4, allow_nan=False)
+    save_json_exclusive(results, output_path)
 
     print("\nTIME-DEPENDENT EVALUATION COMPLETED")
     print("Saved:", output_path)

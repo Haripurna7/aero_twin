@@ -12,6 +12,8 @@ from src.data.data_generator import generate_analytical_dataset
 from src.evaluation.metrics import calculate_metrics
 from src.physics.heat_equation import HeatEquation
 from src.models import pinn_model
+from src.models.checkpoint import load_checkpoint
+from src.io_utils import ensure_paths_available, save_json_exclusive
 
 
 MODEL_PATH = ROOT / "results" / "models" / "baseline" / "pinn_model.pth"
@@ -21,6 +23,7 @@ OUTPUT_PATH = ROOT / "results" / "evaluations" / "baseline" / "evaluation_metric
 def main():
     if not MODEL_PATH.exists():
         raise FileNotFoundError(f"Model not found: {MODEL_PATH}")
+    ensure_paths_available((OUTPUT_PATH,))
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -39,15 +42,7 @@ def main():
             "src/models/pinn_model.py"
         )
 
-    model = model_classes[0]().to(device)
-
-    state_dict = torch.load(
-        MODEL_PATH,
-        map_location=device,
-        weights_only=True,
-    )
-
-    model.load_state_dict(state_dict)
+    model = load_checkpoint(model_classes[0](), MODEL_PATH, device)
     model.eval()
 
     diffusion = HeatEquation().diffusion
@@ -79,10 +74,7 @@ def main():
         "metrics": metrics,
     }
 
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as file:
-        json.dump(results, file, indent=4)
+    save_json_exclusive(results, OUTPUT_PATH)
 
     print("========== AEROTWIN MODEL EVALUATION ==========")
     print(json.dumps(results, indent=4))

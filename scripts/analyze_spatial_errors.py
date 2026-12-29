@@ -11,6 +11,8 @@ sys.path.insert(0, str(ROOT))
 from src.models.pinn_model import PINN
 from src.physics.heat_equation import HeatEquation
 from src.evaluation.spatial_analysis import evaluate_spatial_regions
+from src.models.checkpoint import load_checkpoint
+from src.io_utils import ensure_paths_available, save_json_exclusive
 
 
 RESULTS_DIR = ROOT / "results"
@@ -33,20 +35,7 @@ SEED = 2026
 
 
 def load_model(model_path, device):
-    if not model_path.exists():
-        raise FileNotFoundError(
-            f"Model checkpoint not found: {model_path}"
-        )
-
-    model = PINN().to(device)
-
-    state_dict = torch.load(
-        model_path,
-        map_location=device,
-        weights_only=True,
-    )
-
-    model.load_state_dict(state_dict)
+    model = load_checkpoint(PINN(), model_path, device)
     model.eval()
 
     return model
@@ -60,7 +49,8 @@ def main():
     diffusion = HeatEquation().diffusion
 
     output_dir = RESULTS_DIR / "evaluations"
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / "spatial_error_analysis.json"
+    ensure_paths_available((output_path,))
 
     report = {
         "project": "AeroTwin",
@@ -119,10 +109,7 @@ def main():
                 f"RMSE: {worst_region['rmse']:.6f}"
             )
 
-    output_path = output_dir / "spatial_error_analysis.json"
-
-    with open(output_path, "w", encoding="utf-8") as file:
-        json.dump(report, file, indent=4, allow_nan=False)
+    save_json_exclusive(report, output_path)
 
     print("\nSPATIAL ERROR ANALYSIS COMPLETED")
     print("Saved:", output_path)

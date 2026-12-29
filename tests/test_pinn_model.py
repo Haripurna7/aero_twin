@@ -46,3 +46,22 @@ def test_pinn_rejects_invalid_input_shape():
 def test_pinn_rejects_invalid_hidden_layers():
     with pytest.raises(ValueError):
         PINN(hidden_layers=(64, 0, 32))
+
+
+def test_pinn_supports_configured_input_and_output_dimensions():
+    model = PINN(input_dim=5, output_dim=2, hidden_layers=(8,))
+
+    assert model(torch.rand(3, 5)).shape == (3, 2)
+
+
+@pytest.mark.parametrize(
+    "hidden_layers,error",
+    [
+        ((8, 2.5), TypeError),
+        ((8, True), TypeError),
+        ((), ValueError),
+    ],
+)
+def test_pinn_rejects_invalid_hidden_layer_definitions(hidden_layers, error):
+    with pytest.raises(error):
+        PINN(hidden_layers=hidden_layers)

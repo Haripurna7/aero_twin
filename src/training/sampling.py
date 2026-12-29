@@ -115,11 +115,17 @@ def select_residual_based_points(
 
     if candidate_points.shape[0] == 0:
         raise ValueError("candidate_points cannot be empty.")
+    if not candidate_points.is_floating_point():
+        raise TypeError("candidate_points must have a floating-point dtype.")
 
     if residuals.numel() != candidate_points.shape[0]:
         raise ValueError(
             "There must be exactly one residual value per candidate point."
         )
+    if not residuals.is_floating_point():
+        raise TypeError("residuals must have a floating-point dtype.")
+    if residuals.device != candidate_points.device:
+        raise ValueError("candidate_points and residuals must share a device.")
 
     if not torch.isfinite(candidate_points).all():
         raise ValueError("candidate_points contains non-finite values.")

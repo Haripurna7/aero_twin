@@ -23,10 +23,27 @@ class PINN(nn.Module):
     ):
         super().__init__()
 
+        if (
+            isinstance(input_dim, bool)
+            or not isinstance(input_dim, int)
+            or isinstance(output_dim, bool)
+            or not isinstance(output_dim, int)
+        ):
+            raise TypeError("Input and output dimensions must be integers.")
+
         if input_dim <= 0 or output_dim <= 0:
             raise ValueError("Input and output dimensions must be positive.")
+        self.input_dim = input_dim
+        self.output_dim = output_dim
 
-        if not hidden_layers or any(width <= 0 for width in hidden_layers):
+        if not isinstance(hidden_layers, (tuple, list)) or not hidden_layers:
+            raise ValueError("Hidden layers must be a non-empty sequence.")
+        if any(
+            isinstance(width, bool) or not isinstance(width, int)
+            for width in hidden_layers
+        ):
+            raise TypeError("Hidden layer widths must be integers.")
+        if any(width <= 0 for width in hidden_layers):
             raise ValueError("Hidden layers must contain positive neuron counts.")
 
         layers = []
@@ -51,9 +68,11 @@ class PINN(nn.Module):
         self.network = nn.Sequential(*layers)
 
     def forward(self, points):
-        if points.ndim != 2 or points.shape[1] != 4:
+        if not isinstance(points, torch.Tensor):
+            raise TypeError("points must be a PyTorch tensor.")
+        if points.ndim != 2 or points.shape[1] != self.input_dim:
             raise ValueError(
-                "Expected input shape (batch_size, 4): X, Y, Z, tau."
+                f"Expected input shape (batch_size, {self.input_dim})."
             )
 
         return self.network(points)

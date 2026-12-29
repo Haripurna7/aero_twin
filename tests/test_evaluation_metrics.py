@@ -80,3 +80,38 @@ def test_metrics_reject_non_finite_targets():
 
     with pytest.raises(ValueError):
         calculate_metrics(predictions, targets)
+
+
+def test_metrics_accumulate_low_precision_tensors_in_float64():
+    predictions = torch.tensor([[0.5], [1.5]], dtype=torch.float16)
+    targets = torch.tensor([[0.0], [1.0]], dtype=torch.float16)
+
+    metrics = calculate_metrics(predictions, targets)
+
+    assert metrics["mae"] == pytest.approx(0.5)
+    assert metrics["rmse"] == pytest.approx(0.5)
+    assert metrics["max_absolute_error"] == pytest.approx(0.5)
+
+
+def test_metrics_rejects_unrepresentable_error():
+    predictions = torch.tensor([[1.7e308]], dtype=torch.float64)
+    targets = torch.tensor([[-1.7e308]], dtype=torch.float64)
+
+    with pytest.raises(FloatingPointError, match="errors are non-finite"):
+        calculate_metrics(predictions, targets)
+
+
+def test_metrics_handles_large_finite_error_without_intermediate_overflow():
+    predictions = torch.tensor([[1.0e200], [-1.0e200]], dtype=torch.float64)
+    targets = torch.zeros_like(predictions)
+
+    metrics = calculate_metrics(predictions, targets)
+
+    assert metrics["mae"] == pytest.approx(1.0e200)
+    assert metrics["rmse"] == pytest.approx(1.0e200)
+    assert metrics["max_absolute_error"] == pytest.approx(1.0e200)
+
+
+def test_metrics_rejects_integer_tensors():
+    with pytest.raises(TypeError, match="floating-point"):
+        calculate_metrics(torch.tensor([[1]]), torch.tensor([[1]]))

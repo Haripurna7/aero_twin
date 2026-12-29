@@ -9,9 +9,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.training.trainer import train_pinn
+from src.data.data_generator import load_dataset
 from src.physics.heat_equation import HeatEquation
 from src.data.data_generator import generate_analytical_dataset
 from src.evaluation.metrics import calculate_metrics
+from src.io_utils import ensure_paths_available, save_json_exclusive, save_torch_exclusive
+from src.models.checkpoint import save_checkpoint
 
 
 DATASET_PATH = ROOT / "results" / "datasets" / "thermal_dataset.pt"
@@ -94,6 +97,12 @@ def run_experiment(
     evaluation_targets,
     device,
 ):
+    experiment_dir = OUTPUT_DIR / name
+    model_path = experiment_dir / "pinn_model.pth"
+    history_path = experiment_dir / "training_history.pt"
+    summary_path = experiment_dir / "experiment_summary.json"
+    ensure_paths_available((model_path, history_path, summary_path))
+
     print(f"\n========== {name} ==========")
     print("Loss weights:", weights)
 
@@ -114,14 +123,10 @@ def run_experiment(
         lambda_bc=weights["boundary"],
     )
 
-    experiment_dir = OUTPUT_DIR / name
     experiment_dir.mkdir(parents=True, exist_ok=True)
 
-    model_path = experiment_dir / "pinn_model.pth"
-    history_path = experiment_dir / "training_history.pt"
-
-    torch.save(model.state_dict(), model_path)
-    torch.save(history, history_path)
+    save_checkpoint(model, model_path)
+    save_torch_exclusive(history, history_path)
 
     model.eval()
 
@@ -154,10 +159,7 @@ def run_experiment(
         "constraint_metrics": constraint_metrics,
     }
 
-    summary_path = experiment_dir / "experiment_summary.json"
-
-    with open(summary_path, "w", encoding="utf-8") as file:
-        json.dump(summary, file, indent=4)
+    save_json_exclusive(summary, summary_path)
 
     print("\nIndependent evaluation:")
     print(json.dumps(prediction_metrics, indent=4))
@@ -175,16 +177,19 @@ def main():
     if not DATASET_PATH.exists():
         raise FileNotFoundError(f"Dataset not found: {DATASET_PATH}")
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_paths = [OUTPUT_DIR / "experiment_comparison.json"]
+    for experiment_name in ("experiment_A", "experiment_B"):
+        experiment_dir = OUTPUT_DIR / experiment_name
+        output_paths.extend(
+            (
+                experiment_dir / "pinn_model.pth",
+                experiment_dir / "training_history.pt",
+                experiment_dir / "experiment_summary.json",
+            )
+        )
+    ensure_paths_available(output_paths)
 
-    dataset = torch.load(
-        DATASET_PATH,
-        map_location="cpu",
-        weights_only=True,
-    )
-
-    points = dataset["points"]
-    temperatures = dataset["temperatures"]
+    points, temperatures = load_dataset(DATASET_PATH, map_location="cpu")
 
     device = torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
@@ -239,8 +244,7 @@ def main():
 
     comparison_path = OUTPUT_DIR / "experiment_comparison.json"
 
-    with open(comparison_path, "w", encoding="utf-8") as file:
-        json.dump(all_results, file, indent=4)
+    save_json_exclusive(all_results, comparison_path)
 
     print("\n========== EXPERIMENTS COMPLETED ==========")
     print("Comparison saved:", comparison_path)

@@ -1,6 +1,7 @@
 
 import sys
 import json
+import math
 from pathlib import Path
 
 import torch
@@ -14,6 +15,12 @@ from src.physics.heat_equation import HeatEquation
 from src.data.data_generator import generate_analytical_dataset
 from src.data.analytical_solution import analytical_solution
 from src.evaluation.metrics import calculate_metrics
+from src.io_utils import (
+    ensure_paths_available,
+    save_figure_exclusive,
+    save_json_exclusive,
+)
+from src.models.checkpoint import load_checkpoint
 
 
 RESULTS_DIR = ROOT / "results"
@@ -54,22 +61,27 @@ def load_json(path):
         raise FileNotFoundError(f"Required file not found: {path}")
 
     with open(path, "r", encoding="utf-8") as file:
-        return json.load(file)
+        data = json.load(file, parse_constant=_reject_json_constant)
+    if not isinstance(data, dict):
+        raise ValueError(f"Expected a JSON object in {path}")
+    return data
+
+
+def _reject_json_constant(value):
+    raise ValueError(f"Non-finite JSON value is not allowed: {value}")
+
+
+def _validate_finite_number(value, name):
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+    ):
+        raise ValueError(f"{name} must be a finite number.")
 
 
 def load_model(model_path, device):
-    if not model_path.exists():
-        raise FileNotFoundError(f"Model checkpoint not found: {model_path}")
-
-    model = PINN().to(device)
-
-    state_dict = torch.load(
-        model_path,
-        map_location=device,
-        weights_only=True,
-    )
-
-    model.load_state_dict(state_dict)
+    model = load_checkpoint(PINN(), model_path, device)
     model.eval()
 
     return model
@@ -203,6 +215,9 @@ def evaluate_constraints(
 
 
 def extract_training_metadata(name, summary):
+    if not isinstance(summary, dict):
+        raise TypeError("training summary must be a dictionary.")
+
     if name == "baseline":
         loss_weights = {
             "pde": 1.0,
@@ -254,6 +269,21 @@ def extract_training_metadata(name, summary):
             "final_boundary_loss": summary["final_boundary_loss"],
             "final_validation_loss": summary["final_validation_loss"],
         }
+
+    if isinstance(training_seed, bool) or not isinstance(training_seed, int):
+        raise ValueError("training seed must be an integer.")
+    if training_seed < 0:
+        raise ValueError("training seed must be non-negative.")
+    if not isinstance(loss_weights, dict):
+        raise ValueError("loss_weights must be a dictionary.")
+    for key, value in loss_weights.items():
+        _validate_finite_number(value, f"loss_weights.{key}")
+        if value < 0:
+            raise ValueError(f"loss_weights.{key} cannot be negative.")
+    for key, value in training_metrics.items():
+        _validate_finite_number(value, key)
+        if value < 0:
+            raise ValueError(f"{key} cannot be negative.")
 
     return loss_weights, training_seed, training_metrics
 
@@ -360,7 +390,8 @@ def generate_plots(results):
     plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
 
-    plt.savefig(
+    save_figure_exclusive(
+        plt.gcf(),
         PLOT_DIR / "model_comparison_mae_rmse.png",
         dpi=300,
     )
@@ -375,7 +406,8 @@ def generate_plots(results):
     plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
 
-    plt.savefig(
+    save_figure_exclusive(
+        plt.gcf(),
         PLOT_DIR / "model_comparison_validation_loss.png",
         dpi=300,
     )
@@ -384,8 +416,13 @@ def generate_plots(results):
 
 
 def main():
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    PLOT_DIR.mkdir(parents=True, exist_ok=True)
+    ensure_paths_available(
+        (
+            OUTPUT_DIR / "model_comparison.json",
+            PLOT_DIR / "model_comparison_mae_rmse.png",
+            PLOT_DIR / "model_comparison_validation_loss.png",
+        )
+    )
 
     device = torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
@@ -431,8 +468,7 @@ def main():
 
     output_path = OUTPUT_DIR / "model_comparison.json"
 
-    with open(output_path, "w", encoding="utf-8") as file:
-        json.dump(comparison, file, indent=4, allow_nan=False)
+    save_json_exclusive(comparison, output_path)
 
     generate_plots(results)
 

@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.analyze_robustness import validate_robustness_outputs
 from scripts.evaluate_robustness import MODEL_NAMES
 from src.data.data_generator import generate_analytical_dataset
+from src.models.checkpoint import load_checkpoint
 from src.models.pinn_model import PINN
 from src.physics.heat_equation import HeatEquation
 
@@ -130,13 +131,7 @@ def generate_error_distribution_report(
                 raise FileNotFoundError(
                     f"Model checkpoint not found: {checkpoint_path}"
                 )
-            model = PINN().to(device)
-            state_dict = torch.load(
-                checkpoint_path,
-                map_location=device,
-                weights_only=True,
-            )
-            model.load_state_dict(state_dict)
+            model = load_checkpoint(PINN(), checkpoint_path, device)
             model.eval()
             with torch.no_grad():
                 predictions = model(points)

@@ -240,6 +240,36 @@ def test_plot_spatial_heatmaps_rejects_missing_regions(
         visualization.plot_spatial_heatmaps(spatial_data)
 
 
+def test_spatial_validation_rejects_non_finite_region_before_plotting(
+    spatial_data,
+    tmp_path,
+    monkeypatch,
+):
+    monkeypatch.setattr(visualization, "OUTPUT_DIR", tmp_path)
+    spatial_data["models"]["baseline"]["time_slices"][0]["regions"][0][
+        "mae"
+    ] = float("nan")
+
+    with pytest.raises(ValueError, match="finite non-negative"):
+        visualization.plot_spatial_heatmaps(spatial_data)
+
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_spatial_heatmap_allows_zero_regional_error(spatial_data, tmp_path, monkeypatch):
+    for model in spatial_data["models"].values():
+        for time_slice in model["time_slices"]:
+            for region in time_slice["regions"]:
+                region["mae"] = 0.0
+    monkeypatch.setattr(visualization, "OUTPUT_DIR", tmp_path)
+
+    visualization.plot_spatial_heatmaps(spatial_data)
+
+    assert (
+        tmp_path / "spatial_mae_heatmap_tau_0.0.png"
+    ).is_file()
+
+
 def test_plot_worst_region_comparison_generates_figure(
     spatial_data,
     tmp_path,
@@ -266,3 +296,32 @@ def test_plot_time_comparison_rejects_empty_time_slices(
 
     with pytest.raises(ValueError, match="time slices"):
         visualization.plot_time_comparison(time_data)
+
+
+def test_plot_time_comparison_rejects_non_finite_metric(time_data):
+    time_data["models"]["baseline"]["time_slices"][0]["mae"] = float("nan")
+
+    with pytest.raises(ValueError, match="finite non-negative"):
+        visualization.plot_time_comparison(time_data)
+
+
+def test_plot_time_comparison_requires_matching_time_points(time_data):
+    time_data["models"]["experiment_C_adaptive"]["time_slices"].pop()
+
+    with pytest.raises(ValueError, match="same time points"):
+        visualization.plot_time_comparison(time_data)
+
+
+def test_spatial_heatmap_supports_perfect_zero_error(spatial_data, tmp_path, monkeypatch):
+    for model in spatial_data["models"].values():
+        for time_slice in model["time_slices"]:
+            for region in time_slice["regions"]:
+                region["mae"] = 0.0
+    monkeypatch.setattr(visualization, "OUTPUT_DIR", tmp_path)
+
+    visualization.plot_spatial_heatmaps(spatial_data)
+
+    for tau in [0.0, 0.5, 1.0]:
+        assert (
+            tmp_path / f"spatial_mae_heatmap_tau_{tau:.1f}.png"
+        ).is_file()

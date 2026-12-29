@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.training.trainer import train_pinn
+from src.data.data_generator import load_dataset
+from src.io_utils import ensure_paths_available, save_json_exclusive, save_torch_exclusive
+from src.models.checkpoint import save_checkpoint
 
 
 DATASET_PATH = ROOT / "results" / "datasets" / "thermal_dataset.pt"
@@ -21,16 +24,11 @@ def main():
             f"Dataset not found: {DATASET_PATH}"
         )
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-    dataset = torch.load(
-        DATASET_PATH,
-        map_location="cpu",
-        weights_only=True,
-    )
-
-    points = dataset["points"]
-    temperatures = dataset["temperatures"]
+    points, temperatures = load_dataset(DATASET_PATH, map_location="cpu")
+    model_path = OUTPUT_DIR / "pinn_model.pth"
+    history_path = OUTPUT_DIR / "training_history.pt"
+    metrics_path = OUTPUT_DIR / "training_summary.json"
+    ensure_paths_available((model_path, history_path, metrics_path))
 
     print("========== AEROTWIN BASELINE TRAINING ==========")
     print("Dataset samples:", len(points))
@@ -54,13 +52,8 @@ def main():
         device=device,
     )
 
-    model_path = OUTPUT_DIR / "pinn_model.pth"
-    history_path = OUTPUT_DIR / "training_history.pt"
-    metrics_path = OUTPUT_DIR / "training_summary.json"
-
-    torch.save(model.state_dict(), model_path)
-
-    torch.save(history, history_path)
+    save_checkpoint(model, model_path)
+    save_torch_exclusive(history, history_path)
 
     summary = {
         "epochs": 500,
@@ -77,8 +70,7 @@ def main():
         "final_validation_loss": history["validation_loss"][-1],
     }
 
-    with open(metrics_path, "w", encoding="utf-8") as file:
-        json.dump(summary, file, indent=4)
+    save_json_exclusive(summary, metrics_path)
 
     print("\n========== TRAINING COMPLETED ==========")
     print(json.dumps(summary, indent=4))

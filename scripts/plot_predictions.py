@@ -13,6 +13,12 @@ sys.path.insert(0, str(ROOT))
 from src.models import pinn_model
 from src.physics.heat_equation import HeatEquation
 from src.data.analytical_solution import analytical_solution
+from src.models.checkpoint import load_checkpoint
+from src.io_utils import (
+    ensure_paths_available,
+    save_figure_exclusive,
+    save_json_exclusive,
+)
 
 
 MODEL_PATH = ROOT / "results" / "models" / "baseline" / "pinn_model.pth"
@@ -27,7 +33,9 @@ def main():
     if not MODEL_PATH.exists():
         raise FileNotFoundError(f"Model not found: {MODEL_PATH}")
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    plot_path = OUTPUT_DIR / "prediction_comparison.png"
+    metrics_path = OUTPUT_DIR / "prediction_metrics.json"
+    ensure_paths_available((plot_path, metrics_path))
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -43,15 +51,7 @@ def main():
     if len(model_classes) != 1:
         raise RuntimeError("Could not uniquely identify the PINN model class.")
 
-    model = model_classes[0]().to(device)
-
-    state_dict = torch.load(
-        MODEL_PATH,
-        map_location=device,
-        weights_only=True,
-    )
-
-    model.load_state_dict(state_dict)
+    model = load_checkpoint(model_classes[0](), MODEL_PATH, device)
     model.eval()
 
     diffusion = HeatEquation().diffusion
@@ -151,14 +151,10 @@ def main():
 
     plt.tight_layout()
 
-    plot_path = OUTPUT_DIR / "prediction_comparison.png"
-    plt.savefig(plot_path, dpi=300)
+    save_figure_exclusive(fig, plot_path, dpi=300)
     plt.close()
 
-    metrics_path = OUTPUT_DIR / "prediction_metrics.json"
-
-    with open(metrics_path, "w", encoding="utf-8") as file:
-        json.dump(metrics, file, indent=4)
+    save_json_exclusive(metrics, metrics_path)
 
     print("\n========== PREDICTION VISUALIZATION COMPLETED ==========")
     print("Plot saved:", plot_path)

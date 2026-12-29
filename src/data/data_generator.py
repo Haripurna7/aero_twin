@@ -6,6 +6,7 @@ from pathlib import Path
 import torch
 
 from src.data.analytical_solution import analytical_solution
+from src.io_utils import save_torch_exclusive
 
 
 def generate_analytical_dataset(
@@ -31,6 +32,8 @@ def generate_analytical_dataset(
 
     if not isinstance(seed, int) or isinstance(seed, bool):
         raise TypeError("seed must be an integer.")
+    if seed < 0:
+        raise ValueError("seed must be non-negative.")
 
     if isinstance(diffusion, bool) or not isinstance(diffusion, numbers.Real):
         raise TypeError("diffusion must be numeric.")
@@ -63,18 +66,36 @@ def save_dataset(points, temperatures, output_path):
     validate_dataset(points, temperatures)
 
     output_path = Path(output_path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+    return save_torch_exclusive(
+        {
+            "points": points.detach().cpu(),
+            "temperatures": temperatures.detach().cpu(),
+        },
+        output_path,
+    )
 
-    with output_path.open("xb") as file:
-        torch.save(
-            {
-                "points": points.detach().cpu(),
-                "temperatures": temperatures.detach().cpu(),
-            },
-            file,
+
+def load_dataset(input_path, map_location="cpu"):
+    input_path = Path(input_path)
+    if not input_path.is_file():
+        raise FileNotFoundError(f"Dataset not found: {input_path}")
+
+    dataset = torch.load(
+        input_path,
+        map_location=map_location,
+        weights_only=True,
+    )
+    if not isinstance(dataset, dict):
+        raise ValueError("Dataset file must contain a dictionary.")
+    if set(dataset) != {"points", "temperatures"}:
+        raise ValueError(
+            "Dataset file must contain exactly 'points' and 'temperatures'."
         )
 
-    return output_path
+    points = dataset["points"]
+    temperatures = dataset["temperatures"]
+    validate_dataset(points, temperatures)
+    return points, temperatures
 
 
 def validate_dataset(points, temperatures):
@@ -98,3 +119,5 @@ def validate_dataset(points, temperatures):
         raise ValueError("temperatures contain non-finite values.")
     if not torch.all((points >= 0.0) & (points <= 1.0)):
         raise ValueError("All input coordinates must lie in [0, 1].")
+    if not torch.all((temperatures >= 0.0) & (temperatures <= 1.0)):
+        raise ValueError("Normalized temperatures must lie in [0, 1].")

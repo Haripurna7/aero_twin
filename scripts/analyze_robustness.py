@@ -30,6 +30,7 @@ from scripts.evaluate_robustness import (
 )
 from src.data.data_generator import generate_analytical_dataset
 from src.evaluation.metrics import calculate_metrics
+from src.models.checkpoint import load_checkpoint
 from src.models.pinn_model import PINN
 from src.physics.heat_equation import HeatEquation
 
@@ -311,13 +312,7 @@ def validate_robustness_outputs(output_dir=INPUT_DIR):
                     f"seed {seed}, {model_name}."
                 )
 
-            model = PINN()
-            state_dict = torch.load(
-                checkpoint_path,
-                map_location="cpu",
-                weights_only=True,
-            )
-            model.load_state_dict(state_dict)
+            model = load_checkpoint(PINN(), checkpoint_path, "cpu")
             model.eval()
             with torch.no_grad():
                 predictions = model(test_points)

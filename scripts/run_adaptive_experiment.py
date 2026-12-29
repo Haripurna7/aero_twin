@@ -10,11 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.training.trainer import train_pinn
+from src.data.data_generator import load_dataset
 from src.training.sampling import sample_collocation_points
 from src.physics.heat_equation import HeatEquation
 from src.data.data_generator import generate_analytical_dataset
 from src.evaluation.metrics import calculate_metrics
 from src.models import pinn_model
+from src.models.checkpoint import load_checkpoint, save_checkpoint
+from src.io_utils import ensure_paths_available, save_json_exclusive, save_torch_exclusive
 
 
 DATASET_PATH = ROOT / "results" / "datasets" / "thermal_dataset.pt"
@@ -47,18 +50,7 @@ def get_model_class():
 
 
 def load_model(model_path, device):
-    if not model_path.exists():
-        raise FileNotFoundError(f"Model not found: {model_path}")
-
-    model = get_model_class()().to(device)
-
-    state_dict = torch.load(
-        model_path,
-        map_location=device,
-        weights_only=True,
-    )
-
-    model.load_state_dict(state_dict)
+    model = load_checkpoint(get_model_class()(), model_path, device)
     model.eval()
 
     return model
@@ -164,7 +156,10 @@ def main():
             f"Baseline checkpoint not found: {BASELINE_PATH}"
         )
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    model_path = OUTPUT_DIR / "pinn_model.pth"
+    history_path = OUTPUT_DIR / "training_history.pt"
+    summary_path = OUTPUT_DIR / "experiment_summary.json"
+    ensure_paths_available((model_path, history_path, summary_path))
 
     device = torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
@@ -172,14 +167,7 @@ def main():
 
     print("Device:", device)
 
-    dataset = torch.load(
-        DATASET_PATH,
-        map_location="cpu",
-        weights_only=True,
-    )
-
-    points = dataset["points"]
-    temperatures = dataset["temperatures"]
+    points, temperatures = load_dataset(DATASET_PATH, map_location="cpu")
 
     physics = HeatEquation()
 
@@ -234,19 +222,6 @@ def main():
         adaptive_pde_sampling=True,
         n_pde_candidates=1024,
         adaptive_fraction=0.75,
-    )
-
-    model_path = OUTPUT_DIR / "pinn_model.pth"
-    history_path = OUTPUT_DIR / "training_history.pt"
-
-    torch.save(
-        adaptive_model.state_dict(),
-        model_path,
-    )
-
-    torch.save(
-        history,
-        history_path,
     )
 
     print("\nEvaluating adaptive model...")
@@ -325,14 +300,9 @@ def main():
         ),
     }
 
-    summary_path = OUTPUT_DIR / "experiment_summary.json"
-
-    with open(
-        summary_path,
-        "w",
-        encoding="utf-8",
-    ) as file:
-        json.dump(summary, file, indent=4)
+    save_checkpoint(adaptive_model, model_path)
+    save_torch_exclusive(history, history_path)
+    save_json_exclusive(summary, summary_path)
 
     print("\n========== BASELINE METRICS ==========")
     print(json.dumps(baseline_results, indent=4))

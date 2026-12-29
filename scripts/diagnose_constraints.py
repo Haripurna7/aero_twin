@@ -10,6 +10,8 @@ sys.path.insert(0, str(ROOT))
 
 from src.models import pinn_model
 from src.physics.heat_equation import HeatEquation
+from src.models.checkpoint import load_checkpoint
+from src.io_utils import ensure_paths_available, save_json_exclusive
 
 
 MODEL_PATH = ROOT / "results" / "models" / "baseline" / "pinn_model.pth"
@@ -44,6 +46,7 @@ def sample_interior_points(n_points, device, seed):
 def main():
     if not MODEL_PATH.exists():
         raise FileNotFoundError(f"Model not found: {MODEL_PATH}")
+    ensure_paths_available((OUTPUT_PATH,))
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -58,15 +61,7 @@ def main():
     if len(model_classes) != 1:
         raise RuntimeError("Could not uniquely identify the PINN model class.")
 
-    model = model_classes[0]().to(device)
-
-    state_dict = torch.load(
-        MODEL_PATH,
-        map_location=device,
-        weights_only=True,
-    )
-
-    model.load_state_dict(state_dict)
+    model = load_checkpoint(model_classes[0](), MODEL_PATH, device)
     model.eval()
 
     physics = HeatEquation()
@@ -159,10 +154,7 @@ def main():
     results["pde_residual"]["sample_count"] = PDE_SAMPLE_SIZE
     results["pde_residual"]["random_seed"] = PDE_SAMPLE_SEED
 
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as file:
-        json.dump(results, file, indent=4, allow_nan=False)
+    save_json_exclusive(results, OUTPUT_PATH)
 
     print("========== AEROTWIN CONSTRAINT DIAGNOSTICS ==========")
 

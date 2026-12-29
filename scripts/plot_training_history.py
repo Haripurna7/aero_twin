@@ -1,8 +1,15 @@
 import json
+import math
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import torch
+
+from src.io_utils import ensure_paths_available, save_figure_exclusive
+
+
+def _reject_json_constant(value):
+    raise ValueError(f"Non-finite JSON value is not allowed: {value}")
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +23,11 @@ def main():
     if not HISTORY_PATH.exists():
         raise FileNotFoundError(f"History not found: {HISTORY_PATH}")
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_paths = (
+        OUTPUT_DIR / "training_validation_loss.png",
+        OUTPUT_DIR / "physics_constraint_losses.png",
+    )
+    ensure_paths_available(output_paths)
 
     history = torch.load(
         HISTORY_PATH,
@@ -25,7 +36,38 @@ def main():
     )
 
     with open(SUMMARY_PATH, "r", encoding="utf-8") as file:
-        summary = json.load(file)
+        summary = json.load(file, parse_constant=_reject_json_constant)
+    if not isinstance(summary, dict):
+        raise ValueError("Training summary must be a JSON object.")
+    final_validation_loss = summary.get("final_validation_loss")
+    if (
+        isinstance(final_validation_loss, bool)
+        or not isinstance(final_validation_loss, (int, float))
+        or not math.isfinite(final_validation_loss)
+    ):
+        raise ValueError("final_validation_loss must be finite.")
+
+    history_keys = (
+        "total_loss",
+        "data_loss",
+        "validation_loss",
+        "pde_loss",
+        "initial_loss",
+        "boundary_loss",
+    )
+    for key in history_keys:
+        values = history.get(key)
+        if not isinstance(values, list) or not values:
+            raise ValueError(f"Training history is missing '{key}'.")
+        if any(
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(value)
+            for value in values
+        ):
+            raise ValueError(f"Training history '{key}' contains non-finite values.")
+    if len({len(history[key]) for key in history_keys}) != 1:
+        raise ValueError("Training history entries have inconsistent lengths.")
 
     epochs = range(1, len(history["total_loss"]) + 1)
 
@@ -43,8 +85,9 @@ def main():
     plt.grid(True)
     plt.tight_layout()
 
-    plt.savefig(
-        OUTPUT_DIR / "training_validation_loss.png",
+    save_figure_exclusive(
+        plt.gcf(),
+        output_paths[0],
         dpi=300,
     )
     plt.close()
@@ -63,8 +106,9 @@ def main():
     plt.grid(True)
     plt.tight_layout()
 
-    plt.savefig(
-        OUTPUT_DIR / "physics_constraint_losses.png",
+    save_figure_exclusive(
+        plt.gcf(),
+        output_paths[1],
         dpi=300,
     )
     plt.close()

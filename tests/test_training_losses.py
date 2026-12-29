@@ -139,3 +139,32 @@ def test_negative_loss_weight_is_rejected():
             points.clone().index_fill(1, torch.tensor([0]), 0.0),
             lambda_pde=-1.0,
         )
+
+
+@pytest.mark.parametrize(
+    "weight,error",
+    [
+        (float("nan"), ValueError),
+        (float("inf"), ValueError),
+        ("1", TypeError),
+        (True, TypeError),
+    ],
+)
+def test_non_finite_or_non_numeric_loss_weights_are_rejected(weight, error):
+    model = ZeroModel()
+    physics = make_physics()
+    points = torch.rand(10, 4)
+    initial = points.clone()
+    initial[:, 3] = 0.0
+    boundary = points.clone()
+    boundary[:, 0] = 0.0
+
+    with pytest.raises(error):
+        compute_total_loss(
+            model,
+            physics,
+            points,
+            initial,
+            boundary,
+            lambda_pde=weight,
+        )
