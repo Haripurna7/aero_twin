@@ -15,7 +15,7 @@ def _reject_json_constant(value):
 ROOT = Path(__file__).resolve().parents[1]
 
 HISTORY_PATH = ROOT / "results" / "models" / "baseline" / "training_history.pt"
-SUMMARY_PATH = ROOT / "results" / "evaluations" / "baseline" / "training_summary.json"
+SUMMARY_PATH = ROOT / "results" / "models" / "baseline" / "training_summary.json"
 OUTPUT_DIR = ROOT / "results" / "plots"
 
 
@@ -69,16 +69,20 @@ def main():
     if len({len(history[key]) for key in history_keys}) != 1:
         raise ValueError("Training history entries have inconsistent lengths.")
 
-    epochs = range(1, len(history["total_loss"]) + 1)
+    optimization_steps = range(1, len(history["total_loss"]) + 1)
 
     # Plot 1: Overall and validation loss
     plt.figure(figsize=(10, 6))
 
-    plt.plot(epochs, history["total_loss"], label="Total Loss")
-    plt.plot(epochs, history["data_loss"], label="Data Loss")
-    plt.plot(epochs, history["validation_loss"], label="Validation Loss")
+    plt.plot(optimization_steps, history["total_loss"], label="Total Loss")
+    plt.plot(optimization_steps, history["data_loss"], label="Data Loss")
+    plt.plot(
+        optimization_steps,
+        history["validation_loss"],
+        label="Validation Loss",
+    )
 
-    plt.xlabel("Epoch")
+    plt.xlabel("Optimizer update")
     plt.ylabel("Loss")
     plt.title("AeroTwin PINN Training and Validation Loss")
     plt.legend()
@@ -95,11 +99,19 @@ def main():
     # Plot 2: Physics loss components
     plt.figure(figsize=(10, 6))
 
-    plt.plot(epochs, history["pde_loss"], label="PDE Loss")
-    plt.plot(epochs, history["initial_loss"], label="Initial Condition Loss")
-    plt.plot(epochs, history["boundary_loss"], label="Boundary Condition Loss")
+    plt.plot(optimization_steps, history["pde_loss"], label="PDE Loss")
+    plt.plot(
+        optimization_steps,
+        history["initial_loss"],
+        label="Initial Condition Loss",
+    )
+    plt.plot(
+        optimization_steps,
+        history["boundary_loss"],
+        label="Boundary Condition Loss",
+    )
 
-    plt.xlabel("Epoch")
+    plt.xlabel("Optimizer update")
     plt.ylabel("Loss")
     plt.title("AeroTwin Physics Constraint Losses")
     plt.legend()
@@ -114,7 +126,7 @@ def main():
     plt.close()
 
     print("========== TRAINING PLOTS GENERATED ==========")
-    print("Epochs:", len(history["total_loss"]))
+    print("Optimizer updates:", len(history["total_loss"]))
     print("Final validation loss:", summary["final_validation_loss"])
     print("Plots saved in:", OUTPUT_DIR)
 

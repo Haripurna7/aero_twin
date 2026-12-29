@@ -40,6 +40,10 @@ def train_pinn(
     """
     Train a PINN using analytical temperature data and physics losses.
 
+    ``epochs`` is retained for API compatibility, but each configured epoch
+    performs one optimizer update from a randomly sampled minibatch with
+    replacement. It does not represent a full pass over the training split.
+
     Adaptive PDE sampling is optional. When enabled, candidate points are
     ranked by absolute PDE residual and combined with randomly selected
     candidates to maintain spatial exploration.
@@ -325,7 +329,7 @@ def train_pinn(
 
         if (epoch + 1) % 100 == 0 or epoch == 0:
             print(
-                f"Epoch [{epoch + 1}/{epochs}] "
+                f"Optimizer update [{epoch + 1}/{epochs}] "
                 f"Total: {total_loss.item():.6f} | "
                 f"Data: {loss_data.item():.6f} | "
                 f"PDE: {physics_losses['pde'].item():.6f} | "

@@ -31,6 +31,7 @@ def main():
     ensure_paths_available((model_path, history_path, metrics_path))
 
     print("========== AEROTWIN BASELINE TRAINING ==========")
+    print("Training unit: one sampled minibatch optimizer update per step.")
     print("Dataset samples:", len(points))
     print("Input shape:", tuple(points.shape))
     print("Target shape:", tuple(temperatures.shape))
@@ -57,6 +58,13 @@ def main():
 
     summary = {
         "epochs": 500,
+        "optimization_steps": len(history["total_loss"]),
+        "updates_per_epoch": 1,
+        "training_step_semantics": (
+            "Each configured epoch performs one optimizer update using a "
+            "random minibatch sampled with replacement; it is not a full "
+            "pass over the training split."
+        ),
         "dataset_samples": len(points),
         "training_samples": int(len(points) * 0.8),
         "validation_samples": len(points) - int(len(points) * 0.8),

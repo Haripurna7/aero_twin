@@ -24,7 +24,7 @@ from src.models.checkpoint import load_checkpoint
 
 
 RESULTS_DIR = ROOT / "results"
-BASELINE_DIR = RESULTS_DIR / "evaluations" / "baseline"
+BASELINE_DIR = RESULTS_DIR / "models" / "baseline"
 EXPERIMENTS_DIR = RESULTS_DIR / "experiments"
 MODELS_DIR = RESULTS_DIR / "models"
 
@@ -326,6 +326,15 @@ def evaluate_model(
     result = {
         "model": name,
         "epochs": training_summary["epochs"],
+        "optimization_steps": training_summary.get(
+            "optimization_steps",
+            training_summary["epochs"],
+        ),
+        "updates_per_epoch": training_summary.get("updates_per_epoch", 1),
+        "training_step_semantics": training_summary.get(
+            "training_step_semantics",
+            "Legacy summary; optimizer-update semantics were not recorded.",
+        ),
         "dataset_samples": training_summary["dataset_samples"],
         "training_seed": training_seed,
         "loss_weights": loss_weights,
