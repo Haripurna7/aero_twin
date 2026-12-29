@@ -89,3 +89,47 @@ def test_invalid_diffusion_is_rejected():
 
     with pytest.raises(ValueError):
         analytical_solution(points, 0.0)
+
+
+@pytest.mark.parametrize(
+    "value,error",
+    [
+        (float("nan"), ValueError),
+        (float("inf"), ValueError),
+        (True, TypeError),
+        ("bad", TypeError),
+    ],
+)
+def test_analytical_solution_rejects_invalid_diffusion(value, error):
+    with pytest.raises(error):
+        analytical_solution(torch.rand(2, 4), value)
+
+
+def test_analytical_solution_rejects_non_finite_or_out_of_domain_points():
+    points = torch.rand(2, 4)
+    points[0, 0] = float("inf")
+    with pytest.raises(ValueError, match="non-finite"):
+        analytical_solution(points, DIFFUSION)
+
+    points = torch.rand(2, 4)
+    points[0, 0] = -0.1
+    with pytest.raises(ValueError, match=r"\[0, 1\]"):
+        analytical_solution(points, DIFFUSION)
+
+
+@pytest.mark.parametrize(
+    "reference,scale",
+    [
+        (float("nan"), 100.0),
+        (300.0, float("inf")),
+        (300.0, 0.0),
+    ],
+)
+def test_physical_temperature_rejects_invalid_scalars(reference, scale):
+    with pytest.raises((TypeError, ValueError)):
+        physical_temperature(
+            torch.rand(2, 4),
+            DIFFUSION,
+            reference_temperature=reference,
+            temperature_scale=scale,
+        )

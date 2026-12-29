@@ -1,5 +1,6 @@
 
 import math
+import numbers
 from pathlib import Path
 
 import torch
@@ -31,7 +32,7 @@ def generate_analytical_dataset(
     if not isinstance(seed, int) or isinstance(seed, bool):
         raise TypeError("seed must be an integer.")
 
-    if not isinstance(diffusion, (int, float)):
+    if isinstance(diffusion, bool) or not isinstance(diffusion, numbers.Real):
         raise TypeError("diffusion must be numeric.")
 
     if not math.isfinite(diffusion) or diffusion <= 0:
@@ -59,30 +60,41 @@ def save_dataset(points, temperatures, output_path):
     Save generated thermal data in PyTorch format.
     """
 
-    if not isinstance(points, torch.Tensor):
-        raise TypeError("points must be a PyTorch tensor.")
-
-    if not isinstance(temperatures, torch.Tensor):
-        raise TypeError("temperatures must be a PyTorch tensor.")
-
-    if points.ndim != 2 or points.shape[1] != 4:
-        raise ValueError("points must have shape (N, 4).")
-
-    if temperatures.shape != (points.shape[0], 1):
-        raise ValueError("temperatures must have shape (N, 1).")
-
-    if points.shape[0] == 0:
-        raise ValueError("Dataset cannot be empty.")
+    validate_dataset(points, temperatures)
 
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    torch.save(
-        {
-            "points": points.detach().cpu(),
-            "temperatures": temperatures.detach().cpu(),
-        },
-        output_path,
-    )
+    with output_path.open("xb") as file:
+        torch.save(
+            {
+                "points": points.detach().cpu(),
+                "temperatures": temperatures.detach().cpu(),
+            },
+            file,
+        )
 
     return output_path
+
+
+def validate_dataset(points, temperatures):
+    if not isinstance(points, torch.Tensor):
+        raise TypeError("points must be a PyTorch tensor.")
+    if not isinstance(temperatures, torch.Tensor):
+        raise TypeError("temperatures must be a PyTorch tensor.")
+    if points.ndim != 2 or points.shape[1] != 4:
+        raise ValueError("points must have shape (N, 4).")
+    if temperatures.shape != (points.shape[0], 1):
+        raise ValueError("temperatures must have shape (N, 1).")
+    if points.shape[0] == 0:
+        raise ValueError("Dataset cannot be empty.")
+    if not points.is_floating_point() or not temperatures.is_floating_point():
+        raise TypeError("Dataset tensors must have floating-point dtypes.")
+    if points.device != temperatures.device:
+        raise ValueError("points and temperatures must be on the same device.")
+    if not torch.isfinite(points).all():
+        raise ValueError("points contain non-finite values.")
+    if not torch.isfinite(temperatures).all():
+        raise ValueError("temperatures contain non-finite values.")
+    if not torch.all((points >= 0.0) & (points <= 1.0)):
+        raise ValueError("All input coordinates must lie in [0, 1].")

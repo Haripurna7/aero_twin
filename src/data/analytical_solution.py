@@ -1,5 +1,6 @@
 
 import math
+import numbers
 
 import torch
 
@@ -19,6 +20,18 @@ def _validate_points(points):
     if not points.is_floating_point():
         raise TypeError("Points must have a floating-point dtype.")
 
+    if not torch.isfinite(points).all():
+        raise ValueError("Points contain non-finite values.")
+
+    if not torch.all((points >= 0.0) & (points <= 1.0)):
+        raise ValueError("All input coordinates must lie in [0, 1].")
+
+
+def _validate_positive_scalar(value, name):
+    if isinstance(value, bool) or not isinstance(value, numbers.Real):
+        raise TypeError(f"{name} must be a numeric scalar.")
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError(f"{name} must be positive and finite.")
 
 def analytical_solution(points, diffusion):
     """
@@ -31,11 +44,7 @@ def analytical_solution(points, diffusion):
     """
     _validate_points(points)
 
-    if not isinstance(diffusion, (int, float)):
-        raise TypeError("Diffusion must be a numeric scalar.")
-
-    if not math.isfinite(diffusion) or diffusion <= 0:
-        raise ValueError("Diffusion must be positive and finite.")
+    _validate_positive_scalar(diffusion, "Diffusion")
 
     x = points[:, 0:1]
     y = points[:, 1:2]
@@ -66,11 +75,14 @@ def physical_temperature(
 
     T = T_reference + temperature_scale * u
     """
-    if not math.isfinite(reference_temperature):
-        raise ValueError("Reference temperature must be finite.")
+    if (
+        isinstance(reference_temperature, bool)
+        or not isinstance(reference_temperature, numbers.Real)
+        or not math.isfinite(reference_temperature)
+    ):
+        raise ValueError("Reference temperature must be a finite numeric scalar.")
 
-    if not math.isfinite(temperature_scale) or temperature_scale <= 0:
-        raise ValueError("Temperature scale must be positive and finite.")
+    _validate_positive_scalar(temperature_scale, "Temperature scale")
 
     normalized = analytical_solution(points, diffusion)
 

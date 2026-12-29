@@ -1,5 +1,6 @@
 
 import torch
+import pytest
 from src.physics.heat_equation import HeatEquation
 
 
@@ -42,3 +43,37 @@ def test_heat_equation_residual():
         torch.full_like(residual, -5.0),
         atol=1e-5
     )
+
+
+@pytest.mark.parametrize(
+    "parameter,value,error",
+    [
+        ("rho", 0.0, ValueError),
+        ("cp", float("nan"), ValueError),
+        ("k", -1.0, ValueError),
+        ("length_scale", float("inf"), ValueError),
+        ("time_scale", True, TypeError),
+        ("temperature_scale", "bad", TypeError),
+        ("source", float("nan"), ValueError),
+    ],
+)
+def test_heat_equation_rejects_invalid_physical_parameters(
+    parameter,
+    value,
+    error,
+):
+    with pytest.raises(error):
+        HeatEquation(**{parameter: value})
+
+
+def test_heat_equation_rejects_malformed_and_non_finite_points():
+    physics = HeatEquation()
+    model = AnalyticalModel()
+
+    with pytest.raises(ValueError, match="shape"):
+        physics.residual(model, torch.rand(4, 3))
+
+    points = torch.rand(4, 4)
+    points[0, 0] = float("nan")
+    with pytest.raises(ValueError, match="non-finite"):
+        physics.residual(model, points)

@@ -72,3 +72,43 @@ def test_invalid_sample_count_is_rejected():
 def test_invalid_diffusion_is_rejected():
     with pytest.raises(ValueError):
         generate_analytical_dataset(100, diffusion=-1)
+
+
+def test_dataset_save_rejects_non_finite_and_out_of_domain_values(tmp_path):
+    points, temperatures = generate_analytical_dataset(10)
+
+    non_finite_points = points.clone()
+    non_finite_points[0, 0] = float("nan")
+    with pytest.raises(ValueError, match="non-finite"):
+        save_dataset(
+            non_finite_points,
+            temperatures,
+            tmp_path / "non_finite.pt",
+        )
+
+    out_of_domain = points.clone()
+    out_of_domain[0, 0] = 1.1
+    with pytest.raises(ValueError, match=r"\[0, 1\]"):
+        save_dataset(
+            out_of_domain,
+            temperatures,
+            tmp_path / "out_of_domain.pt",
+        )
+
+
+def test_dataset_save_refuses_to_overwrite_existing_file(tmp_path):
+    points, temperatures = generate_analytical_dataset(10)
+    output = tmp_path / "thermal_dataset.pt"
+    save_dataset(points, temperatures, output)
+
+    with pytest.raises(FileExistsError):
+        save_dataset(points, temperatures, output)
+
+
+def test_dataset_save_rejects_empty_dataset(tmp_path):
+    with pytest.raises(ValueError, match="cannot be empty"):
+        save_dataset(
+            torch.empty(0, 4),
+            torch.empty(0, 1),
+            tmp_path / "empty.pt",
+        )
