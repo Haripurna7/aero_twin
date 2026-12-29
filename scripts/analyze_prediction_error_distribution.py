@@ -34,6 +34,10 @@ def calculate_error_distribution(predictions, targets):
         raise TypeError("targets must be a torch.Tensor.")
     if predictions.shape != targets.shape:
         raise ValueError("predictions and targets must have the same shape.")
+    if not predictions.is_floating_point() or not targets.is_floating_point():
+        raise TypeError("predictions and targets must be floating-point tensors.")
+    if predictions.device != targets.device:
+        raise ValueError("predictions and targets must be on the same device.")
     if predictions.numel() == 0:
         raise ValueError("predictions and targets cannot be empty.")
     if not torch.isfinite(predictions).all():
@@ -41,7 +45,12 @@ def calculate_error_distribution(predictions, targets):
     if not torch.isfinite(targets).all():
         raise ValueError("targets contain non-finite values.")
 
-    absolute_errors = (predictions - targets).abs().reshape(-1)
+    calculations_predictions = predictions.to(dtype=torch.float64)
+    calculations_targets = targets.to(dtype=torch.float64)
+    errors = calculations_predictions - calculations_targets
+    if not torch.isfinite(errors).all():
+        raise FloatingPointError("Prediction errors are non-finite.")
+    absolute_errors = errors.abs().reshape(-1)
     quantiles = torch.quantile(
         absolute_errors,
         torch.tensor(
@@ -75,6 +84,13 @@ def generate_error_distribution_report(
     seeds = summary.get("training_seeds")
     if not isinstance(seeds, list) or not seeds:
         raise ValueError("summary must include training_seeds.")
+    if any(
+        isinstance(seed, bool) or not isinstance(seed, int) or seed < 0
+        for seed in seeds
+    ):
+        raise ValueError("training_seeds must contain non-negative integers.")
+    if len(set(seeds)) != len(seeds):
+        raise ValueError("training_seeds must be unique.")
     if summary.get("models") != list(MODEL_NAMES):
         raise ValueError("summary must include both robustness models.")
 
@@ -89,8 +105,12 @@ def generate_error_distribution_report(
         or n_samples <= 0
     ):
         raise ValueError("evaluation.samples must be a positive integer.")
-    if isinstance(evaluation_seed, bool) or not isinstance(evaluation_seed, int):
-        raise ValueError("evaluation.seed must be an integer.")
+    if (
+        isinstance(evaluation_seed, bool)
+        or not isinstance(evaluation_seed, int)
+        or evaluation_seed < 0
+    ):
+        raise ValueError("evaluation.seed must be a non-negative integer.")
 
     output_path = Path(output_path)
     if output_path.exists():
@@ -107,6 +127,8 @@ def generate_error_distribution_report(
         device = torch.device(device)
     if device.type == "cuda" and not torch.cuda.is_available():
         raise ValueError("CUDA was requested but is not available.")
+    if device.type not in ("cpu", "cuda"):
+        raise ValueError(f"Unsupported evaluation device: {device.type}")
 
     points, targets = generate_analytical_dataset(
         n_samples=n_samples,

@@ -74,5 +74,18 @@ class PINN(nn.Module):
             raise ValueError(
                 f"Expected input shape (batch_size, {self.input_dim})."
             )
+        if not points.is_floating_point():
+            raise TypeError("points must have a floating-point dtype.")
+        if not torch.isfinite(points).all():
+            raise ValueError("points contain non-finite values.")
 
+        first_parameter = next(self.parameters())
+        if points.device != first_parameter.device:
+            raise ValueError(
+                "points and model parameters must be on the same device."
+            )
+        if points.dtype != first_parameter.dtype:
+            raise ValueError(
+                "points and model parameters must have the same dtype."
+            )
         return self.network(points)
