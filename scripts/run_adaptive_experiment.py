@@ -17,7 +17,12 @@ from src.data.data_generator import generate_analytical_dataset
 from src.evaluation.metrics import calculate_metrics
 from src.models import pinn_model
 from src.models.checkpoint import load_checkpoint, save_checkpoint
-from src.io_utils import ensure_paths_available, save_json_exclusive, save_torch_exclusive
+from src.io_utils import (
+    ensure_paths_available,
+    save_json_exclusive,
+    save_torch_exclusive,
+    staged_output_directory,
+)
 
 
 DATASET_PATH = ROOT / "results" / "datasets" / "thermal_dataset.pt"
@@ -156,10 +161,7 @@ def main():
             f"Baseline checkpoint not found: {BASELINE_PATH}"
         )
 
-    model_path = OUTPUT_DIR / "pinn_model.pth"
-    history_path = OUTPUT_DIR / "training_history.pt"
-    summary_path = OUTPUT_DIR / "experiment_summary.json"
-    ensure_paths_available((model_path, history_path, summary_path))
+    ensure_paths_available((OUTPUT_DIR,))
 
     device = torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
@@ -300,9 +302,13 @@ def main():
         ),
     }
 
-    save_checkpoint(adaptive_model, model_path)
-    save_torch_exclusive(history, history_path)
-    save_json_exclusive(summary, summary_path)
+    with staged_output_directory(OUTPUT_DIR) as staged_dir:
+        save_checkpoint(adaptive_model, staged_dir / "pinn_model.pth")
+        save_torch_exclusive(history, staged_dir / "training_history.pt")
+        save_json_exclusive(
+            summary,
+            staged_dir / "experiment_summary.json",
+        )
 
     print("\n========== BASELINE METRICS ==========")
     print(json.dumps(baseline_results, indent=4))
@@ -314,9 +320,9 @@ def main():
     print(json.dumps(metric_differences, indent=4))
 
     print("\nExperiment C completed.")
-    print("Model:", model_path)
-    print("History:", history_path)
-    print("Summary:", summary_path)
+    print("Model:", OUTPUT_DIR / "pinn_model.pth")
+    print("History:", OUTPUT_DIR / "training_history.pt")
+    print("Summary:", OUTPUT_DIR / "experiment_summary.json")
 
 
 if __name__ == "__main__":

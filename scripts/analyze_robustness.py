@@ -81,7 +81,9 @@ def _validate_metrics(metrics, context):
             f"{', '.join(METRICS)}."
         )
     for metric in METRICS:
-        _finite_number(metrics[metric], f"{context}.{metric}")
+        value = _finite_number(metrics[metric], f"{context}.{metric}")
+        if value < 0:
+            raise ValueError(f"{context}.{metric} cannot be negative.")
 
 
 def validate_robustness_summary(summary, run_summaries=None):

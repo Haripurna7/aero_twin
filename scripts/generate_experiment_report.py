@@ -214,9 +214,23 @@ def build_experiment_report(
     )
     baseline_mae = advanced_statistics["baseline"]["mae"]["mean"]
     adaptive_mae = advanced_statistics["experiment_C_adaptive"]["mae"]["mean"]
-    lower_robustness_mae = (
-        "baseline" if baseline_mae < adaptive_mae else "experiment_C_adaptive"
-    )
+    if baseline_mae < adaptive_mae:
+        robustness_finding = (
+            f"Across the recorded robustness seeds, baseline had the lower "
+            f"mean MAE ({baseline_mae:.8g} versus {adaptive_mae:.8g})."
+        )
+    elif adaptive_mae < baseline_mae:
+        robustness_finding = (
+            f"Across the recorded robustness seeds, experiment_C_adaptive "
+            f"had the lower mean MAE "
+            f"({adaptive_mae:.8g} versus {baseline_mae:.8g})."
+        )
+    else:
+        robustness_finding = (
+            f"Across the recorded robustness seeds, baseline and "
+            f"experiment_C_adaptive had equal mean MAE "
+            f"({baseline_mae:.8g})."
+        )
 
     comparison_summary = []
     for model in comparison_models:
@@ -257,12 +271,7 @@ def build_experiment_report(
             f"{best_configuration['measured_mae']:.8g} for "
             f"{best_configuration['model']}."
         ),
-        (
-            f"Across the recorded robustness seeds, {lower_robustness_mae} "
-            f"had the lower mean MAE "
-            f"({min(baseline_mae, adaptive_mae):.8g} versus "
-            f"{max(baseline_mae, adaptive_mae):.8g})."
-        ),
+        robustness_finding,
     ]
 
     return {

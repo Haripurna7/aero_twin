@@ -160,6 +160,25 @@ def test_report_combines_inputs_and_selects_lowest_measured_mae():
     )
 
 
+def test_report_describes_equal_robustness_means_as_a_tie():
+    robustness = _robustness_summary()
+    for result in robustness["per_seed_results"]:
+        result["experiment_C_adaptive"]["mae"] = result["baseline"]["mae"]
+    robustness["aggregate_statistics"] = evaluate_robustness.aggregate_results(
+        robustness["per_seed_results"]
+    )
+    distribution = _error_distribution(robustness)
+
+    report = experiment_report.build_experiment_report(
+        _model_comparison(),
+        robustness,
+        distribution,
+    )
+
+    assert "had equal mean MAE" in report["findings"][1]
+    assert "had the lower mean MAE" not in report["findings"][1]
+
+
 def test_report_generation_reads_files_and_refuses_overwrite(tmp_path):
     robustness = _robustness_summary()
     distribution = _error_distribution(robustness)

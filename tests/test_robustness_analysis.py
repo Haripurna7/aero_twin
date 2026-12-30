@@ -203,6 +203,21 @@ def test_summary_validation_rejects_bad_records(mutation, error, match):
         analyze_robustness.validate_robustness_summary(summary)
 
 
+@pytest.mark.parametrize(
+    "metric",
+    evaluate_robustness.METRICS,
+)
+def test_summary_validation_rejects_negative_metrics(metric):
+    summary = _valid_summary()
+    summary["per_seed_results"][0]["baseline"][metric] = -0.1
+    summary["aggregate_statistics"] = evaluate_robustness.aggregate_results(
+        summary["per_seed_results"]
+    )
+
+    with pytest.raises(ValueError, match="cannot be negative"):
+        analyze_robustness.validate_robustness_summary(summary)
+
+
 def test_run_summary_validation_rejects_metric_mismatch():
     summary = _valid_summary()
     run_summaries = _valid_run_summaries(summary)

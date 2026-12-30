@@ -2,9 +2,32 @@ import io
 import json
 import os
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 import torch
+
+
+@contextmanager
+def staged_output_directory(path):
+    path = Path(path)
+    if path.exists():
+        raise FileExistsError(f"Refusing to overwrite existing output: {path}")
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(
+        prefix=f".{path.name}.",
+        dir=path.parent,
+    ) as temporary_directory:
+        staging_path = Path(temporary_directory) / "artifacts"
+        staging_path.mkdir()
+        yield staging_path
+
+        if path.exists():
+            raise FileExistsError(
+                f"Refusing to overwrite existing output: {path}"
+            )
+        os.rename(staging_path, path)
 
 
 def ensure_paths_available(paths):

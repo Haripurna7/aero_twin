@@ -13,7 +13,12 @@ from src.data.data_generator import load_dataset
 from src.physics.heat_equation import HeatEquation
 from src.data.data_generator import generate_analytical_dataset
 from src.evaluation.metrics import calculate_metrics
-from src.io_utils import ensure_paths_available, save_json_exclusive, save_torch_exclusive
+from src.io_utils import (
+    ensure_paths_available,
+    save_json_exclusive,
+    save_torch_exclusive,
+    staged_output_directory,
+)
 from src.models.checkpoint import save_checkpoint
 
 
@@ -98,10 +103,7 @@ def run_experiment(
     device,
 ):
     experiment_dir = OUTPUT_DIR / name
-    model_path = experiment_dir / "pinn_model.pth"
-    history_path = experiment_dir / "training_history.pt"
-    summary_path = experiment_dir / "experiment_summary.json"
-    ensure_paths_available((model_path, history_path, summary_path))
+    ensure_paths_available((experiment_dir,))
 
     print(f"\n========== {name} ==========")
     print("Loss weights:", weights)
@@ -122,11 +124,6 @@ def run_experiment(
         lambda_ic=weights["initial"],
         lambda_bc=weights["boundary"],
     )
-
-    experiment_dir.mkdir(parents=True, exist_ok=True)
-
-    save_checkpoint(model, model_path)
-    save_torch_exclusive(history, history_path)
 
     model.eval()
 
@@ -159,7 +156,13 @@ def run_experiment(
         "constraint_metrics": constraint_metrics,
     }
 
-    save_json_exclusive(summary, summary_path)
+    with staged_output_directory(experiment_dir) as staged_dir:
+        save_checkpoint(model, staged_dir / "pinn_model.pth")
+        save_torch_exclusive(history, staged_dir / "training_history.pt")
+        save_json_exclusive(
+            summary,
+            staged_dir / "experiment_summary.json",
+        )
 
     print("\nIndependent evaluation:")
     print(json.dumps(prediction_metrics, indent=4))
@@ -167,8 +170,8 @@ def run_experiment(
     print("\nConstraint evaluation:")
     print(json.dumps(constraint_metrics, indent=4))
 
-    print("\nSaved model:", model_path)
-    print("Saved summary:", summary_path)
+    print("\nSaved model:", experiment_dir / "pinn_model.pth")
+    print("Saved summary:", experiment_dir / "experiment_summary.json")
 
     return summary
 
