@@ -15,6 +15,14 @@ const artifacts = [
     "results/robustness_evaluation/robustness_summary.json",
     "dist/results/robustness_evaluation/robustness_summary.json",
   ],
+  [
+    "results/evaluations/time_error_analysis.json",
+    "dist/results/evaluations/time_error_analysis.json",
+  ],
+  [
+    "results/evaluations/spatial_error_analysis.json",
+    "dist/results/evaluations/spatial_error_analysis.json",
+  ],
 ];
 
 for (const [source, destination] of artifacts) {

@@ -1,14 +1,20 @@
 import {
   validateModelComparison,
   validateRobustness,
+  validateSpatialArtifact,
+  validateTemporalArtifact,
   type ModelComparisonArtifact,
   type RobustnessArtifact,
+  type SpatialArtifact,
+  type TemporalArtifact,
   type ValidationResult,
 } from "../types/artifacts";
 
 export const ARTIFACT_URLS = {
   comparison: "/results/evaluations/model_comparison.json",
   robustness: "/results/robustness_evaluation/robustness_summary.json",
+  temporal: "/results/evaluations/time_error_analysis.json",
+  spatial: "/results/evaluations/spatial_error_analysis.json",
 } as const;
 
 export type ArtifactErrorKind = "missing" | "network" | "invalid";
@@ -86,6 +92,26 @@ export function loadRobustness(
   return loadJsonArtifact(
     ARTIFACT_URLS.robustness,
     validateRobustness,
+    request,
+  );
+}
+
+export function loadTemporalAnalysis(
+  request: typeof fetch = fetch,
+): Promise<TemporalArtifact> {
+  return loadJsonArtifact(
+    ARTIFACT_URLS.temporal,
+    validateTemporalArtifact,
+    request,
+  );
+}
+
+export function loadSpatialAnalysis(
+  request: typeof fetch = fetch,
+): Promise<SpatialArtifact> {
+  return loadJsonArtifact(
+    ARTIFACT_URLS.spatial,
+    validateSpatialArtifact,
     request,
   );
 }

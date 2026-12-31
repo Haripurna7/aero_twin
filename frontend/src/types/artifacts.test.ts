@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   validateModelComparison,
   validateRobustness,
+  validateSpatialArtifact,
+  validateTemporalArtifact,
 } from "./artifacts";
+import { spatialFixture, temporalFixture } from "../test/analysisFixtures";
 
 function comparisonFixture() {
   return {
@@ -138,6 +141,34 @@ describe("artifact validators", () => {
     expect(validateRobustness(summary)).toMatchObject({
       success: false,
       message: "Robustness training seeds are missing or invalid.",
+    });
+  });
+
+  it("accepts complete temporal and spatial analysis artifacts", () => {
+    expect(validateTemporalArtifact(temporalFixture()).success).toBe(true);
+    expect(validateSpatialArtifact(spatialFixture()).success).toBe(true);
+  });
+
+  it("rejects incomplete temporal slices and non-finite spatial metrics", () => {
+    const temporal = temporalFixture();
+    temporal.models.baseline.time_slices[1].mae = Number.NaN;
+    expect(validateTemporalArtifact(temporal)).toMatchObject({
+      success: false,
+    });
+
+    const spatial = spatialFixture();
+    spatial.models.baseline.time_slices[0].regions[0].mae = Number.POSITIVE_INFINITY;
+    expect(validateSpatialArtifact(spatial)).toMatchObject({
+      success: false,
+    });
+  });
+
+  it("rejects duplicate spatial grid indices", () => {
+    const spatial = spatialFixture();
+    spatial.models.baseline.time_slices[0].regions[1].grid_index = [0, 0, 0];
+    expect(validateSpatialArtifact(spatial)).toMatchObject({
+      success: false,
+      message: expect.stringContaining("duplicated or inconsistent"),
     });
   });
 });

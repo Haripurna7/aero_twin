@@ -1,8 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  ARTIFACT_URLS,
+  loadSpatialAnalysis,
+  loadTemporalAnalysis,
   loadJsonArtifact,
 } from "./artifactService";
 import { validateModelComparison } from "../types/artifacts";
+import { spatialFixture, temporalFixture } from "../test/analysisFixtures";
 
 const validComparison = {
   project: "AeroTwin",
@@ -68,5 +72,41 @@ describe("static JSON artifact service", () => {
     await expect(
       loadJsonArtifact("/comparison.json", validateModelComparison, request),
     ).rejects.toMatchObject({ kind: "network" });
+  });
+
+  it("loads both temporal and spatial analysis through their static artifact paths", async () => {
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce(response(200, temporalFixture()))
+      .mockResolvedValueOnce(response(200, spatialFixture()));
+
+    await expect(loadTemporalAnalysis(request)).resolves.toMatchObject({
+      time_points: [0, 1],
+    });
+    await expect(loadSpatialAnalysis(request)).resolves.toMatchObject({
+      regions_per_axis: 2,
+    });
+    expect(request).toHaveBeenNthCalledWith(
+      1,
+      ARTIFACT_URLS.temporal,
+      { headers: { Accept: "application/json" } },
+    );
+    expect(request).toHaveBeenNthCalledWith(
+      2,
+      ARTIFACT_URLS.spatial,
+      { headers: { Accept: "application/json" } },
+    );
+  });
+
+  it("distinguishes missing and invalid analysis files", async () => {
+    const missing = vi.fn().mockResolvedValue(response(404, {}));
+    await expect(loadTemporalAnalysis(missing)).rejects.toMatchObject({
+      kind: "missing",
+    });
+
+    const invalid = vi.fn().mockResolvedValue(response(200, { models: {} }));
+    await expect(loadSpatialAnalysis(invalid)).rejects.toMatchObject({
+      kind: "invalid",
+    });
   });
 });

@@ -21,6 +21,14 @@ const artifactFiles = new Map([
       "robustness_summary.json",
     ),
   ],
+  [
+    "/results/evaluations/time_error_analysis.json",
+    path.join(repositoryDirectory, "results", "evaluations", "time_error_analysis.json"),
+  ],
+  [
+    "/results/evaluations/spatial_error_analysis.json",
+    path.join(repositoryDirectory, "results", "evaluations", "spatial_error_analysis.json"),
+  ],
 ]);
 
 function serveLocalArtifacts(): Plugin {

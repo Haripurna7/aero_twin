@@ -9,9 +9,16 @@ export const ROBUSTNESS_METRICS = [
   ...COMPARISON_METRICS,
   "validation_loss",
 ] as const;
+export const SPATIAL_METRICS = [
+  "mae",
+  "rmse",
+  "max_absolute_error",
+  "relative_l2_error",
+] as const;
 
 export type ComparisonMetric = (typeof COMPARISON_METRICS)[number];
 export type RobustnessMetric = (typeof ROBUSTNESS_METRICS)[number];
+export type SpatialMetric = (typeof SPATIAL_METRICS)[number];
 export type ModelName = "baseline" | "experiment_C_adaptive";
 export type ComparisonModelName =
   | ModelName
@@ -80,6 +87,74 @@ export interface RobustnessArtifact {
   standard_deviation: "sample (ddof=1)";
   per_seed_results: RobustnessSeedRecord[];
   aggregate_statistics: Record<ModelName, ModelAggregates>;
+}
+
+export interface TemporalSlice {
+  time: number;
+  sample_count: number;
+  mae: number;
+  rmse: number;
+  max_absolute_error: number;
+  relative_l2_error: number;
+}
+
+export interface TemporalModelResults {
+  evaluation_reference: string;
+  random_seed: number;
+  spatial_sample_count: number;
+  spatial_sampling: string;
+  time_slices: TemporalSlice[];
+}
+
+export interface TemporalArtifact {
+  project: "AeroTwin";
+  evaluation_reference: string;
+  diffusion: number;
+  time_points: number[];
+  spatial_samples: number;
+  random_seed: number;
+  device: string;
+  models: Record<ModelName, TemporalModelResults>;
+}
+
+export interface SpatialRegion {
+  region_id: string;
+  grid_index: [number, number, number];
+  lower_bounds: [number, number, number];
+  upper_bounds: [number, number, number];
+  sample_count: number;
+  mae: number;
+  rmse: number;
+  max_absolute_error: number;
+  relative_l2_error: number;
+}
+
+export interface SpatialTimeSlice {
+  time: number;
+  regions: SpatialRegion[];
+}
+
+export interface SpatialModelResults {
+  evaluation_reference: string;
+  random_seed: number;
+  regions_per_axis: number;
+  total_regions: number;
+  samples_per_region: number;
+  total_samples_per_time: number;
+  spatial_sampling: string;
+  time_slices: SpatialTimeSlice[];
+}
+
+export interface SpatialArtifact {
+  project: "AeroTwin";
+  evaluation_reference: string;
+  diffusion: number;
+  time_points: number[];
+  regions_per_axis: number;
+  samples_per_region: number;
+  random_seed: number;
+  device: string;
+  models: Record<ModelName, SpatialModelResults>;
 }
 
 export type ValidationResult<T> =
@@ -224,6 +299,217 @@ function validateAggregates(
     }
   }
   return true;
+}
+
+const COMPARISON_MODEL_NAMES: ModelName[] = [
+  "baseline",
+  "experiment_C_adaptive",
+];
+
+function validateModelPair(value: unknown): value is Record<ModelName, unknown> {
+  return (
+    isRecord(value) &&
+    Object.keys(value).length === COMPARISON_MODEL_NAMES.length &&
+    COMPARISON_MODEL_NAMES.every((name) => name in value)
+  );
+}
+
+function validateTimePoints(value: unknown): value is number[] {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.every(
+      (time) =>
+        typeof time === "number" &&
+        Number.isFinite(time) &&
+        time >= 0 &&
+        time <= 1,
+    ) &&
+    value.every((time, index) => index === 0 || time > value[index - 1])
+  );
+}
+
+function validateEvaluationMetadata(value: Record<string, unknown>): boolean {
+  return (
+    value.project === "AeroTwin" &&
+    typeof value.evaluation_reference === "string" &&
+    value.evaluation_reference.length > 0 &&
+    isNonNegativeFinite(value.diffusion) &&
+    value.diffusion > 0 &&
+    Number.isInteger(value.random_seed) &&
+    typeof value.random_seed === "number" &&
+    value.random_seed >= 0 &&
+    typeof value.device === "string" &&
+    value.device.length > 0
+  );
+}
+
+function validateSpatialMetrics(value: unknown): value is SpatialRegion {
+  return (
+    isRecord(value) &&
+    typeof value.region_id === "string" &&
+    value.region_id.length > 0 &&
+    SPATIAL_METRICS.every((metric) => isNonNegativeFinite(value[metric]))
+  );
+}
+
+export function validateTemporalArtifact(
+  value: unknown,
+): ValidationResult<TemporalArtifact> {
+  if (
+    !isRecord(value) ||
+    !validateEvaluationMetadata(value) ||
+    !validateTimePoints(value.time_points) ||
+    !isPositiveInteger(value.spatial_samples) ||
+    !validateModelPair(value.models)
+  ) {
+    return {
+      success: false,
+      message: "Temporal analysis metadata is missing or invalid.",
+    };
+  }
+
+  for (const modelName of COMPARISON_MODEL_NAMES) {
+    const model = value.models[modelName];
+    if (
+      !isRecord(model) ||
+      model.evaluation_reference !== value.evaluation_reference ||
+      model.random_seed !== value.random_seed ||
+      model.spatial_sample_count !== value.spatial_samples ||
+      typeof model.spatial_sampling !== "string" ||
+      !Array.isArray(model.time_slices) ||
+      model.time_slices.length !== value.time_points.length
+    ) {
+      return {
+        success: false,
+        message: `Temporal results for ${modelName} are incomplete.`,
+      };
+    }
+
+    for (const [index, row] of model.time_slices.entries()) {
+      if (
+        !isRecord(row) ||
+        row.time !== value.time_points[index] ||
+        row.sample_count !== value.spatial_samples ||
+        !SPATIAL_METRICS.every((metric) => isNonNegativeFinite(row[metric]))
+      ) {
+        return {
+          success: false,
+          message: `Temporal metrics for ${modelName} at index ${index} are invalid.`,
+        };
+      }
+    }
+  }
+
+  return { success: true, data: value as unknown as TemporalArtifact };
+}
+
+export function validateSpatialArtifact(
+  value: unknown,
+): ValidationResult<SpatialArtifact> {
+  if (
+    !isRecord(value) ||
+    !validateEvaluationMetadata(value) ||
+    !validateTimePoints(value.time_points) ||
+    !isPositiveInteger(value.regions_per_axis) ||
+    !isPositiveInteger(value.samples_per_region) ||
+    !validateModelPair(value.models)
+  ) {
+    return {
+      success: false,
+      message: "Spatial analysis metadata is missing or invalid.",
+    };
+  }
+
+  const axisSize = value.regions_per_axis;
+  const expectedRegionCount = axisSize ** 3;
+  for (const modelName of COMPARISON_MODEL_NAMES) {
+    const model = value.models[modelName];
+    if (
+      !isRecord(model) ||
+      model.evaluation_reference !== value.evaluation_reference ||
+      model.random_seed !== value.random_seed ||
+      model.regions_per_axis !== axisSize ||
+      model.total_regions !== expectedRegionCount ||
+      model.samples_per_region !== value.samples_per_region ||
+      model.total_samples_per_time !==
+        expectedRegionCount * value.samples_per_region ||
+      typeof model.spatial_sampling !== "string" ||
+      !Array.isArray(model.time_slices) ||
+      model.time_slices.length !== value.time_points.length
+    ) {
+      return {
+        success: false,
+        message: `Spatial results for ${modelName} are incomplete.`,
+      };
+    }
+
+    for (const [sliceIndex, slice] of model.time_slices.entries()) {
+      if (
+        !isRecord(slice) ||
+        slice.time !== value.time_points[sliceIndex] ||
+        !Array.isArray(slice.regions) ||
+        slice.regions.length !== expectedRegionCount
+      ) {
+        return {
+          success: false,
+          message: `Spatial regions for ${modelName} at index ${sliceIndex} are incomplete.`,
+        };
+      }
+
+      const observedIndices = new Set<string>();
+      for (const region of slice.regions) {
+        if (
+          !validateSpatialMetrics(region) ||
+          region.sample_count !== value.samples_per_region ||
+          !Array.isArray(region.grid_index) ||
+          region.grid_index.length !== 3 ||
+          !region.grid_index.every(
+            (index) =>
+              Number.isInteger(index) && index >= 0 && index < axisSize,
+          ) ||
+          !Array.isArray(region.lower_bounds) ||
+          !Array.isArray(region.upper_bounds) ||
+          region.lower_bounds.length !== 3 ||
+          region.upper_bounds.length !== 3 ||
+          !region.lower_bounds.every(
+            (bound) =>
+              typeof bound === "number" &&
+              Number.isFinite(bound) &&
+              bound >= 0 &&
+              bound <= 1,
+          ) ||
+          !region.upper_bounds.every(
+            (bound) =>
+              typeof bound === "number" &&
+              Number.isFinite(bound) &&
+              bound > 0 &&
+              bound <= 1,
+          )
+        ) {
+          return {
+            success: false,
+            message: `A spatial region for ${modelName} at index ${sliceIndex} is invalid.`,
+          };
+        }
+
+        const [i, j, k] = region.grid_index;
+        const indexKey = `${i}:${j}:${k}`;
+        if (
+          region.region_id !== `x${i}_y${j}_z${k}` ||
+          observedIndices.has(indexKey)
+        ) {
+          return {
+            success: false,
+            message: `Spatial region indices for ${modelName} are duplicated or inconsistent.`,
+          };
+        }
+        observedIndices.add(indexKey);
+      }
+    }
+  }
+
+  return { success: true, data: value as unknown as SpatialArtifact };
 }
 
 export function validateRobustness(

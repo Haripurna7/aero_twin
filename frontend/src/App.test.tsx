@@ -1,6 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import App from "./App";
+import { spatialFixture, temporalFixture } from "./test/analysisFixtures";
+
+function artifactResponse(url: string) {
+  if (url.includes("model_comparison")) return comparisonFixture();
+  if (url.includes("robustness_summary")) return robustnessFixture();
+  if (url.includes("time_error_analysis")) return temporalFixture();
+  return spatialFixture();
+}
 
 afterEach(() => {
   cleanup();
@@ -100,18 +108,10 @@ function jsonResponse(payload: unknown) {
 }
 
 describe("dashboard", () => {
-  it("renders actual loaded comparison and robustness metrics", async () => {
+  it("renders actual loaded comparison, robustness, temporal, and spatial results", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn((url: string) =>
-        Promise.resolve(
-          jsonResponse(
-            url.includes("model_comparison")
-              ? comparisonFixture()
-              : robustnessFixture(),
-          ),
-        ),
-      ),
+      vi.fn((url: string) => Promise.resolve(jsonResponse(artifactResponse(url)))),
     );
 
     render(<App />);
@@ -127,7 +127,18 @@ describe("dashboard", () => {
     expect(screen.getAllByText("42 · 7")).not.toHaveLength(0);
     expect(screen.getByText("Aggregate statistics")).toBeInTheDocument();
     expect(screen.getByText("Per-seed results")).toBeInTheDocument();
-  });
+    expect(await screen.findByRole("heading", { name: "Temporal error analysis" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Spatial error analysis" })).toBeInTheDocument();
+    expect(screen.getByText("x1_y1_z1 · MAE 0.01700")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Temporal analysis/ })).toHaveAttribute(
+      "href",
+      "#temporal",
+    );
+    expect(screen.getByRole("link", { name: /Spatial analysis/ })).toHaveAttribute(
+      "href",
+      "#spatial",
+    );
+  }, 15000);
 
   it("shows a clear missing-artifact state without metric fallbacks", async () => {
     vi.stubGlobal(
@@ -136,7 +147,7 @@ describe("dashboard", () => {
         Promise.resolve(
           url.includes("model_comparison")
             ? { ok: false, status: 404, json: async () => ({}) }
-            : jsonResponse(robustnessFixture()),
+            : jsonResponse(artifactResponse(url)),
         ),
       ),
     );

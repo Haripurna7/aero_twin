@@ -156,6 +156,35 @@ h2 { margin: 0 0 4px; color: #1d2b3f; font: 750 18px "Aptos", "Segoe UI", sans-s
 .chart-wrap { width: 100%; padding: 6px 15px 12px 8px; }
 .comparison-chart { height: 267px; }
 .robustness-chart { height: 244px; }
+.temporal-chart { height: 255px; }
+.spatial-chart { height: 285px; }
+.temporal-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.temporal-chart-grid .chart-panel { min-width: 0; }
+.chart-legend { display: flex; justify-content: center; gap: 18px; padding: 0 12px 13px; color: #748196; font-size: 9px; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.spatial-controls { display: flex; align-items: end; gap: 12px; padding: 13px 15px; }
+.spatial-controls label { display: grid; gap: 5px; min-width: 150px; color: #748196; font-size: 9px; font-weight: 600; }
+.spatial-controls select { min-height: 32px; padding: 0 9px; color: #394a61; border: 1px solid #dfe5ee; border-radius: 6px; background: #fff; font: inherit; }
+.spatial-controls > .source-chip { margin-left: auto; }
+.spatial-visual-grid { display: grid; grid-template-columns: minmax(245px, .75fr) minmax(0, 1.25fr); gap: 13px; margin-top: 13px; align-items: stretch; }
+.heatmap-panel { padding-bottom: 12px; }
+.heatmap-panel .panel-heading { padding-bottom: 8px; }
+.heatmap-scale-label { display: inline-flex; align-items: center; gap: 5px; color: #8995a6; font-size: 8px; }
+.heatmap-scale-label i { width: 44px; height: 7px; border-radius: 5px; background: linear-gradient(90deg, hsl(212 78% 94%), hsl(212 78% 60%)); }
+.region-heatmap { display: grid; gap: 7px; width: min(100% - 32px, 310px); aspect-ratio: 1; margin: 8px auto 0; padding: 8px; background: #f5f8fc; border: 1px solid #e8edf4; border-radius: 8px; }
+.region-tile { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px; color: #37516e; border: 1px solid #ffffff; border-radius: 6px; text-align: center; }
+.region-tile span { color: #62758d; font-size: 8px; }
+.region-tile strong { font-size: 10px; }
+.grid-axis-caption { display: flex; justify-content: space-between; width: min(100% - 32px, 310px); margin: 7px auto 0; color: #8490a2; font-size: 8px; }
+.chart-note { margin: 7px 16px 0; color: #99a3b2; font-size: 8px; line-height: 1.45; }
+.spatial-bars-panel { min-width: 0; }
+.spatial-bars-panel .panel-heading { padding-bottom: 2px; }
+.worst-region-row { display: flex; align-items: center; gap: 9px; margin: 0 15px 13px; padding: 10px; background: #fff8f1; border: 1px solid #f8e7d5; border-radius: 7px; }
+.worst-region-icon { display: grid; place-items: center; width: 27px; height: 27px; flex: 0 0 auto; color: #d1842f; background: #fff0dc; border-radius: 7px; }
+.worst-region-row > span:nth-child(2) { display: grid; gap: 3px; }
+.worst-region-row small { color: #9a8b7b; font-size: 8px; }
+.worst-region-row strong { color: #73502d; font-size: 9px; }
+.worst-region-index { margin-left: auto; color: #a38b70; font-size: 8px; white-space: nowrap; }
 .recharts-tooltip-wrapper { outline: none; }
 .table-panel .panel-heading { padding-bottom: 13px; }
 .table-scroll { overflow-x: auto; }
@@ -212,6 +241,10 @@ td:first-child { color: #34445a; font-weight: 600; }
   .metric-card { padding: 11px; }
   .metric-card-value { font-size: 17px; }
   .overview-bottom { grid-template-columns: 1fr; }
+  .temporal-chart-grid, .spatial-visual-grid { grid-template-columns: 1fr; }
+  .spatial-controls { flex-wrap: wrap; }
+  .spatial-controls label { min-width: min(100%, 135px); flex: 1; }
+  .spatial-controls > .source-chip { margin-left: 0; }
   .section-heading { align-items: flex-start; }
   .source-chip { margin-top: 5px; }
   .legend-inline { gap: 7px; }
