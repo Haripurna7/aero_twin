@@ -1,0 +1,150 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import App from "./App";
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+function comparisonFixture() {
+  return {
+    project: "AeroTwin",
+    evaluation_reference: "Analytical heat-equation solution",
+    evaluation_samples: 5000,
+    evaluation_seed: 2026,
+    models: [
+      {
+        model: "baseline",
+        epochs: 500,
+        dataset_samples: 10000,
+        training_seed: 42,
+        training_metrics: { final_validation_loss: 0.005 },
+        independent_prediction_metrics: {
+          mae: 0.05,
+          rmse: 0.07,
+          max_absolute_error: 0.3,
+          relative_l2_error: 0.2,
+        },
+      },
+    ],
+  };
+}
+
+function robustnessFixture() {
+  const rows = [42, 7].map((seed, index) => {
+    const base = (index + 1) / 100;
+    return {
+      seed,
+      baseline: {
+        mae: base,
+        rmse: base * 2,
+        max_absolute_error: base * 3,
+        relative_l2_error: base * 4,
+        validation_loss: base / 10,
+      },
+      experiment_C_adaptive: {
+        mae: base + 0.01,
+        rmse: (base + 0.01) * 2,
+        max_absolute_error: (base + 0.01) * 3,
+        relative_l2_error: (base + 0.01) * 4,
+        validation_loss: (base + 0.01) / 10,
+      },
+    };
+  });
+  const aggregate = (model: "baseline" | "experiment_C_adaptive") => {
+    const metrics = Object.keys(rows[0][model]) as Array<
+      keyof (typeof rows)[0]["baseline"]
+    >;
+    return Object.fromEntries(
+      metrics.map((metric) => {
+        const values = rows.map((row) => row[model][metric]);
+        const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+        const standardDeviation = Math.sqrt(
+          values.reduce((sum, value) => sum + (value - mean) ** 2, 0),
+        );
+        return [
+          metric,
+          { mean, standard_deviation: standardDeviation },
+        ];
+      }),
+    );
+  };
+  return {
+    experiment: "multi_seed_robustness_evaluation",
+    models: ["baseline", "experiment_C_adaptive"],
+    training_seeds: [42, 7],
+    training_configuration: { epochs: 500, dataset_samples: 10000 },
+    evaluation: {
+      reference: "Analytical heat-equation solution",
+      samples: 5000,
+      seed: 314159,
+      shared_independent_test_set: true,
+      device: "cpu",
+    },
+    standard_deviation: "sample (ddof=1)",
+    per_seed_results: rows,
+    aggregate_statistics: {
+      baseline: aggregate("baseline"),
+      experiment_C_adaptive: aggregate("experiment_C_adaptive"),
+    },
+  };
+}
+
+function jsonResponse(payload: unknown) {
+  return {
+    ok: true,
+    status: 200,
+    json: async () => payload,
+  };
+}
+
+describe("dashboard", () => {
+  it("renders actual loaded comparison and robustness metrics", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string) =>
+        Promise.resolve(
+          jsonResponse(
+            url.includes("model_comparison")
+              ? comparisonFixture()
+              : robustnessFixture(),
+          ),
+        ),
+      ),
+    );
+
+    render(<App />);
+
+    expect(
+      await screen.findByRole(
+        "heading",
+        { name: "Model comparison" },
+        { timeout: 5000 },
+      ),
+    ).toBeInTheDocument();
+    expect(await screen.findAllByText("0.05000")).not.toHaveLength(0);
+    expect(screen.getAllByText("42 · 7")).not.toHaveLength(0);
+    expect(screen.getByText("Aggregate statistics")).toBeInTheDocument();
+    expect(screen.getByText("Per-seed results")).toBeInTheDocument();
+  });
+
+  it("shows a clear missing-artifact state without metric fallbacks", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string) =>
+        Promise.resolve(
+          url.includes("model_comparison")
+            ? { ok: false, status: 404, json: async () => ({}) }
+            : jsonResponse(robustnessFixture()),
+        ),
+      ),
+    );
+
+    render(<App />);
+
+    expect(await screen.findAllByText("Artifact unavailable")).not.toHaveLength(0);
+    expect(screen.getAllByText("Unavailable").length).toBeGreaterThan(0);
+    expect(await screen.findAllByText(/Artifact is not available/)).not.toHaveLength(0);
+  });
+});

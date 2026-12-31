@@ -1,0 +1,143 @@
+import { describe, expect, it } from "vitest";
+import {
+  validateModelComparison,
+  validateRobustness,
+} from "./artifacts";
+
+function comparisonFixture() {
+  return {
+    project: "AeroTwin",
+    evaluation_reference: "Analytical heat-equation solution",
+    evaluation_samples: 40,
+    evaluation_seed: 2026,
+    models: [
+      {
+        model: "baseline",
+        epochs: 5,
+        dataset_samples: 100,
+        training_seed: 42,
+        training_metrics: { final_validation_loss: 0.02 },
+        independent_prediction_metrics: {
+          mae: 0.1,
+          rmse: 0.12,
+          max_absolute_error: 0.3,
+          relative_l2_error: 0.2,
+        },
+      },
+    ],
+  };
+}
+
+function robustnessFixture() {
+  const rows = [
+    {
+      seed: 42,
+      baseline: {
+        mae: 0.1,
+        rmse: 0.12,
+        max_absolute_error: 0.3,
+        relative_l2_error: 0.2,
+        validation_loss: 0.01,
+      },
+      experiment_C_adaptive: {
+        mae: 0.12,
+        rmse: 0.14,
+        max_absolute_error: 0.32,
+        relative_l2_error: 0.22,
+        validation_loss: 0.012,
+      },
+    },
+    {
+      seed: 7,
+      baseline: {
+        mae: 0.2,
+        rmse: 0.22,
+        max_absolute_error: 0.4,
+        relative_l2_error: 0.3,
+        validation_loss: 0.02,
+      },
+      experiment_C_adaptive: {
+        mae: 0.22,
+        rmse: 0.24,
+        max_absolute_error: 0.42,
+        relative_l2_error: 0.32,
+        validation_loss: 0.022,
+      },
+    },
+  ];
+  const aggregate = (model: "baseline" | "experiment_C_adaptive") => {
+    const metrics = Object.keys(rows[0][model]) as Array<
+      keyof (typeof rows)[0]["baseline"]
+    >;
+    return Object.fromEntries(
+      metrics.map((metric) => {
+        const values = rows.map((row) => row[model][metric]);
+        const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+        const standardDeviation = Math.sqrt(
+          values.reduce((sum, value) => sum + (value - mean) ** 2, 0) /
+            (values.length - 1),
+        );
+        return [
+          metric,
+          { mean, standard_deviation: standardDeviation },
+        ];
+      }),
+    );
+  };
+
+  return {
+    experiment: "multi_seed_robustness_evaluation",
+    models: ["baseline", "experiment_C_adaptive"],
+    training_seeds: [42, 7],
+    training_configuration: { epochs: 5, dataset_samples: 100 },
+    evaluation: {
+      reference: "Analytical heat-equation solution",
+      samples: 40,
+      seed: 314159,
+      shared_independent_test_set: true,
+      device: "cpu",
+    },
+    standard_deviation: "sample (ddof=1)",
+    per_seed_results: rows,
+    aggregate_statistics: {
+      baseline: aggregate("baseline"),
+      experiment_C_adaptive: aggregate("experiment_C_adaptive"),
+    },
+  };
+}
+
+describe("artifact validators", () => {
+  it("accepts a complete model comparison", () => {
+    expect(validateModelComparison(comparisonFixture()).success).toBe(true);
+  });
+
+  it("rejects non-finite or incomplete comparison metrics", () => {
+    const comparison = comparisonFixture();
+    comparison.models[0].independent_prediction_metrics.mae = Number.NaN;
+    expect(validateModelComparison(comparison)).toMatchObject({
+      success: false,
+    });
+  });
+
+  it("accepts robustness rows when aggregates match the measured seeds", () => {
+    expect(validateRobustness(robustnessFixture()).success).toBe(true);
+  });
+
+  it("rejects robustness summaries with mismatched aggregates", () => {
+    const summary = robustnessFixture();
+    summary.aggregate_statistics.baseline.mae.mean = 10;
+    expect(validateRobustness(summary)).toMatchObject({
+      success: false,
+      message: "Robustness aggregates do not match the per-seed measurements.",
+    });
+  });
+
+  it("rejects incomplete or duplicate robustness seeds", () => {
+    const summary = robustnessFixture();
+    summary.training_seeds = [42, 42];
+    expect(validateRobustness(summary)).toMatchObject({
+      success: false,
+      message: "Robustness training seeds are missing or invalid.",
+    });
+  });
+});
