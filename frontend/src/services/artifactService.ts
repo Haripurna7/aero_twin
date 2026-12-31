@@ -1,12 +1,16 @@
 import {
   validateModelComparison,
   validateRobustness,
+  validateDatasetMetadata,
   validateSpatialArtifact,
   validateTemporalArtifact,
+  validateTrainingHistory,
+  type DatasetMetadataArtifact,
   type ModelComparisonArtifact,
   type RobustnessArtifact,
   type SpatialArtifact,
   type TemporalArtifact,
+  type TrainingHistoryArtifact,
   type ValidationResult,
 } from "../types/artifacts";
 
@@ -15,6 +19,8 @@ export const ARTIFACT_URLS = {
   robustness: "/results/robustness_evaluation/robustness_summary.json",
   temporal: "/results/evaluations/time_error_analysis.json",
   spatial: "/results/evaluations/spatial_error_analysis.json",
+  datasetMetadata: "/results/dashboard/dataset_metadata.json",
+  trainingHistory: "/results/dashboard/training_history.json",
 } as const;
 
 export type ArtifactErrorKind = "missing" | "network" | "invalid";
@@ -112,6 +118,26 @@ export function loadSpatialAnalysis(
   return loadJsonArtifact(
     ARTIFACT_URLS.spatial,
     validateSpatialArtifact,
+    request,
+  );
+}
+
+export function loadDatasetMetadata(
+  request: typeof fetch = fetch,
+): Promise<DatasetMetadataArtifact> {
+  return loadJsonArtifact(
+    ARTIFACT_URLS.datasetMetadata,
+    validateDatasetMetadata,
+    request,
+  );
+}
+
+export function loadTrainingHistory(
+  request: typeof fetch = fetch,
+): Promise<TrainingHistoryArtifact> {
+  return loadJsonArtifact(
+    ARTIFACT_URLS.trainingHistory,
+    validateTrainingHistory,
     request,
   );
 }

@@ -1,4 +1,9 @@
-import type { SpatialArtifact, TemporalArtifact } from "../types/artifacts";
+import type {
+  DatasetMetadataArtifact,
+  SpatialArtifact,
+  TemporalArtifact,
+  TrainingHistoryArtifact,
+} from "../types/artifacts";
 
 const timePoints = [0, 1];
 const modelNames = ["baseline", "experiment_C_adaptive"] as const;
@@ -92,5 +97,77 @@ export function spatialFixture(): SpatialArtifact {
     random_seed: 2026,
     device: "cpu",
     models,
+  };
+}
+
+export function datasetMetadataFixture(): DatasetMetadataArtifact {
+  return {
+    project: "AeroTwin",
+    source_file: "thermal_dataset.pt",
+    sample_count: 16,
+    training_samples: 12,
+    validation_samples: 4,
+    training_random_seed: 42,
+    inputs: {
+      variable_names: ["X", "Y", "Z", "tau"],
+      dimension: 4,
+      shape: [16, 4],
+      dtype: "torch.float32",
+      observed_minimum: 0.01,
+      observed_maximum: 0.99,
+      coordinate_domain: [0, 1],
+    },
+    target: {
+      name: "u",
+      description: "Normalized analytical temperature.",
+      dimension: 1,
+      shape: [16, 1],
+      dtype: "torch.float32",
+      observed_minimum: 0.01,
+      observed_maximum: 0.8,
+    },
+    generation: {
+      random_seed: 42,
+      diffusion: 0.0030232183166720413,
+      sampling: "Uniform torch.rand samples over [0, 1]^4.",
+      settings_verified: true,
+    },
+  };
+}
+
+export function trainingHistoryFixture(): TrainingHistoryArtifact {
+  return {
+    project: "AeroTwin",
+    source_file: "training_history.pt",
+    training: {
+      configured_epochs: 2,
+      optimizer_updates: 2,
+      updates_per_configured_epoch: 1,
+      training_samples: 12,
+      validation_samples: 4,
+      training_random_seed: 42,
+      step_semantics:
+        "Each configured epoch records one minibatch optimizer update.",
+    },
+    loss_history: [
+      {
+        update: 1,
+        total_loss: 0.8,
+        data_loss: 0.4,
+        pde_loss: 0.2,
+        initial_condition_loss: 0.1,
+        boundary_condition_loss: 0.08,
+        validation_loss: 0.5,
+      },
+      {
+        update: 2,
+        total_loss: 0.4,
+        data_loss: 0.2,
+        pde_loss: 0.1,
+        initial_condition_loss: 0.05,
+        boundary_condition_loss: 0.04,
+        validation_loss: 0.3,
+      },
+    ],
   };
 }

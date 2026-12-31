@@ -22,12 +22,16 @@ import {
   loadRobustness,
   loadSpatialAnalysis,
   loadTemporalAnalysis,
+  loadDatasetMetadata,
+  loadTrainingHistory,
 } from "./services/artifactService";
 import type {
+  DatasetMetadataArtifact,
   ModelComparisonArtifact,
   RobustnessArtifact,
   SpatialArtifact,
   TemporalArtifact,
+  TrainingHistoryArtifact,
 } from "./types/artifacts";
 
 type SectionId =
@@ -35,7 +39,9 @@ type SectionId =
   | "comparison"
   | "robustness"
   | "temporal"
-  | "spatial";
+  | "spatial"
+  | "dataset"
+  | "training";
 
 const ComparisonSection = lazy(() =>
   import("./components/ComparisonSection").then((module) => ({
@@ -57,6 +63,16 @@ const SpatialSection = lazy(() =>
     default: module.SpatialSection,
   })),
 );
+const DatasetSection = lazy(() =>
+  import("./components/DatasetSection").then((module) => ({
+    default: module.DatasetSection,
+  })),
+);
+const TrainingSection = lazy(() =>
+  import("./components/TrainingSection").then((module) => ({
+    default: module.TrainingSection,
+  })),
+);
 
 function useArtifactData() {
   const [refreshKey, setRefreshKey] = useState(0);
@@ -72,6 +88,12 @@ function useArtifactData() {
   const [spatial, setSpatial] = useState<AsyncValue<SpatialArtifact>>({
     status: "loading",
   });
+  const [dataset, setDataset] = useState<
+    AsyncValue<DatasetMetadataArtifact>
+  >({ status: "loading" });
+  const [training, setTraining] = useState<
+    AsyncValue<TrainingHistoryArtifact>
+  >({ status: "loading" });
 
   useEffect(() => {
     let active = true;
@@ -79,6 +101,8 @@ function useArtifactData() {
     setRobustness({ status: "loading" });
     setTemporal({ status: "loading" });
     setSpatial({ status: "loading" });
+    setDataset({ status: "loading" });
+    setTraining({ status: "loading" });
 
     const load = <T,>(
       loader: () => Promise<T>,
@@ -103,6 +127,8 @@ function useArtifactData() {
     load(loadRobustness, setRobustness, "Unable to load robustness summary.");
     load(loadTemporalAnalysis, setTemporal, "Unable to load temporal analysis.");
     load(loadSpatialAnalysis, setSpatial, "Unable to load spatial analysis.");
+    load(loadDatasetMetadata, setDataset, "Unable to load dataset metadata.");
+    load(loadTrainingHistory, setTraining, "Unable to load training history.");
 
     return () => {
       active = false;
@@ -114,6 +140,8 @@ function useArtifactData() {
     robustness,
     temporal,
     spatial,
+    dataset,
+    training,
     reload: () => setRefreshKey((key) => key + 1),
   };
 }
@@ -123,12 +151,16 @@ function OverviewSection({
   robustness,
   temporal,
   spatial,
+  dataset,
+  training,
   onRetry,
 }: {
   comparison: AsyncValue<ModelComparisonArtifact>;
   robustness: AsyncValue<RobustnessArtifact>;
   temporal: AsyncValue<TemporalArtifact>;
   spatial: AsyncValue<SpatialArtifact>;
+  dataset: AsyncValue<DatasetMetadataArtifact>;
+  training: AsyncValue<TrainingHistoryArtifact>;
   onRetry: () => void;
 }) {
   const comparisonData =
@@ -140,6 +172,8 @@ function OverviewSection({
     robustness,
     temporal,
     spatial,
+    dataset,
+    training,
   ].filter((artifact) => artifact.status === "ready").length;
 
   return (
@@ -152,7 +186,7 @@ function OverviewSection({
         </div>
         <span className="availability-chip">
           <span className="availability-dot" />
-          {artifactCount}/4 artifacts available
+          {artifactCount}/6 artifacts available
         </span>
       </div>
 
@@ -258,6 +292,32 @@ function OverviewSection({
                 </div>
               )}
             </ArtifactPanel>
+            <ArtifactPanel
+              state={dataset}
+              artifactName="dataset metadata"
+              onRetry={onRetry}
+            >
+              {() => (
+                <div className="source-row">
+                  <span className="source-file-icon"><FileJson2 size={16} /></span>
+                  <span><strong>Dataset metadata</strong><small>results/dashboard/dataset_metadata.json</small></span>
+                  <span className="source-ready"><CheckCircle2 size={16} /> Loaded</span>
+                </div>
+              )}
+            </ArtifactPanel>
+            <ArtifactPanel
+              state={training}
+              artifactName="baseline training history"
+              onRetry={onRetry}
+            >
+              {() => (
+                <div className="source-row">
+                  <span className="source-file-icon"><FileJson2 size={16} /></span>
+                  <span><strong>Baseline training history</strong><small>results/dashboard/training_history.json</small></span>
+                  <span className="source-ready"><CheckCircle2 size={16} /> Loaded</span>
+                </div>
+              )}
+            </ArtifactPanel>
           </div>
         </div>
         <aside className="panel overview-note">
@@ -277,10 +337,20 @@ const NAV_ITEMS: { id: SectionId; label: string; icon: typeof Activity }[] = [
   { id: "robustness", label: "Robustness analysis", icon: ShieldCheck },
   { id: "temporal", label: "Temporal analysis", icon: Clock3 },
   { id: "spatial", label: "Spatial analysis", icon: Grid3X3 },
+  { id: "dataset", label: "Dataset summary", icon: Database },
+  { id: "training", label: "Training & evaluation", icon: Gauge },
 ];
 
 export default function App() {
-  const { comparison, robustness, temporal, spatial, reload } = useArtifactData();
+  const {
+    comparison,
+    robustness,
+    temporal,
+    spatial,
+    dataset,
+    training,
+    reload,
+  } = useArtifactData();
   const [activeSection, setActiveSection] = useState<SectionId>("overview");
 
   return (
@@ -342,6 +412,8 @@ export default function App() {
             robustness={robustness}
             temporal={temporal}
             spatial={spatial}
+            dataset={dataset}
+            training={training}
             onRetry={reload}
           />
           <Suspense fallback={<div className="artifact-state">Preparing chart view…</div>}>
@@ -355,6 +427,12 @@ export default function App() {
           </Suspense>
           <Suspense fallback={<div className="artifact-state">Preparing chart view…</div>}>
             <SpatialSection state={spatial} onRetry={reload} />
+          </Suspense>
+          <Suspense fallback={<div className="artifact-state">Preparing dataset view…</div>}>
+            <DatasetSection state={dataset} onRetry={reload} />
+          </Suspense>
+          <Suspense fallback={<div className="artifact-state">Preparing chart view…</div>}>
+            <TrainingSection state={training} onRetry={reload} />
           </Suspense>
           <footer className="page-footer">
             <span>AeroTwin · Backend evaluation artifacts</span>

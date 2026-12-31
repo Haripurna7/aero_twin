@@ -2,10 +2,17 @@ import { describe, expect, it } from "vitest";
 import {
   validateModelComparison,
   validateRobustness,
+  validateDatasetMetadata,
   validateSpatialArtifact,
   validateTemporalArtifact,
+  validateTrainingHistory,
 } from "./artifacts";
-import { spatialFixture, temporalFixture } from "../test/analysisFixtures";
+import {
+  datasetMetadataFixture,
+  spatialFixture,
+  temporalFixture,
+  trainingHistoryFixture,
+} from "../test/analysisFixtures";
 
 function comparisonFixture() {
   return {
@@ -169,6 +176,28 @@ describe("artifact validators", () => {
     expect(validateSpatialArtifact(spatial)).toMatchObject({
       success: false,
       message: expect.stringContaining("duplicated or inconsistent"),
+    });
+  });
+
+  it("validates dataset metadata tensor shapes, splits, and generation fields", () => {
+    expect(validateDatasetMetadata(datasetMetadataFixture()).success).toBe(true);
+
+    const invalid = datasetMetadataFixture();
+    invalid.training_samples = 15;
+    expect(validateDatasetMetadata(invalid)).toMatchObject({
+      success: false,
+      message: "Dataset metadata is missing or invalid.",
+    });
+  });
+
+  it("validates complete per-update training loss history", () => {
+    expect(validateTrainingHistory(trainingHistoryFixture()).success).toBe(true);
+
+    const invalid = trainingHistoryFixture();
+    invalid.loss_history[1].validation_loss = Number.NaN;
+    expect(validateTrainingHistory(invalid)).toMatchObject({
+      success: false,
+      message: "Training loss values at update 2 are invalid.",
     });
   });
 });

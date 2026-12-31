@@ -1,12 +1,19 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import App from "./App";
-import { spatialFixture, temporalFixture } from "./test/analysisFixtures";
+import {
+  datasetMetadataFixture,
+  spatialFixture,
+  temporalFixture,
+  trainingHistoryFixture,
+} from "./test/analysisFixtures";
 
 function artifactResponse(url: string) {
   if (url.includes("model_comparison")) return comparisonFixture();
   if (url.includes("robustness_summary")) return robustnessFixture();
   if (url.includes("time_error_analysis")) return temporalFixture();
+  if (url.includes("dataset_metadata")) return datasetMetadataFixture();
+  if (url.includes("training_history")) return trainingHistoryFixture();
   return spatialFixture();
 }
 
@@ -137,6 +144,18 @@ describe("dashboard", () => {
     expect(screen.getByRole("link", { name: /Spatial analysis/ })).toHaveAttribute(
       "href",
       "#spatial",
+    );
+    expect(await screen.findByRole("heading", { name: "Dataset summary" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Training and evaluation" })).toBeInTheDocument();
+    expect(screen.getByText("Normalized space-time coordinates")).toBeInTheDocument();
+    expect(screen.getByText("Baseline loss history")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Dataset summary" })).toHaveAttribute(
+      "href",
+      "#dataset",
+    );
+    expect(screen.getByRole("link", { name: "Training & evaluation" })).toHaveAttribute(
+      "href",
+      "#training",
     );
   }, 15000);
 

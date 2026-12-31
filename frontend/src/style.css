@@ -158,8 +158,24 @@ h2 { margin: 0 0 4px; color: #1d2b3f; font: 750 18px "Aptos", "Segoe UI", sans-s
 .robustness-chart { height: 244px; }
 .temporal-chart { height: 255px; }
 .spatial-chart { height: 285px; }
+.training-chart { height: 340px; }
 .temporal-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
 .temporal-chart-grid .chart-panel { min-width: 0; }
+.dataset-details-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.dataset-detail-card { display: flex; align-items: flex-start; gap: 12px; padding: 16px; }
+.dataset-detail-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 auto; border-radius: 8px; }
+.dataset-detail-icon.input { color: #316ce0; background: #edf3ff; }
+.dataset-detail-icon.target { color: #168a83; background: #e8f7f4; }
+.dataset-detail-kicker { color: #8490a2; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.dataset-detail-card h3 { margin: 5px 0 6px; color: #2a394f; font: 700 12px "Aptos", "Segoe UI", sans-serif; }
+.dataset-detail-card p { margin: 0; color: #748196; font-size: 9px; line-height: 1.65; }
+.dataset-detail-card strong { color: #42536b; }
+.dataset-provenance { display: flex; justify-content: space-between; gap: 16px; margin-top: 13px; padding: 11px 14px; color: #8792a3; font-size: 8px; line-height: 1.5; }
+.training-chart-panel { margin-top: 13px; }
+.training-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 17px; padding: 0 14px 12px; color: #748196; font-size: 9px; }
+.training-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.training-legend i { width: 7px; height: 7px; border-radius: 50%; }
+.training-semantics { margin: 0; padding: 10px 15px; color: #8c98a9; border-top: 1px solid #eff2f6; font-size: 8px; line-height: 1.5; }
 .chart-legend { display: flex; justify-content: center; gap: 18px; padding: 0 12px 13px; color: #748196; font-size: 9px; }
 .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .spatial-controls { display: flex; align-items: end; gap: 12px; padding: 13px 15px; }
@@ -241,7 +257,7 @@ td:first-child { color: #34445a; font-weight: 600; }
   .metric-card { padding: 11px; }
   .metric-card-value { font-size: 17px; }
   .overview-bottom { grid-template-columns: 1fr; }
-  .temporal-chart-grid, .spatial-visual-grid { grid-template-columns: 1fr; }
+  .temporal-chart-grid, .spatial-visual-grid, .dataset-details-grid { grid-template-columns: 1fr; }
   .spatial-controls { flex-wrap: wrap; }
   .spatial-controls label { min-width: min(100%, 135px); flex: 1; }
   .spatial-controls > .source-chip { margin-left: 0; }
@@ -250,6 +266,8 @@ td:first-child { color: #34445a; font-weight: 600; }
   .legend-inline { gap: 7px; }
   .comparison-chart { height: 230px; }
   .robustness-chart { height: 220px; }
+  .training-chart { height: 290px; }
+  .dataset-provenance { flex-direction: column; gap: 5px; }
   .panel-heading { align-items: flex-start; flex-direction: column; }
   .page-footer { flex-direction: column; }
 }

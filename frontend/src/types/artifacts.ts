@@ -157,6 +157,64 @@ export interface SpatialArtifact {
   models: Record<ModelName, SpatialModelResults>;
 }
 
+export interface DatasetMetadataArtifact {
+  project: "AeroTwin";
+  source_file: string;
+  sample_count: number;
+  training_samples: number;
+  validation_samples: number;
+  training_random_seed: number;
+  inputs: {
+    variable_names: ["X", "Y", "Z", "tau"];
+    dimension: 4;
+    shape: [number, 4];
+    dtype: string;
+    observed_minimum: number;
+    observed_maximum: number;
+    coordinate_domain: [number, number];
+  };
+  target: {
+    name: string;
+    description: string;
+    dimension: 1;
+    shape: [number, 1];
+    dtype: string;
+    observed_minimum: number;
+    observed_maximum: number;
+  };
+  generation: {
+    random_seed: number | null;
+    diffusion: number | null;
+    sampling: string | null;
+    settings_verified: boolean;
+  };
+}
+
+export interface TrainingLossRecord {
+  update: number;
+  total_loss: number;
+  data_loss: number;
+  pde_loss: number;
+  initial_condition_loss: number;
+  boundary_condition_loss: number;
+  validation_loss: number;
+}
+
+export interface TrainingHistoryArtifact {
+  project: "AeroTwin";
+  source_file: string;
+  training: {
+    configured_epochs: number;
+    optimizer_updates: number;
+    updates_per_configured_epoch: 1;
+    training_samples: number;
+    validation_samples: number;
+    training_random_seed: number;
+    step_semantics: string;
+  };
+  loss_history: TrainingLossRecord[];
+}
+
 export type ValidationResult<T> =
   | { success: true; data: T }
   | { success: false; message: string };
@@ -342,6 +400,180 @@ function validateEvaluationMetadata(value: Record<string, unknown>): boolean {
     typeof value.device === "string" &&
     value.device.length > 0
   );
+}
+
+function validateObservedRange(
+  value: Record<string, unknown>,
+  minimumKey: string,
+  maximumKey: string,
+): boolean {
+  const minimum = value[minimumKey];
+  const maximum = value[maximumKey];
+  return (
+    isNonNegativeFinite(minimum) &&
+    isNonNegativeFinite(maximum) &&
+    maximum >= minimum &&
+    maximum <= 1
+  );
+}
+
+export function validateDatasetMetadata(
+  value: unknown,
+): ValidationResult<DatasetMetadataArtifact> {
+  if (
+    !isRecord(value) ||
+    value.project !== "AeroTwin" ||
+    typeof value.source_file !== "string" ||
+    value.source_file.length === 0 ||
+    !isPositiveInteger(value.sample_count) ||
+    !isPositiveInteger(value.training_samples) ||
+    !isPositiveInteger(value.validation_samples) ||
+    value.training_samples + value.validation_samples !== value.sample_count ||
+    !Number.isInteger(value.training_random_seed) ||
+    typeof value.training_random_seed !== "number" ||
+    value.training_random_seed < 0 ||
+    !isRecord(value.inputs) ||
+    !isRecord(value.target) ||
+    !isRecord(value.generation)
+  ) {
+    return {
+      success: false,
+      message: "Dataset metadata is missing or invalid.",
+    };
+  }
+
+  const inputs = value.inputs;
+  const target = value.target;
+  const generation = value.generation;
+  if (
+    inputs.dimension !== 4 ||
+    !Array.isArray(inputs.variable_names) ||
+    inputs.variable_names.length !== 4 ||
+    inputs.variable_names.some(
+      (name, index) =>
+        name !== ["X", "Y", "Z", "tau"][index],
+    ) ||
+    !Array.isArray(inputs.shape) ||
+    inputs.shape.length !== 2 ||
+    inputs.shape[0] !== value.sample_count ||
+    inputs.shape[1] !== 4 ||
+    typeof inputs.dtype !== "string" ||
+    inputs.dtype.length === 0 ||
+    !validateObservedRange(inputs, "observed_minimum", "observed_maximum") ||
+    !Array.isArray(inputs.coordinate_domain) ||
+    inputs.coordinate_domain.length !== 2 ||
+    inputs.coordinate_domain[0] !== 0 ||
+    inputs.coordinate_domain[1] !== 1 ||
+    target.dimension !== 1 ||
+    !Array.isArray(target.shape) ||
+    target.shape.length !== 2 ||
+    target.shape[0] !== value.sample_count ||
+    target.shape[1] !== 1 ||
+    typeof target.name !== "string" ||
+    target.name.length === 0 ||
+    typeof target.description !== "string" ||
+    target.description.length === 0 ||
+    typeof target.dtype !== "string" ||
+    target.dtype.length === 0 ||
+    !validateObservedRange(target, "observed_minimum", "observed_maximum")
+  ) {
+    return {
+      success: false,
+      message: "Dataset tensor dimensions or values are invalid.",
+    };
+  }
+
+  if (
+    typeof generation.settings_verified !== "boolean" ||
+    (generation.settings_verified &&
+      (!Number.isInteger(generation.random_seed) ||
+        typeof generation.random_seed !== "number" ||
+        generation.random_seed < 0 ||
+        !isNonNegativeFinite(generation.diffusion) ||
+        generation.diffusion === 0 ||
+        typeof generation.sampling !== "string" ||
+        generation.sampling.length === 0)) ||
+    (!generation.settings_verified &&
+      (generation.random_seed !== null ||
+        generation.diffusion !== null ||
+        generation.sampling !== null))
+  ) {
+    return {
+      success: false,
+      message: "Dataset generation metadata is invalid.",
+    };
+  }
+
+  return {
+    success: true,
+    data: value as unknown as DatasetMetadataArtifact,
+  };
+}
+
+export function validateTrainingHistory(
+  value: unknown,
+): ValidationResult<TrainingHistoryArtifact> {
+  if (
+    !isRecord(value) ||
+    value.project !== "AeroTwin" ||
+    typeof value.source_file !== "string" ||
+    value.source_file.length === 0 ||
+    !isRecord(value.training) ||
+    !Array.isArray(value.loss_history)
+  ) {
+    return {
+      success: false,
+      message: "Training history is missing or invalid.",
+    };
+  }
+
+  const training = value.training;
+  const lossHistory = value.loss_history;
+  if (
+    !isPositiveInteger(training.configured_epochs) ||
+    !isPositiveInteger(training.optimizer_updates) ||
+    training.configured_epochs !== training.optimizer_updates ||
+    training.updates_per_configured_epoch !== 1 ||
+    !isPositiveInteger(training.training_samples) ||
+    !isPositiveInteger(training.validation_samples) ||
+    !Number.isInteger(training.training_random_seed) ||
+    typeof training.training_random_seed !== "number" ||
+    training.training_random_seed < 0 ||
+    typeof training.step_semantics !== "string" ||
+    training.step_semantics.length === 0 ||
+    lossHistory.length !== training.optimizer_updates
+  ) {
+    return {
+      success: false,
+      message: "Training update metadata is incomplete or inconsistent.",
+    };
+  }
+
+  const lossKeys = [
+    "total_loss",
+    "data_loss",
+    "pde_loss",
+    "initial_condition_loss",
+    "boundary_condition_loss",
+    "validation_loss",
+  ] as const;
+  for (const [index, row] of lossHistory.entries()) {
+    if (
+      !isRecord(row) ||
+      row.update !== index + 1 ||
+      !lossKeys.every((key) => isNonNegativeFinite(row[key]))
+    ) {
+      return {
+        success: false,
+        message: `Training loss values at update ${index + 1} are invalid.`,
+      };
+    }
+  }
+
+  return {
+    success: true,
+    data: value as unknown as TrainingHistoryArtifact,
+  };
 }
 
 function validateSpatialMetrics(value: unknown): value is SpatialRegion {

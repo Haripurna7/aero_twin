@@ -23,6 +23,14 @@ const artifacts = [
     "results/evaluations/spatial_error_analysis.json",
     "dist/results/evaluations/spatial_error_analysis.json",
   ],
+  [
+    "results/dashboard/dataset_metadata.json",
+    "dist/results/dashboard/dataset_metadata.json",
+  ],
+  [
+    "results/dashboard/training_history.json",
+    "dist/results/dashboard/training_history.json",
+  ],
 ];
 
 for (const [source, destination] of artifacts) {

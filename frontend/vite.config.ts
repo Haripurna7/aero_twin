@@ -29,6 +29,14 @@ const artifactFiles = new Map([
     "/results/evaluations/spatial_error_analysis.json",
     path.join(repositoryDirectory, "results", "evaluations", "spatial_error_analysis.json"),
   ],
+  [
+    "/results/dashboard/dataset_metadata.json",
+    path.join(repositoryDirectory, "results", "dashboard", "dataset_metadata.json"),
+  ],
+  [
+    "/results/dashboard/training_history.json",
+    path.join(repositoryDirectory, "results", "dashboard", "training_history.json"),
+  ],
 ]);
 
 function serveLocalArtifacts(): Plugin {

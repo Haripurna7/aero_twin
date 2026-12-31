@@ -1,12 +1,19 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   ARTIFACT_URLS,
+  loadDatasetMetadata,
   loadSpatialAnalysis,
   loadTemporalAnalysis,
+  loadTrainingHistory,
   loadJsonArtifact,
 } from "./artifactService";
 import { validateModelComparison } from "../types/artifacts";
-import { spatialFixture, temporalFixture } from "../test/analysisFixtures";
+import {
+  datasetMetadataFixture,
+  spatialFixture,
+  temporalFixture,
+  trainingHistoryFixture,
+} from "../test/analysisFixtures";
 
 const validComparison = {
   project: "AeroTwin",
@@ -106,6 +113,42 @@ describe("static JSON artifact service", () => {
 
     const invalid = vi.fn().mockResolvedValue(response(200, { models: {} }));
     await expect(loadSpatialAnalysis(invalid)).rejects.toMatchObject({
+      kind: "invalid",
+    });
+  });
+
+  it("loads dataset metadata and training history from dashboard artifacts", async () => {
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce(response(200, datasetMetadataFixture()))
+      .mockResolvedValueOnce(response(200, trainingHistoryFixture()));
+
+    await expect(loadDatasetMetadata(request)).resolves.toMatchObject({
+      sample_count: 16,
+    });
+    await expect(loadTrainingHistory(request)).resolves.toMatchObject({
+      training: { optimizer_updates: 2 },
+    });
+    expect(request).toHaveBeenNthCalledWith(
+      1,
+      ARTIFACT_URLS.datasetMetadata,
+      { headers: { Accept: "application/json" } },
+    );
+    expect(request).toHaveBeenNthCalledWith(
+      2,
+      ARTIFACT_URLS.trainingHistory,
+      { headers: { Accept: "application/json" } },
+    );
+  });
+
+  it("reports missing and invalid dashboard artifacts", async () => {
+    const missing = vi.fn().mockResolvedValue(response(404, {}));
+    await expect(loadDatasetMetadata(missing)).rejects.toMatchObject({
+      kind: "missing",
+    });
+
+    const invalid = vi.fn().mockResolvedValue(response(200, { loss_history: [] }));
+    await expect(loadTrainingHistory(invalid)).rejects.toMatchObject({
       kind: "invalid",
     });
   });
