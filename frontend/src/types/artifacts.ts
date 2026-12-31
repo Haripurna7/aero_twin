@@ -215,6 +215,89 @@ export interface TrainingHistoryArtifact {
   loss_history: TrainingLossRecord[];
 }
 
+export const DISTRIBUTION_METRICS = [
+  "median_absolute_error",
+  "p90_absolute_error",
+  "p95_absolute_error",
+  "p99_absolute_error",
+  "max_absolute_error",
+] as const;
+
+export type DistributionMetric = (typeof DISTRIBUTION_METRICS)[number];
+
+export type PredictionErrorQuantiles = Record<DistributionMetric, number>;
+
+export interface PredictionErrorSeedResult {
+  seed: number;
+  baseline: PredictionErrorQuantiles;
+  experiment_C_adaptive: PredictionErrorQuantiles;
+}
+
+export interface PredictionErrorDistributionArtifact {
+  analysis: "absolute_prediction_error_distribution";
+  reference: string;
+  evaluation: {
+    samples: number;
+    seed: number;
+    shared_independent_test_set: true;
+    device: string;
+  };
+  training_seeds: number[];
+  models: ModelName[];
+  metrics: DistributionMetric[];
+  per_seed_results: PredictionErrorSeedResult[];
+}
+
+export interface ExperimentReportModel {
+  model: string;
+  epochs: number;
+  dataset_samples: number;
+  training_seed: number;
+  loss_weights: Record<string, number>;
+  sampling_configuration: Record<string, number> | null;
+  independent_prediction_metrics: PredictionMetrics;
+  final_validation_loss: number;
+}
+
+export interface ExperimentReportArtifact {
+  report: string;
+  source_files: {
+    model_comparison: string;
+    robustness: string;
+    prediction_error_distribution: string;
+  };
+  model_comparison: {
+    evaluation_reference: string;
+    evaluation_samples: number;
+    evaluation_seed: number;
+    models: ExperimentReportModel[];
+  };
+  robustness: {
+    training_seeds: number[];
+    configuration: Record<string, unknown>;
+    statistics: Record<string, unknown>;
+  };
+  prediction_error_distribution: {
+    evaluation: PredictionErrorDistributionArtifact["evaluation"];
+    metrics: DistributionMetric[];
+    per_seed_results: PredictionErrorSeedResult[];
+  };
+  best_performing_configuration: {
+    model: string;
+    selection_metric: string;
+    selection_rule: string;
+    measured_mae: number;
+    epochs: number;
+    dataset_samples: number;
+    training_seed: number;
+    loss_weights: Record<string, number>;
+    sampling_configuration: Record<string, number> | null;
+  };
+  findings: string[];
+  limitations: string[];
+  experiment_configuration: Record<string, unknown>;
+}
+
 export type ValidationResult<T> =
   | { success: true; data: T }
   | { success: false; message: string };
@@ -573,6 +656,246 @@ export function validateTrainingHistory(
   return {
     success: true,
     data: value as unknown as TrainingHistoryArtifact,
+  };
+}
+
+function validateNonNegativeInteger(value: unknown): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= 0
+  );
+}
+
+function validateDistributionMetrics(
+  value: unknown,
+): value is PredictionErrorQuantiles {
+  if (
+    !isRecord(value) ||
+    Object.keys(value).length !== DISTRIBUTION_METRICS.length ||
+    !DISTRIBUTION_METRICS.every((metric) =>
+      isNonNegativeFinite(value[metric]),
+    )
+  ) {
+    return false;
+  }
+
+  for (let index = 1; index < DISTRIBUTION_METRICS.length; index += 1) {
+    const previous = value[DISTRIBUTION_METRICS[index - 1]];
+    const current = value[DISTRIBUTION_METRICS[index]];
+    if (
+      !isNonNegativeFinite(previous) ||
+      !isNonNegativeFinite(current) ||
+      current < previous
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function validateDistributionRows(
+  value: unknown,
+  expectedSeeds: number[],
+): value is PredictionErrorSeedResult[] {
+  if (!Array.isArray(value) || value.length !== expectedSeeds.length) {
+    return false;
+  }
+  return value.every(
+    (row, index) =>
+      isRecord(row) &&
+      row.seed === expectedSeeds[index] &&
+      Object.keys(row).length === 3 &&
+      validateDistributionMetrics(row.baseline) &&
+      validateDistributionMetrics(row.experiment_C_adaptive),
+  );
+}
+
+export function validatePredictionErrorDistribution(
+  value: unknown,
+): ValidationResult<PredictionErrorDistributionArtifact> {
+  const expectedModels: ModelName[] = [
+    "baseline",
+    "experiment_C_adaptive",
+  ];
+  if (
+    !isRecord(value) ||
+    value.analysis !== "absolute_prediction_error_distribution" ||
+    typeof value.reference !== "string" ||
+    value.reference.length === 0 ||
+    !isRecord(value.evaluation) ||
+    !isPositiveInteger(value.evaluation.samples) ||
+    !validateNonNegativeInteger(value.evaluation.seed) ||
+    value.evaluation.shared_independent_test_set !== true ||
+    typeof value.evaluation.device !== "string" ||
+    value.evaluation.device.length === 0 ||
+    !Array.isArray(value.training_seeds) ||
+    value.training_seeds.length === 0 ||
+    !value.training_seeds.every(validateNonNegativeInteger) ||
+    new Set(value.training_seeds).size !== value.training_seeds.length ||
+    !Array.isArray(value.models) ||
+    value.models.length !== expectedModels.length ||
+    value.models.some((name, index) => name !== expectedModels[index]) ||
+    !Array.isArray(value.metrics) ||
+    value.metrics.length !== DISTRIBUTION_METRICS.length ||
+    value.metrics.some(
+      (metric, index) => metric !== DISTRIBUTION_METRICS[index],
+    ) ||
+    !validateDistributionRows(value.per_seed_results, value.training_seeds)
+  ) {
+    return {
+      success: false,
+      message: "Prediction error distribution is incomplete or invalid.",
+    };
+  }
+
+  return {
+    success: true,
+    data: value as unknown as PredictionErrorDistributionArtifact,
+  };
+}
+
+function validateFiniteNumberRecord(
+  value: unknown,
+): value is Record<string, number> {
+  return (
+    isRecord(value) &&
+    Object.keys(value).length > 0 &&
+    Object.values(value).every(
+      (entry) => typeof entry === "number" && Number.isFinite(entry),
+    )
+  );
+}
+
+function validateReportModel(value: unknown): value is ExperimentReportModel {
+  return (
+    isRecord(value) &&
+    typeof value.model === "string" &&
+    value.model.length > 0 &&
+    isPositiveInteger(value.epochs) &&
+    isPositiveInteger(value.dataset_samples) &&
+    isPositiveInteger(value.training_seed) &&
+    validateFiniteNumberRecord(value.loss_weights) &&
+    (value.sampling_configuration === null ||
+      validateFiniteNumberRecord(value.sampling_configuration)) &&
+    validatePredictionMetrics(value.independent_prediction_metrics) &&
+    isNonNegativeFinite(value.final_validation_loss)
+  );
+}
+
+function validateReportSourceFiles(value: unknown): boolean {
+  const sourceKeys = [
+    "model_comparison",
+    "robustness",
+    "prediction_error_distribution",
+  ];
+  return (
+    isRecord(value) &&
+    Object.keys(value).length === sourceKeys.length &&
+    sourceKeys.every(
+      (key) => typeof value[key] === "string" && value[key].length > 0,
+    )
+  );
+}
+
+export function validateExperimentReport(
+  value: unknown,
+): ValidationResult<ExperimentReportArtifact> {
+  if (
+    !isRecord(value) ||
+    typeof value.report !== "string" ||
+    value.report.length === 0 ||
+    !validateReportSourceFiles(value.source_files) ||
+    !isRecord(value.model_comparison) ||
+    typeof value.model_comparison.evaluation_reference !== "string" ||
+    !isPositiveInteger(value.model_comparison.evaluation_samples) ||
+    !validateNonNegativeInteger(value.model_comparison.evaluation_seed) ||
+    !Array.isArray(value.model_comparison.models) ||
+    value.model_comparison.models.length === 0 ||
+    !value.model_comparison.models.every(validateReportModel) ||
+    !isRecord(value.robustness) ||
+    !Array.isArray(value.robustness.training_seeds) ||
+    !value.robustness.training_seeds.every(validateNonNegativeInteger) ||
+    !isRecord(value.robustness.configuration) ||
+    !isRecord(value.robustness.statistics) ||
+    !isRecord(value.prediction_error_distribution) ||
+    !isRecord(value.prediction_error_distribution.evaluation) ||
+    !isPositiveInteger(
+      value.prediction_error_distribution.evaluation.samples,
+    ) ||
+    !validateNonNegativeInteger(
+      value.prediction_error_distribution.evaluation.seed,
+    ) ||
+    value.prediction_error_distribution.evaluation.shared_independent_test_set !==
+      true ||
+    typeof value.prediction_error_distribution.evaluation.device !== "string" ||
+    !Array.isArray(value.prediction_error_distribution.metrics) ||
+    value.prediction_error_distribution.metrics.length !==
+      DISTRIBUTION_METRICS.length ||
+    value.prediction_error_distribution.metrics.some(
+      (metric, index) => metric !== DISTRIBUTION_METRICS[index],
+    ) ||
+    !validateDistributionRows(
+      value.prediction_error_distribution.per_seed_results,
+      value.robustness.training_seeds,
+    ) ||
+    !isRecord(value.best_performing_configuration) ||
+    typeof value.best_performing_configuration.model !== "string" ||
+    !isNonNegativeFinite(
+      value.best_performing_configuration.measured_mae,
+    ) ||
+    value.best_performing_configuration.selection_metric !==
+      "independent_prediction_metrics.mae" ||
+    value.best_performing_configuration.selection_rule !==
+      "lowest measured MAE; lower is better" ||
+    !isPositiveInteger(value.best_performing_configuration.epochs) ||
+    !isPositiveInteger(value.best_performing_configuration.dataset_samples) ||
+    !isPositiveInteger(value.best_performing_configuration.training_seed) ||
+    !validateFiniteNumberRecord(
+      value.best_performing_configuration.loss_weights,
+    ) ||
+    (value.best_performing_configuration.sampling_configuration !== null &&
+      !validateFiniteNumberRecord(
+        value.best_performing_configuration.sampling_configuration,
+      )) ||
+    !Array.isArray(value.findings) ||
+    value.findings.length === 0 ||
+    !value.findings.every(
+      (finding) => typeof finding === "string" && finding.length > 0,
+    ) ||
+    !Array.isArray(value.limitations) ||
+    value.limitations.length === 0 ||
+    !value.limitations.every(
+      (limitation) => typeof limitation === "string" && limitation.length > 0,
+    ) ||
+    !isRecord(value.experiment_configuration)
+  ) {
+    return {
+      success: false,
+      message: "Experiment report is incomplete or invalid.",
+    };
+  }
+
+  const bestModel = value.model_comparison.models.reduce((best, model) =>
+    model.independent_prediction_metrics.mae <
+    best.independent_prediction_metrics.mae
+      ? model
+      : best,
+  );
+  if (
+    value.best_performing_configuration.model !== bestModel.model ||
+    value.best_performing_configuration.measured_mae !==
+      bestModel.independent_prediction_metrics.mae
+  ) {
+    return {
+      success: false,
+      message: "Experiment report best-model selection is inconsistent.",
+    };
+  }
+
+  return {
+    success: true,
+    data: value as unknown as ExperimentReportArtifact,
   };
 }
 

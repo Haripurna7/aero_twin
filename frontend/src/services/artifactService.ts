@@ -2,11 +2,15 @@ import {
   validateModelComparison,
   validateRobustness,
   validateDatasetMetadata,
+  validateExperimentReport,
+  validatePredictionErrorDistribution,
   validateSpatialArtifact,
   validateTemporalArtifact,
   validateTrainingHistory,
   type DatasetMetadataArtifact,
+  type ExperimentReportArtifact,
   type ModelComparisonArtifact,
+  type PredictionErrorDistributionArtifact,
   type RobustnessArtifact,
   type SpatialArtifact,
   type TemporalArtifact,
@@ -21,6 +25,10 @@ export const ARTIFACT_URLS = {
   spatial: "/results/evaluations/spatial_error_analysis.json",
   datasetMetadata: "/results/dashboard/dataset_metadata.json",
   trainingHistory: "/results/dashboard/training_history.json",
+  predictionErrorDistribution:
+    "/results/dashboard/experiment_analysis/prediction_error_distribution.json",
+  experimentReport:
+    "/results/dashboard/experiment_analysis/experiment_report.json",
 } as const;
 
 export type ArtifactErrorKind = "missing" | "network" | "invalid";
@@ -138,6 +146,26 @@ export function loadTrainingHistory(
   return loadJsonArtifact(
     ARTIFACT_URLS.trainingHistory,
     validateTrainingHistory,
+    request,
+  );
+}
+
+export function loadPredictionErrorDistribution(
+  request: typeof fetch = fetch,
+): Promise<PredictionErrorDistributionArtifact> {
+  return loadJsonArtifact(
+    ARTIFACT_URLS.predictionErrorDistribution,
+    validatePredictionErrorDistribution,
+    request,
+  );
+}
+
+export function loadExperimentReport(
+  request: typeof fetch = fetch,
+): Promise<ExperimentReportArtifact> {
+  return loadJsonArtifact(
+    ARTIFACT_URLS.experimentReport,
+    validateExperimentReport,
     request,
   );
 }

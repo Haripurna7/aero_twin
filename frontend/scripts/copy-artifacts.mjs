@@ -31,6 +31,14 @@ const artifacts = [
     "results/dashboard/training_history.json",
     "dist/results/dashboard/training_history.json",
   ],
+  [
+    "results/dashboard/experiment_analysis/prediction_error_distribution.json",
+    "dist/results/dashboard/experiment_analysis/prediction_error_distribution.json",
+  ],
+  [
+    "results/dashboard/experiment_analysis/experiment_report.json",
+    "dist/results/dashboard/experiment_analysis/experiment_report.json",
+  ],
 ];
 
 for (const [source, destination] of artifacts) {

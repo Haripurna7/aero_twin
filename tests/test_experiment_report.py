@@ -202,6 +202,11 @@ def test_report_generation_reads_files_and_refuses_overwrite(tmp_path):
     )
     assert output_path.is_file()
     assert json.loads(output_path.read_text(encoding="utf-8")) == report
+    assert report["source_files"] == {
+        "model_comparison": "comparison.json",
+        "robustness": "robustness.json",
+        "prediction_error_distribution": "distribution.json",
+    }
 
     with pytest.raises(FileExistsError, match="Refusing to overwrite"):
         experiment_report.generate_experiment_report(

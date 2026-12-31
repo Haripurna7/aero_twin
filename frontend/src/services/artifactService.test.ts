@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import {
   ARTIFACT_URLS,
   loadDatasetMetadata,
+  loadExperimentReport,
+  loadPredictionErrorDistribution,
   loadSpatialAnalysis,
   loadTemporalAnalysis,
   loadTrainingHistory,
@@ -10,6 +12,8 @@ import {
 import { validateModelComparison } from "../types/artifacts";
 import {
   datasetMetadataFixture,
+  experimentReportFixture,
+  predictionErrorDistributionFixture,
   spatialFixture,
   temporalFixture,
   trainingHistoryFixture,
@@ -149,6 +153,42 @@ describe("static JSON artifact service", () => {
 
     const invalid = vi.fn().mockResolvedValue(response(200, { loss_history: [] }));
     await expect(loadTrainingHistory(invalid)).rejects.toMatchObject({
+      kind: "invalid",
+    });
+  });
+
+  it("loads prediction distributions and experiment reports from safe dashboard paths", async () => {
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce(response(200, predictionErrorDistributionFixture()))
+      .mockResolvedValueOnce(response(200, experimentReportFixture()));
+
+    await expect(loadPredictionErrorDistribution(request)).resolves.toMatchObject({
+      training_seeds: [42, 2026, 7],
+    });
+    await expect(loadExperimentReport(request)).resolves.toMatchObject({
+      report: "AeroTwin PINN experiment report",
+    });
+    expect(request).toHaveBeenNthCalledWith(
+      1,
+      ARTIFACT_URLS.predictionErrorDistribution,
+      { headers: { Accept: "application/json" } },
+    );
+    expect(request).toHaveBeenNthCalledWith(
+      2,
+      ARTIFACT_URLS.experimentReport,
+      { headers: { Accept: "application/json" } },
+    );
+  });
+
+  it("shows missing and invalid states for prediction and report artifacts", async () => {
+    const missing = vi.fn().mockResolvedValue(response(404, {}));
+    await expect(loadPredictionErrorDistribution(missing)).rejects.toMatchObject({
+      kind: "missing",
+    });
+
+    const invalid = vi.fn().mockResolvedValue(response(200, { report: "incomplete" }));
+    await expect(loadExperimentReport(invalid)).rejects.toMatchObject({
       kind: "invalid",
     });
   });

@@ -197,6 +197,7 @@ def build_experiment_report(
     model_comparison,
     robustness_summary,
     error_distribution,
+    source_files=None,
 ):
     comparison_models = _validate_model_comparison(model_comparison)
     validate_robustness_summary(robustness_summary)
@@ -274,15 +275,32 @@ def build_experiment_report(
         robustness_finding,
     ]
 
-    return {
-        "report": "AeroTwin PINN experiment report",
-        "source_files": {
+    if source_files is None:
+        source_files = {
             "model_comparison": "results/evaluations/model_comparison.json",
             "robustness": "results/robustness_evaluation/robustness_summary.json",
             "prediction_error_distribution": (
                 "results/prediction_error_distribution.json"
             ),
-        },
+        }
+    expected_source_keys = {
+        "model_comparison",
+        "robustness",
+        "prediction_error_distribution",
+    }
+    if (
+        not isinstance(source_files, dict)
+        or set(source_files) != expected_source_keys
+        or any(
+            not isinstance(path, str) or not path
+            for path in source_files.values()
+        )
+    ):
+        raise ValueError("Report source_files must contain valid source paths.")
+
+    return {
+        "report": "AeroTwin PINN experiment report",
+        "source_files": source_files,
         "model_comparison": {
             "evaluation_reference": model_comparison.get(
                 "evaluation_reference"
@@ -338,6 +356,7 @@ def generate_experiment_report(
     robustness_path=ROBUSTNESS_PATH,
     error_distribution_path=ERROR_DISTRIBUTION_PATH,
     output_path=OUTPUT_PATH,
+    source_files=None,
 ):
     output_path = Path(output_path)
     if output_path.exists():
@@ -345,10 +364,25 @@ def generate_experiment_report(
             f"Refusing to overwrite existing experiment report: {output_path}"
         )
 
+    if source_files is None:
+        source_paths = {
+            "model_comparison": model_comparison_path,
+            "robustness": robustness_path,
+            "prediction_error_distribution": error_distribution_path,
+        }
+        source_files = {}
+        for key, source_path in source_paths.items():
+            resolved_path = Path(source_path).resolve()
+            try:
+                source_files[key] = resolved_path.relative_to(ROOT).as_posix()
+            except ValueError:
+                source_files[key] = resolved_path.name
+
     report = build_experiment_report(
         _read_json(model_comparison_path),
         _read_json(robustness_path),
         _read_json(error_distribution_path),
+        source_files=source_files,
     )
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, "x", encoding="utf-8") as file:

@@ -13,6 +13,7 @@ import {
   RefreshCw,
   ShieldCheck,
   Clock3,
+  FileText,
 } from "lucide-react";
 import { ArtifactPanel, type AsyncValue } from "./components/ArtifactPanel";
 import { MetricCard } from "./components/MetricCard";
@@ -23,11 +24,15 @@ import {
   loadSpatialAnalysis,
   loadTemporalAnalysis,
   loadDatasetMetadata,
+  loadExperimentReport,
+  loadPredictionErrorDistribution,
   loadTrainingHistory,
 } from "./services/artifactService";
 import type {
   DatasetMetadataArtifact,
+  ExperimentReportArtifact,
   ModelComparisonArtifact,
+  PredictionErrorDistributionArtifact,
   RobustnessArtifact,
   SpatialArtifact,
   TemporalArtifact,
@@ -41,7 +46,9 @@ type SectionId =
   | "temporal"
   | "spatial"
   | "dataset"
-  | "training";
+  | "training"
+  | "prediction-errors"
+  | "experiment-report";
 
 const ComparisonSection = lazy(() =>
   import("./components/ComparisonSection").then((module) => ({
@@ -73,6 +80,16 @@ const TrainingSection = lazy(() =>
     default: module.TrainingSection,
   })),
 );
+const PredictionErrorSection = lazy(() =>
+  import("./components/PredictionErrorSection").then((module) => ({
+    default: module.PredictionErrorSection,
+  })),
+);
+const ExperimentReportSection = lazy(() =>
+  import("./components/ExperimentReportSection").then((module) => ({
+    default: module.ExperimentReportSection,
+  })),
+);
 
 function useArtifactData() {
   const [refreshKey, setRefreshKey] = useState(0);
@@ -94,6 +111,12 @@ function useArtifactData() {
   const [training, setTraining] = useState<
     AsyncValue<TrainingHistoryArtifact>
   >({ status: "loading" });
+  const [predictionErrors, setPredictionErrors] = useState<
+    AsyncValue<PredictionErrorDistributionArtifact>
+  >({ status: "loading" });
+  const [experimentReport, setExperimentReport] = useState<
+    AsyncValue<ExperimentReportArtifact>
+  >({ status: "loading" });
 
   useEffect(() => {
     let active = true;
@@ -103,6 +126,8 @@ function useArtifactData() {
     setSpatial({ status: "loading" });
     setDataset({ status: "loading" });
     setTraining({ status: "loading" });
+    setPredictionErrors({ status: "loading" });
+    setExperimentReport({ status: "loading" });
 
     const load = <T,>(
       loader: () => Promise<T>,
@@ -129,6 +154,16 @@ function useArtifactData() {
     load(loadSpatialAnalysis, setSpatial, "Unable to load spatial analysis.");
     load(loadDatasetMetadata, setDataset, "Unable to load dataset metadata.");
     load(loadTrainingHistory, setTraining, "Unable to load training history.");
+    load(
+      loadPredictionErrorDistribution,
+      setPredictionErrors,
+      "Unable to load prediction error distribution.",
+    );
+    load(
+      loadExperimentReport,
+      setExperimentReport,
+      "Unable to load experiment report.",
+    );
 
     return () => {
       active = false;
@@ -142,6 +177,8 @@ function useArtifactData() {
     spatial,
     dataset,
     training,
+    predictionErrors,
+    experimentReport,
     reload: () => setRefreshKey((key) => key + 1),
   };
 }
@@ -153,6 +190,8 @@ function OverviewSection({
   spatial,
   dataset,
   training,
+  predictionErrors,
+  experimentReport,
   onRetry,
 }: {
   comparison: AsyncValue<ModelComparisonArtifact>;
@@ -161,6 +200,8 @@ function OverviewSection({
   spatial: AsyncValue<SpatialArtifact>;
   dataset: AsyncValue<DatasetMetadataArtifact>;
   training: AsyncValue<TrainingHistoryArtifact>;
+  predictionErrors: AsyncValue<PredictionErrorDistributionArtifact>;
+  experimentReport: AsyncValue<ExperimentReportArtifact>;
   onRetry: () => void;
 }) {
   const comparisonData =
@@ -174,6 +215,8 @@ function OverviewSection({
     spatial,
     dataset,
     training,
+    predictionErrors,
+    experimentReport,
   ].filter((artifact) => artifact.status === "ready").length;
 
   return (
@@ -186,7 +229,7 @@ function OverviewSection({
         </div>
         <span className="availability-chip">
           <span className="availability-dot" />
-          {artifactCount}/6 artifacts available
+          {artifactCount}/8 artifacts available
         </span>
       </div>
 
@@ -318,6 +361,32 @@ function OverviewSection({
                 </div>
               )}
             </ArtifactPanel>
+            <ArtifactPanel
+              state={predictionErrors}
+              artifactName="prediction error distribution"
+              onRetry={onRetry}
+            >
+              {() => (
+                <div className="source-row">
+                  <span className="source-file-icon"><FileJson2 size={16} /></span>
+                  <span><strong>Prediction error distribution</strong><small>results/dashboard/experiment_analysis/prediction_error_distribution.json</small></span>
+                  <span className="source-ready"><CheckCircle2 size={16} /> Loaded</span>
+                </div>
+              )}
+            </ArtifactPanel>
+            <ArtifactPanel
+              state={experimentReport}
+              artifactName="experiment report"
+              onRetry={onRetry}
+            >
+              {() => (
+                <div className="source-row">
+                  <span className="source-file-icon"><FileText size={16} /></span>
+                  <span><strong>Experiment report</strong><small>results/dashboard/experiment_analysis/experiment_report.json</small></span>
+                  <span className="source-ready"><CheckCircle2 size={16} /> Loaded</span>
+                </div>
+              )}
+            </ArtifactPanel>
           </div>
         </div>
         <aside className="panel overview-note">
@@ -339,6 +408,8 @@ const NAV_ITEMS: { id: SectionId; label: string; icon: typeof Activity }[] = [
   { id: "spatial", label: "Spatial analysis", icon: Grid3X3 },
   { id: "dataset", label: "Dataset summary", icon: Database },
   { id: "training", label: "Training & evaluation", icon: Gauge },
+  { id: "prediction-errors", label: "Prediction errors", icon: BarChart3 },
+  { id: "experiment-report", label: "Experiment report", icon: FileText },
 ];
 
 export default function App() {
@@ -349,6 +420,8 @@ export default function App() {
     spatial,
     dataset,
     training,
+    predictionErrors,
+    experimentReport,
     reload,
   } = useArtifactData();
   const [activeSection, setActiveSection] = useState<SectionId>("overview");
@@ -414,6 +487,8 @@ export default function App() {
             spatial={spatial}
             dataset={dataset}
             training={training}
+            predictionErrors={predictionErrors}
+            experimentReport={experimentReport}
             onRetry={reload}
           />
           <Suspense fallback={<div className="artifact-state">Preparing chart view…</div>}>
@@ -433,6 +508,12 @@ export default function App() {
           </Suspense>
           <Suspense fallback={<div className="artifact-state">Preparing chart view…</div>}>
             <TrainingSection state={training} onRetry={reload} />
+          </Suspense>
+          <Suspense fallback={<div className="artifact-state">Preparing chart view…</div>}>
+            <PredictionErrorSection state={predictionErrors} onRetry={reload} />
+          </Suspense>
+          <Suspense fallback={<div className="artifact-state">Preparing report view…</div>}>
+            <ExperimentReportSection state={experimentReport} onRetry={reload} />
           </Suspense>
           <footer className="page-footer">
             <span>AeroTwin · Backend evaluation artifacts</span>

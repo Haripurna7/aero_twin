@@ -3,12 +3,16 @@ import {
   validateModelComparison,
   validateRobustness,
   validateDatasetMetadata,
+  validateExperimentReport,
+  validatePredictionErrorDistribution,
   validateSpatialArtifact,
   validateTemporalArtifact,
   validateTrainingHistory,
 } from "./artifacts";
 import {
   datasetMetadataFixture,
+  experimentReportFixture,
+  predictionErrorDistributionFixture,
   spatialFixture,
   temporalFixture,
   trainingHistoryFixture,
@@ -198,6 +202,34 @@ describe("artifact validators", () => {
     expect(validateTrainingHistory(invalid)).toMatchObject({
       success: false,
       message: "Training loss values at update 2 are invalid.",
+    });
+  });
+
+  it("validates measured per-seed prediction-error quantiles", () => {
+    expect(
+      validatePredictionErrorDistribution(
+        predictionErrorDistributionFixture(),
+      ).success,
+    ).toBe(true);
+
+    const invalid = predictionErrorDistributionFixture();
+    invalid.per_seed_results[0].baseline.p95_absolute_error = 0;
+    expect(validatePredictionErrorDistribution(invalid)).toMatchObject({
+      success: false,
+      message: "Prediction error distribution is incomplete or invalid.",
+    });
+  });
+
+  it("validates report findings, comparisons, and best-model measurements", () => {
+    expect(validateExperimentReport(experimentReportFixture()).success).toBe(
+      true,
+    );
+
+    const invalid = experimentReportFixture();
+    invalid.best_performing_configuration.measured_mae = 0.9;
+    expect(validateExperimentReport(invalid)).toMatchObject({
+      success: false,
+      message: "Experiment report best-model selection is inconsistent.",
     });
   });
 });

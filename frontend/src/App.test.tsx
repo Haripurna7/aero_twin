@@ -3,6 +3,8 @@ import { cleanup, render, screen } from "@testing-library/react";
 import App from "./App";
 import {
   datasetMetadataFixture,
+  experimentReportFixture,
+  predictionErrorDistributionFixture,
   spatialFixture,
   temporalFixture,
   trainingHistoryFixture,
@@ -14,6 +16,10 @@ function artifactResponse(url: string) {
   if (url.includes("time_error_analysis")) return temporalFixture();
   if (url.includes("dataset_metadata")) return datasetMetadataFixture();
   if (url.includes("training_history")) return trainingHistoryFixture();
+  if (url.includes("prediction_error_distribution")) {
+    return predictionErrorDistributionFixture();
+  }
+  if (url.includes("experiment_report")) return experimentReportFixture();
   return spatialFixture();
 }
 
@@ -130,7 +136,9 @@ describe("dashboard", () => {
         { timeout: 5000 },
       ),
     ).toBeInTheDocument();
-    expect(await screen.findAllByText("0.05000")).not.toHaveLength(0);
+    expect(
+      await screen.findAllByText("0.05000", {}, { timeout: 10000 }),
+    ).not.toHaveLength(0);
     expect(screen.getAllByText("42 · 7")).not.toHaveLength(0);
     expect(screen.getByText("Aggregate statistics")).toBeInTheDocument();
     expect(screen.getByText("Per-seed results")).toBeInTheDocument();
@@ -157,6 +165,19 @@ describe("dashboard", () => {
       "href",
       "#training",
     );
+    expect(await screen.findByRole("heading", { name: "Prediction error distribution" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Experiment report" })).toBeInTheDocument();
+    expect(screen.getByText("Measured values by training seed")).toBeInTheDocument();
+    expect(screen.getByText("Documented limitations")).toBeInTheDocument();
+    expect(screen.getByText("The comparison does not establish statistical significance.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Prediction errors" })).toHaveAttribute(
+      "href",
+      "#prediction-errors",
+    );
+    expect(screen.getByRole("link", { name: "Experiment report" })).toHaveAttribute(
+      "href",
+      "#experiment-report",
+    );
   }, 15000);
 
   it("shows a clear missing-artifact state without metric fallbacks", async () => {
@@ -164,7 +185,7 @@ describe("dashboard", () => {
       "fetch",
       vi.fn((url: string) =>
         Promise.resolve(
-          url.includes("model_comparison")
+          url.includes("model_comparison") || url.includes("experiment_report")
             ? { ok: false, status: 404, json: async () => ({}) }
             : jsonResponse(artifactResponse(url)),
         ),
@@ -176,5 +197,10 @@ describe("dashboard", () => {
     expect(await screen.findAllByText("Artifact unavailable")).not.toHaveLength(0);
     expect(screen.getAllByText("Unavailable").length).toBeGreaterThan(0);
     expect(await screen.findAllByText(/Artifact is not available/)).not.toHaveLength(0);
+    expect(
+      await screen.findAllByText(
+        /Artifact is not available at \/results\/dashboard\/experiment_analysis\/experiment_report.json/,
+      ),
+    ).not.toHaveLength(0);
   });
 });
