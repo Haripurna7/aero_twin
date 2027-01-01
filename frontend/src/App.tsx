@@ -41,6 +41,7 @@ import type {
 
 type SectionId =
   | "overview"
+  | "thermal-twin"
   | "comparison"
   | "robustness"
   | "temporal"
@@ -53,6 +54,11 @@ type SectionId =
 const ComparisonSection = lazy(() =>
   import("./components/ComparisonSection").then((module) => ({
     default: module.ComparisonSection,
+  })),
+);
+const ThermalTwinSection = lazy(() =>
+  import("./components/ThermalTwinSection").then((module) => ({
+    default: module.ThermalTwinSection,
   })),
 );
 const RobustnessSection = lazy(() =>
@@ -402,6 +408,7 @@ function OverviewSection({
 
 const NAV_ITEMS: { id: SectionId; label: string; icon: typeof Activity }[] = [
   { id: "overview", label: "Overview", icon: Gauge },
+  { id: "thermal-twin", label: "3D thermal twin", icon: Grid3X3 },
   { id: "comparison", label: "Model comparison", icon: BarChart3 },
   { id: "robustness", label: "Robustness analysis", icon: ShieldCheck },
   { id: "temporal", label: "Temporal analysis", icon: Clock3 },
@@ -491,6 +498,9 @@ export default function App() {
             experimentReport={experimentReport}
             onRetry={reload}
           />
+          <Suspense fallback={<div className="artifact-state">Preparing 3D thermal twin…</div>}>
+            <ThermalTwinSection />
+          </Suspense>
           <Suspense fallback={<div className="artifact-state">Preparing chart view…</div>}>
             <ComparisonSection state={comparison} onRetry={reload} />
           </Suspense>

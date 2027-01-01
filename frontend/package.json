@@ -10,10 +10,13 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "lucide-react": "^0.468.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "recharts": "^3.11.3"
+    "recharts": "^3.11.3",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",

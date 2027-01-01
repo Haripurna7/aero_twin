@@ -256,6 +256,27 @@ td:first-child { color: #34445a; font-weight: 600; }
 .overview-source .artifact-error strong { margin: 0; }
 .overview-source .artifact-error p { font-size: 8px; }
 .page-footer { display: flex; justify-content: space-between; gap: 12px; padding: 4px 1px; color: #a0a9b6; font-size: 8px; }
+.thermal-twin-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .55fr); gap: 13px; }
+.thermal-canvas-panel { height: 440px; position: relative; overflow: hidden; background: radial-gradient(circle at 50% 45%, #fff 0%, #edf3fb 100%); }
+.thermal-canvas-panel canvas { display: block; }
+.thermal-canvas-hint { position: absolute; right: 14px; bottom: 12px; padding: 6px 8px; color: #7d8ba0; background: #ffffffd9; border: 1px solid #e5ebf3; border-radius: 6px; font-size: 8px; pointer-events: none; }
+.thermal-controls-panel { min-width: 0; padding-bottom: 14px; }
+.thermal-controls-panel .panel-heading > svg { color: #5d84c9; }
+.thermal-time-readout { display: grid; gap: 5px; margin: 14px 16px; padding: 14px; background: #f6f8fc; border: 1px solid #edf1f6; border-radius: 8px; }
+.thermal-time-readout span { color: #8390a3; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.thermal-time-readout strong { color: #26374f; font-size: 22px; }
+.thermal-time-readout small { color: #98a3b3; font-size: 9px; }
+.thermal-range { display: grid; gap: 8px; margin: 0 16px; color: #697890; font-size: 9px; font-weight: 700; }
+.thermal-range input { width: 100%; accent-color: #3474d6; }
+.thermal-control-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 16px; }
+.thermal-control-actions button { min-height: 34px; display: flex; align-items: center; justify-content: center; gap: 6px; color: #52647d; background: #fff; border: 1px solid #dfe6ef; border-radius: 7px; font-size: 9px; font-weight: 700; }
+.thermal-control-actions button:first-child { color: #fff; background: #3972ce; border-color: #3972ce; }
+.thermal-equation { display: grid; gap: 5px; margin: 0 16px; padding: 12px; border-top: 1px solid #edf1f5; }
+.thermal-equation span { color: #8a96a7; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.thermal-equation code { color: #3f5270; font-size: 11px; }
+.thermal-equation small { color: #9aa4b2; font-size: 8px; }
+.thermal-scale { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin: 4px 16px 0; color: #8c99aa; font-size: 8px; }
+.thermal-scale i { height: 7px; border-radius: 8px; background: linear-gradient(90deg, #316cf0, #8ab7ff 50%, #df6849); }
 
 @media (max-width: 1120px) {
   .sidebar { width: 220px; }
@@ -263,6 +284,8 @@ td:first-child { color: #34445a; font-weight: 600; }
   .page-content { padding-right: 25px; padding-left: 25px; }
   .topbar { padding-right: 25px; padding-left: 25px; }
   .metric-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .thermal-twin-grid { grid-template-columns: 1fr; }
+  .thermal-canvas-panel { height: 390px; }
 }
 @media (max-width: 760px) {
   .sidebar { width: 62px; align-items: center; padding: 17px 7px; }
