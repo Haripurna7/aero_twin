@@ -277,6 +277,13 @@ td:first-child { color: #34445a; font-weight: 600; }
 .thermal-equation small { color: #9aa4b2; font-size: 8px; }
 .thermal-scale { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin: 4px 16px 0; color: #8c99aa; font-size: 8px; }
 .thermal-scale i { height: 7px; border-radius: 8px; background: linear-gradient(90deg, #316cf0, #8ab7ff 50%, #df6849); }
+.thermal-mode { display: grid; gap: 6px; margin: 0 16px 12px; color: #697890; font-size: 9px; font-weight: 700; }
+.thermal-mode select { min-height: 32px; padding: 0 9px; color: #394a61; background: #fff; border: 1px solid #dfe5ee; border-radius: 6px; font: inherit; }
+.thermal-field-status { display: grid; gap: 4px; margin: 8px 16px 0; padding: 10px 12px; background: #edf5ff; border: 1px solid #ddeafa; border-radius: 7px; }
+.thermal-field-status span { color: #7187a5; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.thermal-field-status strong { color: #3568a9; font-size: 11px; }
+.thermal-field-status small { color: #7d8da3; font-size: 8px; line-height: 1.4; }
+.thermal-field-error { background: #fff7f3; border-color: #f1dfd5; }
 
 @media (max-width: 1120px) {
   .sidebar { width: 220px; }

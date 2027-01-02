@@ -8,6 +8,7 @@ import {
   validateSpatialArtifact,
   validateTemporalArtifact,
   validateTrainingHistory,
+  validateThermalFieldArtifact,
 } from "./artifacts";
 import {
   datasetMetadataFixture,
@@ -231,5 +232,51 @@ describe("artifact validators", () => {
       success: false,
       message: "Experiment report best-model selection is inconsistent.",
     });
+  });
+
+  it("validates complete 3D analytical-versus-ML thermal fields", () => {
+    const cells = 125;
+    const field = {
+      project: "AeroTwin",
+      artifact: "analytical_vs_ml_3d_thermal_field",
+      reference: "Analytical heat-equation solution",
+      model: "baseline",
+      model_checkpoint: "results/models/baseline/pinn_model.pth",
+      diffusion: 0.0030232183166720413,
+      reference_temperature_k: 300,
+      temperature_scale_k: 100,
+      spatial_domain: [0, 1],
+      time_domain: [0, 1],
+      grid_size: 5,
+      cells_per_time: cells,
+      device: "cpu",
+      inference: {
+        batch_samples: 625,
+        warmup_batches: 1,
+        measured_batches: 20,
+        average_seconds: 0.001,
+        average_milliseconds: 1,
+      },
+      comparison_metrics: {
+        mae: 0.05,
+        rmse: 0.06,
+        max_absolute_error: 0.18,
+        relative_l2_error: 0.19,
+        r2: 0.91,
+      },
+      time_slices: [0, 0.25, 0.5, 0.75, 1].map((time) => ({
+        time,
+        grid_size: 5,
+        analytical_temperature_k: Array(cells).fill(300),
+        ml_temperature_k: Array(cells).fill(300),
+        absolute_error_k: Array(cells).fill(0),
+      })),
+    };
+
+    expect(validateThermalFieldArtifact(field).success).toBe(true);
+
+    const invalid = structuredClone(field);
+    invalid.time_slices[1].absolute_error_k = [];
+    expect(validateThermalFieldArtifact(invalid).success).toBe(false);
   });
 });

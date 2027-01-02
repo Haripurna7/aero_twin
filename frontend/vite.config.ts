@@ -57,6 +57,16 @@ const artifactFiles = new Map([
       "experiment_report.json",
     ),
   ],
+  [
+    "/results/evaluations/baseline/ml_thermal_field.json",
+    path.join(
+      repositoryDirectory,
+      "results",
+      "evaluations",
+      "baseline",
+      "ml_thermal_field.json",
+    ),
+  ],
 ]);
 
 function serveLocalArtifacts(): Plugin {

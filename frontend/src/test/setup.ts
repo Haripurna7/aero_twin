@@ -1,4 +1,15 @@
 import "@testing-library/jest-dom/vitest";
+import React from "react";
+import { vi } from "vitest";
+
+vi.mock("@react-three/fiber", () => ({
+  Canvas: ({ children }: { children: unknown }) =>
+    React.createElement("div", { "data-testid": "thermal-canvas" }, children as React.ReactNode),
+}));
+
+vi.mock("@react-three/drei", () => ({
+  OrbitControls: () => null,
+}));
 
 class TestResizeObserver implements ResizeObserver {
   constructor(private readonly callback: ResizeObserverCallback) {}

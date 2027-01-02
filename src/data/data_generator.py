@@ -121,3 +121,66 @@ def validate_dataset(points, temperatures):
         raise ValueError("All input coordinates must lie in [0, 1].")
     if not torch.all((temperatures >= 0.0) & (temperatures <= 1.0)):
         raise ValueError("Normalized temperatures must lie in [0, 1].")
+
+
+def validate_thermal_dataset(
+    points,
+    temperatures,
+    diffusion,
+    tolerance=1e-5,
+):
+    """Validate dimensions, ranges, analytical targets, and cube boundaries."""
+    validate_dataset(points, temperatures)
+
+    if (
+        isinstance(diffusion, bool)
+        or not isinstance(diffusion, numbers.Real)
+        or not math.isfinite(diffusion)
+        or diffusion <= 0
+    ):
+        raise ValueError("diffusion must be positive and finite.")
+    if (
+        isinstance(tolerance, bool)
+        or not isinstance(tolerance, numbers.Real)
+        or not math.isfinite(tolerance)
+        or tolerance <= 0
+    ):
+        raise ValueError("tolerance must be positive and finite.")
+
+    expected = analytical_solution(points, diffusion)
+    if not torch.allclose(
+        temperatures,
+        expected,
+        rtol=tolerance,
+        atol=tolerance,
+    ):
+        max_error = torch.max(torch.abs(temperatures - expected)).item()
+        raise ValueError(
+            f"Dataset temperatures disagree with the analytical solution "
+            f"(maximum error: {max_error:.3e})."
+        )
+
+    boundary_mask = torch.any(
+        torch.isclose(points[:, :3], torch.zeros_like(points[:, :3]), atol=tolerance)
+        | torch.isclose(points[:, :3], torch.ones_like(points[:, :3]), atol=tolerance),
+        dim=1,
+    )
+    if torch.any(boundary_mask):
+        boundary_values = temperatures[boundary_mask]
+        if not torch.allclose(
+            boundary_values,
+            torch.zeros_like(boundary_values),
+            rtol=0.0,
+            atol=tolerance,
+        ):
+            raise ValueError(
+                "Boundary temperatures must equal the normalized reference value."
+            )
+
+    return {
+        "sample_count": points.shape[0],
+        "finite": True,
+        "analytical_max_error": torch.max(
+            torch.abs(temperatures - expected)
+        ).item(),
+    }

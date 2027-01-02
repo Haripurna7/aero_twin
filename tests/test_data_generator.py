@@ -6,6 +6,7 @@ from src.data.data_generator import (
     generate_analytical_dataset,
     load_dataset,
     save_dataset,
+    validate_thermal_dataset,
 )
 
 
@@ -146,3 +147,37 @@ def test_dataset_save_rejects_out_of_range_normalized_temperature(tmp_path):
 
     with pytest.raises(ValueError, match=r"\[0, 1\]"):
         save_dataset(points, temperatures, tmp_path / "invalid.pt")
+
+
+def test_validate_thermal_dataset_checks_analytical_values_and_boundaries():
+    points, temperatures = generate_analytical_dataset(
+        1000,
+        diffusion=0.0030232183166720413,
+        seed=123,
+    )
+
+    report = validate_thermal_dataset(
+        points,
+        temperatures,
+        diffusion=0.0030232183166720413,
+    )
+
+    assert report["finite"] is True
+    assert report["sample_count"] == 1000
+    assert report["analytical_max_error"] < 1e-6
+
+
+def test_validate_thermal_dataset_rejects_wrong_analytical_targets():
+    points, temperatures = generate_analytical_dataset(
+        100,
+        diffusion=0.0030232183166720413,
+    )
+    temperatures = temperatures.clone()
+    temperatures[0] += 0.05
+
+    with pytest.raises(ValueError, match="analytical solution"):
+        validate_thermal_dataset(
+            points,
+            temperatures,
+            diffusion=0.0030232183166720413,
+        )

@@ -11,6 +11,7 @@ import {
 } from "./test/analysisFixtures";
 
 function artifactResponse(url: string) {
+  if (url.includes("ml_thermal_field")) return thermalFieldFixture();
   if (url.includes("model_comparison")) return comparisonFixture();
   if (url.includes("robustness_summary")) return robustnessFixture();
   if (url.includes("time_error_analysis")) return temporalFixture();
@@ -117,6 +118,46 @@ function jsonResponse(payload: unknown) {
     ok: true,
     status: 200,
     json: async () => payload,
+  };
+}
+
+function thermalFieldFixture() {
+  const cells = 125;
+  return {
+    project: "AeroTwin",
+    artifact: "analytical_vs_ml_3d_thermal_field",
+    reference: "Analytical heat-equation solution",
+    model: "baseline",
+    model_checkpoint: "results/models/baseline/pinn_model.pth",
+    diffusion: 0.0030232183166720413,
+    reference_temperature_k: 300,
+    temperature_scale_k: 100,
+    spatial_domain: [0, 1],
+    time_domain: [0, 1],
+    grid_size: 5,
+    cells_per_time: cells,
+    device: "cpu",
+    inference: {
+      batch_samples: 625,
+      warmup_batches: 1,
+      measured_batches: 20,
+      average_seconds: 0.001,
+      average_milliseconds: 1,
+    },
+    comparison_metrics: {
+      mae: 0.0508417274,
+      rmse: 0.0661026788,
+      max_absolute_error: 0.1838524937,
+      relative_l2_error: 0.195329085,
+      r2: 0.9075270202,
+    },
+    time_slices: [0, 0.25, 0.5, 0.75, 1].map((time) => ({
+      time,
+      grid_size: 5,
+      analytical_temperature_k: Array(cells).fill(300),
+      ml_temperature_k: Array(cells).fill(300),
+      absolute_error_k: Array(cells).fill(0),
+    })),
   };
 }
 

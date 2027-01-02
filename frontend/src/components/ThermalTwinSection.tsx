@@ -3,6 +3,11 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { Activity, Pause, Play, RotateCcw } from "lucide-react";
 import * as THREE from "three";
+import {
+  loadThermalField,
+  ArtifactLoadError,
+} from "../services/artifactService";
+import type { ThermalFieldArtifact, ThermalFieldSlice } from "../types/artifacts";
 
 const DIFFUSION = 0.0030232183166720413;
 const GRID_SIZE = 5;
@@ -16,17 +21,42 @@ function temperatureAt(x: number, y: number, z: number, time: number) {
   return 300 + 100 * normalized;
 }
 
-function CubeField({ time }: { time: number }) {
+function CubeField({
+  time,
+  field,
+  mode,
+}: {
+  time: number;
+  field?: ThermalFieldArtifact;
+  mode: "analytical" | "ml" | "error";
+}) {
   const cells = useMemo(() => {
     const items = [];
+    const slice = field?.time_slices.reduce<ThermalFieldSlice | undefined>(
+      (nearest, candidate) =>
+        !nearest || Math.abs(candidate.time - time) < Math.abs(nearest.time - time)
+          ? candidate
+          : nearest,
+      undefined,
+    );
+    const temperatures =
+      mode === "ml"
+        ? slice?.ml_temperature_k
+        : mode === "error"
+          ? slice?.absolute_error_k
+          : undefined;
     for (let x = 0; x < GRID_SIZE; x += 1) {
       for (let y = 0; y < GRID_SIZE; y += 1) {
         for (let z = 0; z < GRID_SIZE; z += 1) {
           const cx = (x + 0.5) / GRID_SIZE;
           const cy = (y + 0.5) / GRID_SIZE;
           const cz = (z + 0.5) / GRID_SIZE;
-          const temperature = temperatureAt(cx, cy, cz, time);
-          const normalized = Math.max(0, Math.min(1, (temperature - 300) / 100));
+          const index = (x * GRID_SIZE + y) * GRID_SIZE + z;
+          const temperature = temperatures?.[index] ?? temperatureAt(cx, cy, cz, time);
+          const normalized =
+            mode === "error"
+              ? Math.max(0, Math.min(1, temperature / 20))
+              : Math.max(0, Math.min(1, (temperature - 300) / 100));
           const color = new THREE.Color().setHSL(
             0.62 - normalized * 0.62,
             0.82,
@@ -45,7 +75,7 @@ function CubeField({ time }: { time: number }) {
       }
     }
     return items;
-  }, [time]);
+  }, [time, field, mode]);
 
   return (
     <group>
@@ -77,6 +107,28 @@ function CubeField({ time }: { time: number }) {
 export function ThermalTwinSection() {
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [mode, setMode] = useState<"analytical" | "ml" | "error">("analytical");
+  const [field, setField] = useState<ThermalFieldArtifact>();
+  const [fieldError, setFieldError] = useState<string>();
+
+  useEffect(() => {
+    let active = true;
+    void loadThermalField()
+      .then((artifact) => {
+        if (active) setField(artifact);
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        setFieldError(
+          error instanceof ArtifactLoadError
+            ? error.message
+            : "The measured thermal field could not be loaded.",
+        );
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!playing) return;
@@ -87,6 +139,20 @@ export function ThermalTwinSection() {
   }, [playing]);
 
   const centerTemperature = temperatureAt(0.5, 0.5, 0.5, time);
+  const nearestSlice = field?.time_slices.reduce<ThermalFieldSlice | undefined>(
+    (nearest, candidate) =>
+      !nearest || Math.abs(candidate.time - time) < Math.abs(nearest.time - time)
+        ? candidate
+        : nearest,
+    undefined,
+  );
+  const centerIndex = (2 * GRID_SIZE + 2) * GRID_SIZE + 2;
+  const centerValue =
+    mode === "ml"
+      ? nearestSlice?.ml_temperature_k[centerIndex]
+      : mode === "error"
+        ? nearestSlice?.absolute_error_k[centerIndex]
+        : undefined;
 
   return (
     <section className="content-section" id="thermal-twin">
@@ -112,7 +178,7 @@ export function ThermalTwinSection() {
             <ambientLight intensity={1.1} />
             <directionalLight position={[2, 3, 2]} intensity={1.4} />
             <pointLight position={[-2, -1, 2]} intensity={0.7} color="#91b7ff" />
-            <CubeField time={time} />
+            <CubeField time={time} field={field} mode={mode} />
             <OrbitControls
               makeDefault
               enablePan={false}
@@ -133,9 +199,26 @@ export function ThermalTwinSection() {
             </div>
             <Activity size={18} />
           </div>
+          <label className="thermal-mode">
+            <span>Temperature field</span>
+            <select
+              aria-label="Temperature field"
+              value={mode}
+              onChange={(event) =>
+                setMode(event.target.value as "analytical" | "ml" | "error")
+              }
+            >
+              <option value="analytical">Analytical</option>
+              <option value="ml" disabled={!field}>ML prediction</option>
+              <option value="error" disabled={!field}>Absolute error</option>
+            </select>
+          </label>
           <div className="thermal-time-readout">
-            <span>CENTER TEMPERATURE</span>
-            <strong>{centerTemperature.toFixed(2)} K</strong>
+            <span>{mode === "error" ? "CENTER ERROR" : "CENTER TEMPERATURE"}</span>
+            <strong>
+              {(centerValue ?? centerTemperature).toFixed(2)}
+              {mode === "error" ? " K" : " K"}
+            </strong>
             <small>Normalized time τ = {time.toFixed(2)}</small>
           </div>
           <label className="thermal-range">
@@ -171,6 +254,25 @@ export function ThermalTwinSection() {
             <code>uτ − D∇²u = 0</code>
             <small>D = {DIFFUSION.toFixed(10)}</small>
           </div>
+          {field ? (
+            <div className="thermal-field-status">
+              <span>MEASURED FIELD</span>
+              <strong>MAE {field.comparison_metrics.mae.toFixed(5)}</strong>
+              <small>
+                R² {field.comparison_metrics.r2?.toFixed(4) ?? "N/A"} ·
+                Inference {field.inference.average_milliseconds.toFixed(3)} ms
+              </small>
+            </div>
+          ) : fieldError ? (
+            <div className="thermal-field-status thermal-field-error">
+              <span>ML FIELD UNAVAILABLE</span>
+              <small>{fieldError}</small>
+            </div>
+          ) : (
+            <div className="thermal-field-status">
+              <span>LOADING MEASURED FIELD</span>
+            </div>
+          )}
           <div className="thermal-scale">
             <span>300 K</span>
             <i />

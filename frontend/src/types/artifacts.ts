@@ -298,6 +298,96 @@ export interface ExperimentReportArtifact {
   experiment_configuration: Record<string, unknown>;
 }
 
+export interface ThermalFieldSlice {
+  time: number;
+  grid_size: number;
+  analytical_temperature_k: number[];
+  ml_temperature_k: number[];
+  absolute_error_k: number[];
+}
+
+export interface ThermalFieldArtifact {
+  project: "AeroTwin";
+  artifact: "analytical_vs_ml_3d_thermal_field";
+  reference: string;
+  model: string;
+  model_checkpoint: string;
+  diffusion: number;
+  reference_temperature_k: number;
+  temperature_scale_k: number;
+  spatial_domain: [number, number];
+  time_domain: [number, number];
+  grid_size: number;
+  cells_per_time: number;
+  device: string;
+  inference: {
+    batch_samples: number;
+    warmup_batches: number;
+    measured_batches: number;
+    average_seconds: number;
+    average_milliseconds: number;
+  };
+  comparison_metrics: {
+    mae: number;
+    rmse: number;
+    max_absolute_error: number;
+    relative_l2_error: number | null;
+    r2: number | null;
+  };
+  time_slices: ThermalFieldSlice[];
+}
+
+export function validateThermalFieldArtifact(
+  value: unknown,
+): ValidationResult<ThermalFieldArtifact> {
+  if (
+    !isRecord(value) ||
+    value.project !== "AeroTwin" ||
+    value.artifact !== "analytical_vs_ml_3d_thermal_field" ||
+    !isPositiveInteger(value.grid_size) ||
+    !isPositiveInteger(value.cells_per_time) ||
+    !Array.isArray(value.time_slices)
+  ) {
+    return {
+      success: false,
+      message: "Thermal field artifact metadata is missing or invalid.",
+    };
+  }
+
+  const seenTimes = new Set<number>();
+  for (const [index, slice] of value.time_slices.entries()) {
+    if (
+      !isRecord(slice) ||
+      typeof slice.time !== "number" ||
+      !Number.isFinite(slice.time) ||
+      slice.time < 0 ||
+      slice.time > 1 ||
+      seenTimes.has(slice.time) ||
+      slice.grid_size !== value.grid_size ||
+      !Array.isArray(slice.analytical_temperature_k) ||
+      !Array.isArray(slice.ml_temperature_k) ||
+      !Array.isArray(slice.absolute_error_k) ||
+      slice.analytical_temperature_k.length !== value.cells_per_time ||
+      slice.ml_temperature_k.length !== value.cells_per_time ||
+      slice.absolute_error_k.length !== value.cells_per_time ||
+      ![slice.analytical_temperature_k, slice.ml_temperature_k, slice.absolute_error_k].every(
+        (values) => values.every((item) => typeof item === "number" && Number.isFinite(item)),
+      )
+    ) {
+      return {
+        success: false,
+        message: `Thermal field time slice ${index + 1} is incomplete or invalid.`,
+      };
+    }
+    seenTimes.add(slice.time);
+  }
+
+  return {
+    success: true,
+    data: value as unknown as ThermalFieldArtifact,
+  };
+}
+
 export type ValidationResult<T> =
   | { success: true; data: T }
   | { success: false; message: string };

@@ -115,3 +115,12 @@ def test_metrics_handles_large_finite_error_without_intermediate_overflow():
 def test_metrics_rejects_integer_tensors():
     with pytest.raises(TypeError, match="floating-point"):
         calculate_metrics(torch.tensor([[1]]), torch.tensor([[1]]))
+
+
+def test_metrics_include_r2_for_variable_targets():
+    targets = torch.tensor([[1.0], [2.0], [3.0], [4.0]])
+    predictions = torch.tensor([[1.0], [2.0], [2.5], [4.0]])
+
+    metrics = calculate_metrics(predictions, targets, include_r2=True)
+
+    assert metrics["r2"] == pytest.approx(0.95)

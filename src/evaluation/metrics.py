@@ -4,7 +4,7 @@ import math
 import torch
 
 
-def calculate_metrics(predictions, targets):
+def calculate_metrics(predictions, targets, include_r2=False):
     """
     Calculate regression metrics between predictions and reference targets.
 
@@ -70,6 +70,15 @@ def calculate_metrics(predictions, targets):
         "max_absolute_error": max_error.item(),
         "relative_l2_error": relative_l2,
     }
+    if include_r2:
+        target_centered = calculations_targets - torch.mean(calculations_targets)
+        target_variance = torch.sum(target_centered * target_centered)
+        residual_sum = torch.sum(errors * errors)
+        if target_variance.item() == 0.0:
+            result["r2"] = 1.0 if residual_sum.item() == 0.0 else None
+        else:
+            r2 = 1.0 - residual_sum.item() / target_variance.item()
+            result["r2"] = r2
     if any(
         not torch.isfinite(torch.tensor(value, dtype=torch.float64))
         for value in result.values()
