@@ -1,0 +1,79 @@
+{
+    "analysis": "absolute_prediction_error_distribution",
+    "reference": "Analytical heat-equation solution",
+    "evaluation": {
+        "samples": 5000,
+        "seed": 314159,
+        "shared_independent_test_set": true,
+        "device": "cpu"
+    },
+    "training_seeds": [
+        42,
+        2026,
+        7
+    ],
+    "models": [
+        "baseline",
+        "experiment_C_adaptive"
+    ],
+    "metrics": [
+        "median_absolute_error",
+        "p90_absolute_error",
+        "p95_absolute_error",
+        "p99_absolute_error",
+        "max_absolute_error"
+    ],
+    "per_seed_results": [
+        {
+            "seed": 42,
+            "baseline": {
+                "median_absolute_error": 0.04958665743470192,
+                "p90_absolute_error": 0.11893289368599655,
+                "p95_absolute_error": 0.141134712100029,
+                "p99_absolute_error": 0.17677562892436982,
+                "max_absolute_error": 0.2962779370864155
+            },
+            "experiment_C_adaptive": {
+                "median_absolute_error": 0.052295684814453125,
+                "p90_absolute_error": 0.1345859229564667,
+                "p95_absolute_error": 0.15794791877269745,
+                "p99_absolute_error": 0.1922677868604662,
+                "max_absolute_error": 0.35339028685120866
+            }
+        },
+        {
+            "seed": 2026,
+            "baseline": {
+                "median_absolute_error": 0.026808978989720345,
+                "p90_absolute_error": 0.06358178555965426,
+                "p95_absolute_error": 0.07530970461666585,
+                "p99_absolute_error": 0.09923482775688175,
+                "max_absolute_error": 0.22455627897579689
+            },
+            "experiment_C_adaptive": {
+                "median_absolute_error": 0.025966860353946686,
+                "p90_absolute_error": 0.0647327542304993,
+                "p95_absolute_error": 0.0781971043907106,
+                "p99_absolute_error": 0.10461617559194566,
+                "max_absolute_error": 0.26125305572350044
+            }
+        },
+        {
+            "seed": 7,
+            "baseline": {
+                "median_absolute_error": 0.05201583122834563,
+                "p90_absolute_error": 0.13232822995632887,
+                "p95_absolute_error": 0.15139689473435286,
+                "p99_absolute_error": 0.19750317214988186,
+                "max_absolute_error": 0.4281231567147188
+            },
+            "experiment_C_adaptive": {
+                "median_absolute_error": 0.05122780054807663,
+                "p90_absolute_error": 0.12538042012602102,
+                "p95_absolute_error": 0.146568039059639,
+                "p99_absolute_error": 0.1799085521697998,
+                "max_absolute_error": 0.44193149654893205
+            }
+        }
+    ]
+}

@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { Activity, Pause, Play, RotateCcw } from "lucide-react";
-import * as THREE from "three";
+import { DoubleSide } from "three";
 import {
   loadThermalField,
   ArtifactLoadError,
 } from "../services/artifactService";
 import type { ThermalFieldArtifact, ThermalFieldSlice } from "../types/artifacts";
+import { createTurbineBladeGeometry } from "./turbineBladeGeometry";
 
 const DIFFUSION = 0.0030232183166720413;
 const GRID_SIZE = 5;
@@ -21,7 +22,7 @@ function temperatureAt(x: number, y: number, z: number, time: number) {
   return 300 + 100 * normalized;
 }
 
-function CubeField({
+function TurbineBlade({
   time,
   field,
   mode,
@@ -30,75 +31,27 @@ function CubeField({
   field?: ThermalFieldArtifact;
   mode: "analytical" | "ml" | "error";
 }) {
-  const cells = useMemo(() => {
-    const items = [];
-    const slice = field?.time_slices.reduce<ThermalFieldSlice | undefined>(
-      (nearest, candidate) =>
-        !nearest || Math.abs(candidate.time - time) < Math.abs(nearest.time - time)
-          ? candidate
-          : nearest,
-      undefined,
-    );
-    const temperatures =
-      mode === "ml"
-        ? slice?.ml_temperature_k
-        : mode === "error"
-          ? slice?.absolute_error_k
-          : undefined;
-    for (let x = 0; x < GRID_SIZE; x += 1) {
-      for (let y = 0; y < GRID_SIZE; y += 1) {
-        for (let z = 0; z < GRID_SIZE; z += 1) {
-          const cx = (x + 0.5) / GRID_SIZE;
-          const cy = (y + 0.5) / GRID_SIZE;
-          const cz = (z + 0.5) / GRID_SIZE;
-          const index = (x * GRID_SIZE + y) * GRID_SIZE + z;
-          const temperature = temperatures?.[index] ?? temperatureAt(cx, cy, cz, time);
-          const normalized =
-            mode === "error"
-              ? Math.max(0, Math.min(1, temperature / 20))
-              : Math.max(0, Math.min(1, (temperature - 300) / 100));
-          const color = new THREE.Color().setHSL(
-            0.62 - normalized * 0.62,
-            0.82,
-            0.5,
-          );
-          items.push({
-            position: [
-              cx - 0.5,
-              cy - 0.5,
-              cz - 0.5,
-            ] as [number, number, number],
-            color,
-            temperature,
-          });
-        }
-      }
-    }
-    return items;
-  }, [time, field, mode]);
+  const geometry = useMemo(
+    () => createTurbineBladeGeometry(time, field, mode),
+    [time, field, mode],
+  );
+  useEffect(() => () => geometry.dispose(), [geometry]);
 
   return (
-    <group>
-      {cells.map((cell, index) => (
-        <mesh key={index} position={cell.position}>
-          <boxGeometry args={[0.17, 0.17, 0.17]} />
-          <meshStandardMaterial
-            color={cell.color}
-            roughness={0.52}
-            metalness={0.05}
-            emissive={cell.color}
-            emissiveIntensity={0.12}
-          />
-        </mesh>
-      ))}
-      <mesh position={[0, 0, 0]}>
-        <boxGeometry args={[1.08, 1.08, 1.08]} />
-        <meshBasicMaterial
-          color="#90a4c3"
-          wireframe
-          transparent
-          opacity={0.18}
+    <group position={[0, -0.75, 0]} rotation={[0, 0.16, 0]}>
+      <mesh geometry={geometry} castShadow receiveShadow>
+        <meshStandardMaterial
+          vertexColors
+          roughness={0.34}
+          metalness={0.28}
+          side={DoubleSide}
+          emissive="#ffffff"
+          emissiveIntensity={0.08}
         />
+      </mesh>
+      <mesh position={[0.02, -0.035, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.62, 0.09, 0.26]} />
+        <meshStandardMaterial color="#596b80" metalness={0.64} roughness={0.3} />
       </mesh>
     </group>
   );
@@ -159,36 +112,36 @@ export function ThermalTwinSection() {
       <div className="section-heading">
         <div>
           <span className="eyebrow">LIVE 3D DIGITAL TWIN</span>
-          <h2>Transient thermal field</h2>
-          <p>Analytical 3D heat-conduction solution rendered across the unit cube.</p>
+          <h2>Turbine blade thermal field</h2>
+          <p>Analytical and ML temperature fields mapped onto a parametric twisted airfoil blade.</p>
         </div>
         <span className="availability-chip">
           <span className="availability-dot" />
-          WebGL foundation
+          Parametric blade
         </span>
       </div>
 
       <div className="thermal-twin-grid">
         <div className="panel thermal-canvas-panel">
           <Canvas
-            camera={{ position: [1.55, 1.25, 1.55], fov: 38 }}
+            camera={{ position: [2.5, 1.4, 1.65], fov: 38 }}
             dpr={[1, 1.5]}
             gl={{ antialias: true }}
           >
             <ambientLight intensity={1.1} />
             <directionalLight position={[2, 3, 2]} intensity={1.4} />
             <pointLight position={[-2, -1, 2]} intensity={0.7} color="#91b7ff" />
-            <CubeField time={time} field={field} mode={mode} />
+            <TurbineBlade time={time} field={field} mode={mode} />
             <OrbitControls
               makeDefault
               enablePan={false}
               minDistance={1.2}
-              maxDistance={3.5}
+              maxDistance={4.5}
               autoRotate={!playing}
               autoRotateSpeed={0.55}
             />
           </Canvas>
-          <div className="thermal-canvas-hint">Drag to orbit · Scroll to zoom</div>
+          <div className="thermal-canvas-hint">Parametric airfoil · drag to orbit · scroll to zoom</div>
         </div>
 
         <aside className="panel thermal-controls-panel">
@@ -274,10 +227,13 @@ export function ThermalTwinSection() {
             </div>
           )}
           <div className="thermal-scale">
-            <span>300 K</span>
+            <span>{mode === "error" ? "0 K" : "300 K"}</span>
             <i />
-            <span>400 K</span>
+            <span>{mode === "error" ? "20 K" : "400 K"}</span>
           </div>
+          <p className="thermal-geometry-note">
+            Parametric visualization only. The current heat solution is the normalized benchmark mapped to the blade surface; it is not a CAD-specific turbine simulation.
+          </p>
         </aside>
       </div>
     </section>

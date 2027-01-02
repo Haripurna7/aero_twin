@@ -1,0 +1,4515 @@
+{
+    "project": "AeroTwin",
+    "source_file": "training_history.pt",
+    "training": {
+        "configured_epochs": 500,
+        "optimizer_updates": 500,
+        "updates_per_configured_epoch": 1,
+        "training_samples": 8000,
+        "validation_samples": 2000,
+        "training_random_seed": 42,
+        "step_semantics": "Each configured epoch records one optimizer update using a random minibatch sampled with replacement; it is not a full pass over the training split."
+    },
+    "loss_history": [
+        {
+            "update": 1,
+            "total_loss": 0.17450517416000366,
+            "data_loss": 0.0742500051856041,
+            "pde_loss": 0.0008396970224566758,
+            "initial_condition_loss": 0.06726792454719543,
+            "boundary_condition_loss": 0.032147545367479324,
+            "validation_loss": 0.06926225125789642
+        },
+        {
+            "update": 2,
+            "total_loss": 0.1623954325914383,
+            "data_loss": 0.057982463389635086,
+            "pde_loss": 0.011924846097826958,
+            "initial_condition_loss": 0.06940802186727524,
+            "boundary_condition_loss": 0.02308010496199131,
+            "validation_loss": 0.06539827585220337
+        },
+        {
+            "update": 3,
+            "total_loss": 0.16302478313446045,
+            "data_loss": 0.08228230476379395,
+            "pde_loss": 0.0007693872321397066,
+            "initial_condition_loss": 0.05769900977611542,
+            "boundary_condition_loss": 0.022274073213338852,
+            "validation_loss": 0.057139117270708084
+        },
+        {
+            "update": 4,
+            "total_loss": 0.19059507548809052,
+            "data_loss": 0.05654512718319893,
+            "pde_loss": 0.0027309064753353596,
+            "initial_condition_loss": 0.06029583886265755,
+            "boundary_condition_loss": 0.07102319598197937,
+            "validation_loss": 0.07019612193107605
+        },
+        {
+            "update": 5,
+            "total_loss": 0.16937115788459778,
+            "data_loss": 0.06701338291168213,
+            "pde_loss": 0.0014456053031608462,
+            "initial_condition_loss": 0.08056102693080902,
+            "boundary_condition_loss": 0.020351141691207886,
+            "validation_loss": 0.0786769911646843
+        },
+        {
+            "update": 6,
+            "total_loss": 0.18063561618328094,
+            "data_loss": 0.08117780089378357,
+            "pde_loss": 0.00021472341904882342,
+            "initial_condition_loss": 0.08853808045387268,
+            "boundary_condition_loss": 0.0107050109654665,
+            "validation_loss": 0.06389625370502472
+        },
+        {
+            "update": 7,
+            "total_loss": 0.15531478822231293,
+            "data_loss": 0.058643847703933716,
+            "pde_loss": 0.003075389424338937,
+            "initial_condition_loss": 0.06712247431278229,
+            "boundary_condition_loss": 0.026473073288798332,
+            "validation_loss": 0.05665889382362366
+        },
+        {
+            "update": 8,
+            "total_loss": 0.1694277971982956,
+            "data_loss": 0.058465540409088135,
+            "pde_loss": 0.006151829846203327,
+            "initial_condition_loss": 0.06006211042404175,
+            "boundary_condition_loss": 0.04474831372499466,
+            "validation_loss": 0.056736137717962265
+        },
+        {
+            "update": 9,
+            "total_loss": 0.17529407143592834,
+            "data_loss": 0.06164448708295822,
+            "pde_loss": 0.006673764903098345,
+            "initial_condition_loss": 0.06517684459686279,
+            "boundary_condition_loss": 0.04179898276925087,
+            "validation_loss": 0.060421764850616455
+        },
+        {
+            "update": 10,
+            "total_loss": 0.14574116468429565,
+            "data_loss": 0.05510733276605606,
+            "pde_loss": 0.004975693300366402,
+            "initial_condition_loss": 0.05759619176387787,
+            "boundary_condition_loss": 0.02806195802986622,
+            "validation_loss": 0.06840532273054123
+        },
+        {
+            "update": 11,
+            "total_loss": 0.13802674412727356,
+            "data_loss": 0.056829918175935745,
+            "pde_loss": 0.0024520044680684805,
+            "initial_condition_loss": 0.06249409541487694,
+            "boundary_condition_loss": 0.016250725835561752,
+            "validation_loss": 0.06892099231481552
+        },
+        {
+            "update": 12,
+            "total_loss": 0.14152327179908752,
+            "data_loss": 0.05317342281341553,
+            "pde_loss": 0.0005923007265664637,
+            "initial_condition_loss": 0.07250875234603882,
+            "boundary_condition_loss": 0.015248800627887249,
+            "validation_loss": 0.06315619498491287
+        },
+        {
+            "update": 13,
+            "total_loss": 0.1462738960981369,
+            "data_loss": 0.0657331794500351,
+            "pde_loss": 7.276032556546852e-05,
+            "initial_condition_loss": 0.05874216556549072,
+            "boundary_condition_loss": 0.021725790575146675,
+            "validation_loss": 0.05746806412935257
+        },
+        {
+            "update": 14,
+            "total_loss": 0.15725135803222656,
+            "data_loss": 0.054545290768146515,
+            "pde_loss": 0.00013961023068986833,
+            "initial_condition_loss": 0.07069851458072662,
+            "boundary_condition_loss": 0.03186793252825737,
+            "validation_loss": 0.05523382127285004
+        },
+        {
+            "update": 15,
+            "total_loss": 0.1577960103750229,
+            "data_loss": 0.05636092647910118,
+            "pde_loss": 9.082934411708266e-05,
+            "initial_condition_loss": 0.06355531513690948,
+            "boundary_condition_loss": 0.037788935005664825,
+            "validation_loss": 0.05556608736515045
+        },
+        {
+            "update": 16,
+            "total_loss": 0.16410362720489502,
+            "data_loss": 0.06756016612052917,
+            "pde_loss": 0.00039733201265335083,
+            "initial_condition_loss": 0.06019265204668045,
+            "boundary_condition_loss": 0.03595348075032234,
+            "validation_loss": 0.058339923620224
+        },
+        {
+            "update": 17,
+            "total_loss": 0.1448807418346405,
+            "data_loss": 0.04718368500471115,
+            "pde_loss": 0.0018446121830493212,
+            "initial_condition_loss": 0.0670362189412117,
+            "boundary_condition_loss": 0.028816234320402145,
+            "validation_loss": 0.06348521262407303
+        },
+        {
+            "update": 18,
+            "total_loss": 0.14955434203147888,
+            "data_loss": 0.05406343564391136,
+            "pde_loss": 0.0041765389032661915,
+            "initial_condition_loss": 0.06992901861667633,
+            "boundary_condition_loss": 0.02138533815741539,
+            "validation_loss": 0.06588025391101837
+        },
+        {
+            "update": 19,
+            "total_loss": 0.15439915657043457,
+            "data_loss": 0.07015484571456909,
+            "pde_loss": 0.005547738168388605,
+            "initial_condition_loss": 0.061659615486860275,
+            "boundary_condition_loss": 0.017036965116858482,
+            "validation_loss": 0.06241609901189804
+        },
+        {
+            "update": 20,
+            "total_loss": 0.15076112747192383,
+            "data_loss": 0.06179676204919815,
+            "pde_loss": 0.005303456448018551,
+            "initial_condition_loss": 0.0611051544547081,
+            "boundary_condition_loss": 0.022555764764547348,
+            "validation_loss": 0.05847126618027687
+        },
+        {
+            "update": 21,
+            "total_loss": 0.13044193387031555,
+            "data_loss": 0.048877689987421036,
+            "pde_loss": 0.0037840071599930525,
+            "initial_condition_loss": 0.05027608945965767,
+            "boundary_condition_loss": 0.027504147961735725,
+            "validation_loss": 0.058048177510499954
+        },
+        {
+            "update": 22,
+            "total_loss": 0.15543505549430847,
+            "data_loss": 0.06154898181557655,
+            "pde_loss": 0.0021971820387989283,
+            "initial_condition_loss": 0.062438659369945526,
+            "boundary_condition_loss": 0.02925022505223751,
+            "validation_loss": 0.058236513286828995
+        },
+        {
+            "update": 23,
+            "total_loss": 0.13409380614757538,
+            "data_loss": 0.052236899733543396,
+            "pde_loss": 0.0009219573112204671,
+            "initial_condition_loss": 0.05336039885878563,
+            "boundary_condition_loss": 0.027574550360441208,
+            "validation_loss": 0.06052717939019203
+        },
+        {
+            "update": 24,
+            "total_loss": 0.16415704786777496,
+            "data_loss": 0.0681363046169281,
+            "pde_loss": 0.0003325110883451998,
+            "initial_condition_loss": 0.07264648377895355,
+            "boundary_condition_loss": 0.023041749373078346,
+            "validation_loss": 0.06036034971475601
+        },
+        {
+            "update": 25,
+            "total_loss": 0.13967537879943848,
+            "data_loss": 0.05738013610243797,
+            "pde_loss": 0.00021701146033592522,
+            "initial_condition_loss": 0.05857266113162041,
+            "boundary_condition_loss": 0.023505572229623795,
+            "validation_loss": 0.05918733775615692
+        },
+        {
+            "update": 26,
+            "total_loss": 0.1547136902809143,
+            "data_loss": 0.06656895577907562,
+            "pde_loss": 0.00029250519583001733,
+            "initial_condition_loss": 0.06291576474905014,
+            "boundary_condition_loss": 0.024936474859714508,
+            "validation_loss": 0.05648816376924515
+        },
+        {
+            "update": 27,
+            "total_loss": 0.15492883324623108,
+            "data_loss": 0.04526678845286369,
+            "pde_loss": 0.00047396612353622913,
+            "initial_condition_loss": 0.07887864112854004,
+            "boundary_condition_loss": 0.030309440568089485,
+            "validation_loss": 0.05470389127731323
+        },
+        {
+            "update": 28,
+            "total_loss": 0.1520766317844391,
+            "data_loss": 0.05559663474559784,
+            "pde_loss": 0.001054591964930296,
+            "initial_condition_loss": 0.0603318065404892,
+            "boundary_condition_loss": 0.03509359806776047,
+            "validation_loss": 0.05490680783987045
+        },
+        {
+            "update": 29,
+            "total_loss": 0.1678677201271057,
+            "data_loss": 0.05800146609544754,
+            "pde_loss": 0.0019931441638618708,
+            "initial_condition_loss": 0.07276251912117004,
+            "boundary_condition_loss": 0.03511060029268265,
+            "validation_loss": 0.0563422255218029
+        },
+        {
+            "update": 30,
+            "total_loss": 0.1580442190170288,
+            "data_loss": 0.05480443313717842,
+            "pde_loss": 0.0032332330010831356,
+            "initial_condition_loss": 0.0683901458978653,
+            "boundary_condition_loss": 0.03161641210317612,
+            "validation_loss": 0.059389375150203705
+        },
+        {
+            "update": 31,
+            "total_loss": 0.14375858008861542,
+            "data_loss": 0.05643659830093384,
+            "pde_loss": 0.003370516700670123,
+            "initial_condition_loss": 0.05938132479786873,
+            "boundary_condition_loss": 0.02457013726234436,
+            "validation_loss": 0.062383849173784256
+        },
+        {
+            "update": 32,
+            "total_loss": 0.1535656601190567,
+            "data_loss": 0.06948776543140411,
+            "pde_loss": 0.0029995539225637913,
+            "initial_condition_loss": 0.06143055483698845,
+            "boundary_condition_loss": 0.019647784531116486,
+            "validation_loss": 0.06008721888065338
+        },
+        {
+            "update": 33,
+            "total_loss": 0.13994373381137848,
+            "data_loss": 0.05603223666548729,
+            "pde_loss": 0.002151424763724208,
+            "initial_condition_loss": 0.05845077335834503,
+            "boundary_condition_loss": 0.023309295997023582,
+            "validation_loss": 0.05620553344488144
+        },
+        {
+            "update": 34,
+            "total_loss": 0.13344869017601013,
+            "data_loss": 0.05340991169214249,
+            "pde_loss": 0.0010796883143484592,
+            "initial_condition_loss": 0.050695955753326416,
+            "boundary_condition_loss": 0.028263142332434654,
+            "validation_loss": 0.05488595739006996
+        },
+        {
+            "update": 35,
+            "total_loss": 0.13026122748851776,
+            "data_loss": 0.04478903487324715,
+            "pde_loss": 0.0006159646436572075,
+            "initial_condition_loss": 0.05381859093904495,
+            "boundary_condition_loss": 0.03103763610124588,
+            "validation_loss": 0.05637386441230774
+        },
+        {
+            "update": 36,
+            "total_loss": 0.13015134632587433,
+            "data_loss": 0.056546036154031754,
+            "pde_loss": 0.0005100134294480085,
+            "initial_condition_loss": 0.045717500150203705,
+            "boundary_condition_loss": 0.02737780101597309,
+            "validation_loss": 0.06221085041761398
+        },
+        {
+            "update": 37,
+            "total_loss": 0.1571652591228485,
+            "data_loss": 0.06484860181808472,
+            "pde_loss": 0.000719460949767381,
+            "initial_condition_loss": 0.07341130822896957,
+            "boundary_condition_loss": 0.01818588376045227,
+            "validation_loss": 0.060505859553813934
+        },
+        {
+            "update": 38,
+            "total_loss": 0.11874586343765259,
+            "data_loss": 0.04674733057618141,
+            "pde_loss": 0.0007380919996649027,
+            "initial_condition_loss": 0.05149325355887413,
+            "boundary_condition_loss": 0.01976718381047249,
+            "validation_loss": 0.05731567367911339
+        },
+        {
+            "update": 39,
+            "total_loss": 0.15125906467437744,
+            "data_loss": 0.0605163536965847,
+            "pde_loss": 0.0010744273895397782,
+            "initial_condition_loss": 0.06566406041383743,
+            "boundary_condition_loss": 0.024004220962524414,
+            "validation_loss": 0.05410474166274071
+        },
+        {
+            "update": 40,
+            "total_loss": 0.1538620889186859,
+            "data_loss": 0.05981425195932388,
+            "pde_loss": 0.001567252678796649,
+            "initial_condition_loss": 0.06084457039833069,
+            "boundary_condition_loss": 0.031636010855436325,
+            "validation_loss": 0.053278326988220215
+        },
+        {
+            "update": 41,
+            "total_loss": 0.14693617820739746,
+            "data_loss": 0.051092714071273804,
+            "pde_loss": 0.0023503408301621675,
+            "initial_condition_loss": 0.058236293494701385,
+            "boundary_condition_loss": 0.03525683656334877,
+            "validation_loss": 0.057277802377939224
+        },
+        {
+            "update": 42,
+            "total_loss": 0.1392531543970108,
+            "data_loss": 0.05592626333236694,
+            "pde_loss": 0.0026334598660469055,
+            "initial_condition_loss": 0.05773591622710228,
+            "boundary_condition_loss": 0.022957514971494675,
+            "validation_loss": 0.06244967132806778
+        },
+        {
+            "update": 43,
+            "total_loss": 0.15204529464244843,
+            "data_loss": 0.05359740927815437,
+            "pde_loss": 0.00259924354031682,
+            "initial_condition_loss": 0.07891801744699478,
+            "boundary_condition_loss": 0.016930628567934036,
+            "validation_loss": 0.05996024236083031
+        },
+        {
+            "update": 44,
+            "total_loss": 0.13019691407680511,
+            "data_loss": 0.05263861268758774,
+            "pde_loss": 0.00197641272097826,
+            "initial_condition_loss": 0.05740728974342346,
+            "boundary_condition_loss": 0.01817460171878338,
+            "validation_loss": 0.055563103407621384
+        },
+        {
+            "update": 45,
+            "total_loss": 0.14410638809204102,
+            "data_loss": 0.055813245475292206,
+            "pde_loss": 0.0012354360660538077,
+            "initial_condition_loss": 0.06190021336078644,
+            "boundary_condition_loss": 0.025157487019896507,
+            "validation_loss": 0.054202575236558914
+        },
+        {
+            "update": 46,
+            "total_loss": 0.13457344472408295,
+            "data_loss": 0.04500344768166542,
+            "pde_loss": 0.0009745628340169787,
+            "initial_condition_loss": 0.05980793386697769,
+            "boundary_condition_loss": 0.02878749929368496,
+            "validation_loss": 0.05465067923069
+        },
+        {
+            "update": 47,
+            "total_loss": 0.14898890256881714,
+            "data_loss": 0.05765097588300705,
+            "pde_loss": 0.0007001115009188652,
+            "initial_condition_loss": 0.06365800648927689,
+            "boundary_condition_loss": 0.026979811489582062,
+            "validation_loss": 0.055148955434560776
+        },
+        {
+            "update": 48,
+            "total_loss": 0.1486164927482605,
+            "data_loss": 0.061538681387901306,
+            "pde_loss": 0.0005752182914875448,
+            "initial_condition_loss": 0.06152772158384323,
+            "boundary_condition_loss": 0.024974869564175606,
+            "validation_loss": 0.055103011429309845
+        },
+        {
+            "update": 49,
+            "total_loss": 0.1228618323802948,
+            "data_loss": 0.04652918502688408,
+            "pde_loss": 0.0007201863336376846,
+            "initial_condition_loss": 0.0497499443590641,
+            "boundary_condition_loss": 0.025862516835331917,
+            "validation_loss": 0.05685820430517197
+        },
+        {
+            "update": 50,
+            "total_loss": 0.13813936710357666,
+            "data_loss": 0.049985744059085846,
+            "pde_loss": 0.0011378354392945766,
+            "initial_condition_loss": 0.06549762189388275,
+            "boundary_condition_loss": 0.021518168970942497,
+            "validation_loss": 0.05656306445598602
+        },
+        {
+            "update": 51,
+            "total_loss": 0.16574932634830475,
+            "data_loss": 0.06364750117063522,
+            "pde_loss": 0.0015695702750235796,
+            "initial_condition_loss": 0.07905236631631851,
+            "boundary_condition_loss": 0.021479889750480652,
+            "validation_loss": 0.05308283120393753
+        },
+        {
+            "update": 52,
+            "total_loss": 0.1425880789756775,
+            "data_loss": 0.05363917723298073,
+            "pde_loss": 0.0020161480642855167,
+            "initial_condition_loss": 0.05866164341568947,
+            "boundary_condition_loss": 0.028271105140447617,
+            "validation_loss": 0.05191277340054512
+        },
+        {
+            "update": 53,
+            "total_loss": 0.1425497978925705,
+            "data_loss": 0.05623767897486687,
+            "pde_loss": 0.001929149846546352,
+            "initial_condition_loss": 0.051938943564891815,
+            "boundary_condition_loss": 0.032444026321172714,
+            "validation_loss": 0.05439474806189537
+        },
+        {
+            "update": 54,
+            "total_loss": 0.13316893577575684,
+            "data_loss": 0.05414474755525589,
+            "pde_loss": 0.001498967525549233,
+            "initial_condition_loss": 0.052990250289440155,
+            "boundary_condition_loss": 0.024534959346055984,
+            "validation_loss": 0.05898158624768257
+        },
+        {
+            "update": 55,
+            "total_loss": 0.1422986090183258,
+            "data_loss": 0.05855438858270645,
+            "pde_loss": 0.001443273387849331,
+            "initial_condition_loss": 0.06572560966014862,
+            "boundary_condition_loss": 0.01657532900571823,
+            "validation_loss": 0.056665610522031784
+        },
+        {
+            "update": 56,
+            "total_loss": 0.12069050967693329,
+            "data_loss": 0.05469497665762901,
+            "pde_loss": 0.0016338987043127418,
+            "initial_condition_loss": 0.04406630992889404,
+            "boundary_condition_loss": 0.02029532566666603,
+            "validation_loss": 0.054725054651498795
+        },
+        {
+            "update": 57,
+            "total_loss": 0.13263654708862305,
+            "data_loss": 0.06055594980716705,
+            "pde_loss": 0.0011307154782116413,
+            "initial_condition_loss": 0.04823031276464462,
+            "boundary_condition_loss": 0.022719569504261017,
+            "validation_loss": 0.052662670612335205
+        },
+        {
+            "update": 58,
+            "total_loss": 0.1298525035381317,
+            "data_loss": 0.05285915359854698,
+            "pde_loss": 0.0007194547797553241,
+            "initial_condition_loss": 0.05112868919968605,
+            "boundary_condition_loss": 0.02514520473778248,
+            "validation_loss": 0.05305717885494232
+        },
+        {
+            "update": 59,
+            "total_loss": 0.12735244631767273,
+            "data_loss": 0.047759003937244415,
+            "pde_loss": 0.0006678086356259882,
+            "initial_condition_loss": 0.055212557315826416,
+            "boundary_condition_loss": 0.02371308207511902,
+            "validation_loss": 0.054092761129140854
+        },
+        {
+            "update": 60,
+            "total_loss": 0.13042202591896057,
+            "data_loss": 0.052060049027204514,
+            "pde_loss": 0.0009792925557121634,
+            "initial_condition_loss": 0.05589429289102554,
+            "boundary_condition_loss": 0.02148839458823204,
+            "validation_loss": 0.05272853001952171
+        },
+        {
+            "update": 61,
+            "total_loss": 0.16081610321998596,
+            "data_loss": 0.061375025659799576,
+            "pde_loss": 0.0011550069320946932,
+            "initial_condition_loss": 0.07588937878608704,
+            "boundary_condition_loss": 0.022396691143512726,
+            "validation_loss": 0.04964110255241394
+        },
+        {
+            "update": 62,
+            "total_loss": 0.11445052921772003,
+            "data_loss": 0.044675372540950775,
+            "pde_loss": 0.0014487546868622303,
+            "initial_condition_loss": 0.03829937055706978,
+            "boundary_condition_loss": 0.030027031898498535,
+            "validation_loss": 0.05374316871166229
+        },
+        {
+            "update": 63,
+            "total_loss": 0.1270783394575119,
+            "data_loss": 0.04688841477036476,
+            "pde_loss": 0.0017255449201911688,
+            "initial_condition_loss": 0.0577375628054142,
+            "boundary_condition_loss": 0.020726822316646576,
+            "validation_loss": 0.05768992379307747
+        },
+        {
+            "update": 64,
+            "total_loss": 0.12282588332891464,
+            "data_loss": 0.04893062263727188,
+            "pde_loss": 0.0014240146847441792,
+            "initial_condition_loss": 0.05694504827260971,
+            "boundary_condition_loss": 0.015526194125413895,
+            "validation_loss": 0.05645214021205902
+        },
+        {
+            "update": 65,
+            "total_loss": 0.12122413516044617,
+            "data_loss": 0.05253545567393303,
+            "pde_loss": 0.0011570631759241223,
+            "initial_condition_loss": 0.051961544901132584,
+            "boundary_condition_loss": 0.015570065937936306,
+            "validation_loss": 0.05204883962869644
+        },
+        {
+            "update": 66,
+            "total_loss": 0.1321590542793274,
+            "data_loss": 0.05227889120578766,
+            "pde_loss": 0.0006700598169118166,
+            "initial_condition_loss": 0.05873885750770569,
+            "boundary_condition_loss": 0.02047124318778515,
+            "validation_loss": 0.047466032207012177
+        },
+        {
+            "update": 67,
+            "total_loss": 0.1268172264099121,
+            "data_loss": 0.045325178653001785,
+            "pde_loss": 0.0006132943672128022,
+            "initial_condition_loss": 0.04826017841696739,
+            "boundary_condition_loss": 0.032618582248687744,
+            "validation_loss": 0.04911449924111366
+        },
+        {
+            "update": 68,
+            "total_loss": 0.13553720712661743,
+            "data_loss": 0.05404925346374512,
+            "pde_loss": 0.001108117401599884,
+            "initial_condition_loss": 0.05588798224925995,
+            "boundary_condition_loss": 0.02449186146259308,
+            "validation_loss": 0.05320398882031441
+        },
+        {
+            "update": 69,
+            "total_loss": 0.11708009988069534,
+            "data_loss": 0.052176930010318756,
+            "pde_loss": 0.0017008355353027582,
+            "initial_condition_loss": 0.04460126906633377,
+            "boundary_condition_loss": 0.018601061776280403,
+            "validation_loss": 0.0567176379263401
+        },
+        {
+            "update": 70,
+            "total_loss": 0.12540334463119507,
+            "data_loss": 0.05082279071211815,
+            "pde_loss": 0.001900089904665947,
+            "initial_condition_loss": 0.05661669373512268,
+            "boundary_condition_loss": 0.016063770279288292,
+            "validation_loss": 0.05192109942436218
+        },
+        {
+            "update": 71,
+            "total_loss": 0.124505415558815,
+            "data_loss": 0.05526828020811081,
+            "pde_loss": 0.0014799829805269837,
+            "initial_condition_loss": 0.04908158630132675,
+            "boundary_condition_loss": 0.018675565719604492,
+            "validation_loss": 0.04557719826698303
+        },
+        {
+            "update": 72,
+            "total_loss": 0.12971532344818115,
+            "data_loss": 0.039653703570365906,
+            "pde_loss": 0.0010393436532467604,
+            "initial_condition_loss": 0.05433236062526703,
+            "boundary_condition_loss": 0.03468991816043854,
+            "validation_loss": 0.04802416265010834
+        },
+        {
+            "update": 73,
+            "total_loss": 0.12911459803581238,
+            "data_loss": 0.04850015044212341,
+            "pde_loss": 0.0011322067584842443,
+            "initial_condition_loss": 0.054414063692092896,
+            "boundary_condition_loss": 0.025068186223506927,
+            "validation_loss": 0.05374443903565407
+        },
+        {
+            "update": 74,
+            "total_loss": 0.11712788790464401,
+            "data_loss": 0.04868286848068237,
+            "pde_loss": 0.0017019466031342745,
+            "initial_condition_loss": 0.05058836191892624,
+            "boundary_condition_loss": 0.016154712066054344,
+            "validation_loss": 0.05353565141558647
+        },
+        {
+            "update": 75,
+            "total_loss": 0.12144313007593155,
+            "data_loss": 0.04999786615371704,
+            "pde_loss": 0.0017021673265844584,
+            "initial_condition_loss": 0.05436498671770096,
+            "boundary_condition_loss": 0.015378110110759735,
+            "validation_loss": 0.04710870236158371
+        },
+        {
+            "update": 76,
+            "total_loss": 0.12397181242704391,
+            "data_loss": 0.04594741761684418,
+            "pde_loss": 0.0014370025601238012,
+            "initial_condition_loss": 0.05325271934270859,
+            "boundary_condition_loss": 0.023334672674536705,
+            "validation_loss": 0.044736407697200775
+        },
+        {
+            "update": 77,
+            "total_loss": 0.12982051074504852,
+            "data_loss": 0.05590665340423584,
+            "pde_loss": 0.0013789163203909993,
+            "initial_condition_loss": 0.03969213366508484,
+            "boundary_condition_loss": 0.03284280374646187,
+            "validation_loss": 0.04662567749619484
+        },
+        {
+            "update": 78,
+            "total_loss": 0.12376648932695389,
+            "data_loss": 0.04649973660707474,
+            "pde_loss": 0.0016461589839309454,
+            "initial_condition_loss": 0.05101630464196205,
+            "boundary_condition_loss": 0.02460428886115551,
+            "validation_loss": 0.052550069987773895
+        },
+        {
+            "update": 79,
+            "total_loss": 0.11510536074638367,
+            "data_loss": 0.05471828579902649,
+            "pde_loss": 0.001893628272227943,
+            "initial_condition_loss": 0.043327875435352325,
+            "boundary_condition_loss": 0.015165572986006737,
+            "validation_loss": 0.051888033747673035
+        },
+        {
+            "update": 80,
+            "total_loss": 0.11945395171642303,
+            "data_loss": 0.051878053694963455,
+            "pde_loss": 0.0015060489531606436,
+            "initial_condition_loss": 0.05220000445842743,
+            "boundary_condition_loss": 0.013869848102331161,
+            "validation_loss": 0.04430126026272774
+        },
+        {
+            "update": 81,
+            "total_loss": 0.11422064900398254,
+            "data_loss": 0.041804343461990356,
+            "pde_loss": 0.0010262442519888282,
+            "initial_condition_loss": 0.04656621813774109,
+            "boundary_condition_loss": 0.02482384815812111,
+            "validation_loss": 0.04383621737360954
+        },
+        {
+            "update": 82,
+            "total_loss": 0.11178641766309738,
+            "data_loss": 0.03990449756383896,
+            "pde_loss": 0.0007939742063172162,
+            "initial_condition_loss": 0.04430508241057396,
+            "boundary_condition_loss": 0.02678285911679268,
+            "validation_loss": 0.047877222299575806
+        },
+        {
+            "update": 83,
+            "total_loss": 0.10674737393856049,
+            "data_loss": 0.03825896978378296,
+            "pde_loss": 0.000889254326466471,
+            "initial_condition_loss": 0.04769951477646828,
+            "boundary_condition_loss": 0.0198996402323246,
+            "validation_loss": 0.05218728259205818
+        },
+        {
+            "update": 84,
+            "total_loss": 0.1221250593662262,
+            "data_loss": 0.05559869110584259,
+            "pde_loss": 0.0014139356790110469,
+            "initial_condition_loss": 0.05298417806625366,
+            "boundary_condition_loss": 0.012128258123993874,
+            "validation_loss": 0.04443502798676491
+        },
+        {
+            "update": 85,
+            "total_loss": 0.12620759010314941,
+            "data_loss": 0.04058019816875458,
+            "pde_loss": 0.001799168181605637,
+            "initial_condition_loss": 0.06019432842731476,
+            "boundary_condition_loss": 0.023633895441889763,
+            "validation_loss": 0.04074215516448021
+        },
+        {
+            "update": 86,
+            "total_loss": 0.12287159264087677,
+            "data_loss": 0.03890179470181465,
+            "pde_loss": 0.002125422703102231,
+            "initial_condition_loss": 0.0444316603243351,
+            "boundary_condition_loss": 0.03741271048784256,
+            "validation_loss": 0.04502848908305168
+        },
+        {
+            "update": 87,
+            "total_loss": 0.10639415681362152,
+            "data_loss": 0.05196042358875275,
+            "pde_loss": 0.0023638103157281876,
+            "initial_condition_loss": 0.03051004186272621,
+            "boundary_condition_loss": 0.021559875458478928,
+            "validation_loss": 0.05515403300523758
+        },
+        {
+            "update": 88,
+            "total_loss": 0.110605388879776,
+            "data_loss": 0.05526649206876755,
+            "pde_loss": 0.0018802748527377844,
+            "initial_condition_loss": 0.04354212433099747,
+            "boundary_condition_loss": 0.009916501119732857,
+            "validation_loss": 0.048624247312545776
+        },
+        {
+            "update": 89,
+            "total_loss": 0.12269768118858337,
+            "data_loss": 0.04853687435388565,
+            "pde_loss": 0.0009825022425502539,
+            "initial_condition_loss": 0.057923559099435806,
+            "boundary_condition_loss": 0.01525474525988102,
+            "validation_loss": 0.03904520720243454
+        },
+        {
+            "update": 90,
+            "total_loss": 0.12588970363140106,
+            "data_loss": 0.0374174527823925,
+            "pde_loss": 0.0005922925774939358,
+            "initial_condition_loss": 0.04823864623904228,
+            "boundary_condition_loss": 0.03964131698012352,
+            "validation_loss": 0.03929648920893669
+        },
+        {
+            "update": 91,
+            "total_loss": 0.12187386304140091,
+            "data_loss": 0.03952533006668091,
+            "pde_loss": 0.0006312724435701966,
+            "initial_condition_loss": 0.04413919523358345,
+            "boundary_condition_loss": 0.03757806494832039,
+            "validation_loss": 0.049353353679180145
+        },
+        {
+            "update": 92,
+            "total_loss": 0.09630425274372101,
+            "data_loss": 0.04593203216791153,
+            "pde_loss": 0.001122210407629609,
+            "initial_condition_loss": 0.034735579043626785,
+            "boundary_condition_loss": 0.014514435082674026,
+            "validation_loss": 0.06046169996261597
+        },
+        {
+            "update": 93,
+            "total_loss": 0.12752054631710052,
+            "data_loss": 0.054140083491802216,
+            "pde_loss": 0.0018490232760086656,
+            "initial_condition_loss": 0.0624312162399292,
+            "boundary_condition_loss": 0.009100223891437054,
+            "validation_loss": 0.04317846894264221
+        },
+        {
+            "update": 94,
+            "total_loss": 0.10194108635187149,
+            "data_loss": 0.043721798807382584,
+            "pde_loss": 0.001733014127239585,
+            "initial_condition_loss": 0.036237750202417374,
+            "boundary_condition_loss": 0.020248524844646454,
+            "validation_loss": 0.038049452006816864
+        },
+        {
+            "update": 95,
+            "total_loss": 0.12263207137584686,
+            "data_loss": 0.035729143768548965,
+            "pde_loss": 0.001216586329974234,
+            "initial_condition_loss": 0.04553242772817612,
+            "boundary_condition_loss": 0.04015391319990158,
+            "validation_loss": 0.039691802114248276
+        },
+        {
+            "update": 96,
+            "total_loss": 0.10843440145254135,
+            "data_loss": 0.039115145802497864,
+            "pde_loss": 0.0009326717699877918,
+            "initial_condition_loss": 0.04457908123731613,
+            "boundary_condition_loss": 0.023807501420378685,
+            "validation_loss": 0.04793746396899223
+        },
+        {
+            "update": 97,
+            "total_loss": 0.09937918931245804,
+            "data_loss": 0.041568461805582047,
+            "pde_loss": 0.001151888631284237,
+            "initial_condition_loss": 0.04130405932664871,
+            "boundary_condition_loss": 0.015354777686297894,
+            "validation_loss": 0.050524938851594925
+        },
+        {
+            "update": 98,
+            "total_loss": 0.11840002238750458,
+            "data_loss": 0.050035975873470306,
+            "pde_loss": 0.0013251104392111301,
+            "initial_condition_loss": 0.05621350556612015,
+            "boundary_condition_loss": 0.010825427249073982,
+            "validation_loss": 0.03976462781429291
+        },
+        {
+            "update": 99,
+            "total_loss": 0.09929325431585312,
+            "data_loss": 0.03395269811153412,
+            "pde_loss": 0.0012103202752768993,
+            "initial_condition_loss": 0.03858819231390953,
+            "boundary_condition_loss": 0.025542045012116432,
+            "validation_loss": 0.03751089423894882
+        },
+        {
+            "update": 100,
+            "total_loss": 0.12222030758857727,
+            "data_loss": 0.037908390164375305,
+            "pde_loss": 0.001410127617418766,
+            "initial_condition_loss": 0.04486324265599251,
+            "boundary_condition_loss": 0.03803854435682297,
+            "validation_loss": 0.03980645909905434
+        },
+        {
+            "update": 101,
+            "total_loss": 0.10285147279500961,
+            "data_loss": 0.0359029695391655,
+            "pde_loss": 0.0016692051431164145,
+            "initial_condition_loss": 0.03828519955277443,
+            "boundary_condition_loss": 0.026994097977876663,
+            "validation_loss": 0.04952123388648033
+        },
+        {
+            "update": 102,
+            "total_loss": 0.09625226259231567,
+            "data_loss": 0.038646306842565536,
+            "pde_loss": 0.0015260889194905758,
+            "initial_condition_loss": 0.042214181274175644,
+            "boundary_condition_loss": 0.01386568695306778,
+            "validation_loss": 0.049238309264183044
+        },
+        {
+            "update": 103,
+            "total_loss": 0.10987885296344757,
+            "data_loss": 0.0490175299346447,
+            "pde_loss": 0.0010389583185315132,
+            "initial_condition_loss": 0.04694708064198494,
+            "boundary_condition_loss": 0.012875285930931568,
+            "validation_loss": 0.039356719702482224
+        },
+        {
+            "update": 104,
+            "total_loss": 0.10735546052455902,
+            "data_loss": 0.04384220764040947,
+            "pde_loss": 0.0006448104395531118,
+            "initial_condition_loss": 0.038743387907743454,
+            "boundary_condition_loss": 0.024125056341290474,
+            "validation_loss": 0.03605714812874794
+        },
+        {
+            "update": 105,
+            "total_loss": 0.0989108756184578,
+            "data_loss": 0.030819470062851906,
+            "pde_loss": 0.0005607054918073118,
+            "initial_condition_loss": 0.03247635066509247,
+            "boundary_condition_loss": 0.03505435213446617,
+            "validation_loss": 0.037663042545318604
+        },
+        {
+            "update": 106,
+            "total_loss": 0.1034938395023346,
+            "data_loss": 0.03982127457857132,
+            "pde_loss": 0.0005599758005701005,
+            "initial_condition_loss": 0.0343143455684185,
+            "boundary_condition_loss": 0.028798244893550873,
+            "validation_loss": 0.045708462595939636
+        },
+        {
+            "update": 107,
+            "total_loss": 0.10405683517456055,
+            "data_loss": 0.038986921310424805,
+            "pde_loss": 0.001086072064936161,
+            "initial_condition_loss": 0.05164303258061409,
+            "boundary_condition_loss": 0.01234081294387579,
+            "validation_loss": 0.044432781636714935
+        },
+        {
+            "update": 108,
+            "total_loss": 0.10718437284231186,
+            "data_loss": 0.03875350207090378,
+            "pde_loss": 0.002171547617763281,
+            "initial_condition_loss": 0.048285163938999176,
+            "boundary_condition_loss": 0.017974160611629486,
+            "validation_loss": 0.03693403676152229
+        },
+        {
+            "update": 109,
+            "total_loss": 0.1117573231458664,
+            "data_loss": 0.0402621366083622,
+            "pde_loss": 0.0016952937003225088,
+            "initial_condition_loss": 0.041294850409030914,
+            "boundary_condition_loss": 0.028505045920610428,
+            "validation_loss": 0.03548625111579895
+        },
+        {
+            "update": 110,
+            "total_loss": 0.12421385198831558,
+            "data_loss": 0.03625822812318802,
+            "pde_loss": 0.0018514798721298575,
+            "initial_condition_loss": 0.04734201356768608,
+            "boundary_condition_loss": 0.03876212611794472,
+            "validation_loss": 0.03874387592077255
+        },
+        {
+            "update": 111,
+            "total_loss": 0.10603899508714676,
+            "data_loss": 0.03515223413705826,
+            "pde_loss": 0.0018691102741286159,
+            "initial_condition_loss": 0.04515838995575905,
+            "boundary_condition_loss": 0.023859262466430664,
+            "validation_loss": 0.04722445830702782
+        },
+        {
+            "update": 112,
+            "total_loss": 0.12628546357154846,
+            "data_loss": 0.053913623094558716,
+            "pde_loss": 0.0018216731259599328,
+            "initial_condition_loss": 0.05543651431798935,
+            "boundary_condition_loss": 0.015113642439246178,
+            "validation_loss": 0.04107191041111946
+        },
+        {
+            "update": 113,
+            "total_loss": 0.11873964220285416,
+            "data_loss": 0.051408588886260986,
+            "pde_loss": 0.0012727497378364205,
+            "initial_condition_loss": 0.04706808924674988,
+            "boundary_condition_loss": 0.01899021305143833,
+            "validation_loss": 0.03460294008255005
+        },
+        {
+            "update": 114,
+            "total_loss": 0.10548458993434906,
+            "data_loss": 0.035978808999061584,
+            "pde_loss": 0.0007492071017622948,
+            "initial_condition_loss": 0.03213954344391823,
+            "boundary_condition_loss": 0.03661702573299408,
+            "validation_loss": 0.035028714686632156
+        },
+        {
+            "update": 115,
+            "total_loss": 0.12000733613967896,
+            "data_loss": 0.03910993039608002,
+            "pde_loss": 0.0007617253577336669,
+            "initial_condition_loss": 0.04769735410809517,
+            "boundary_condition_loss": 0.032438330352306366,
+            "validation_loss": 0.03868406265974045
+        },
+        {
+            "update": 116,
+            "total_loss": 0.10476313531398773,
+            "data_loss": 0.0427933931350708,
+            "pde_loss": 0.001193761476315558,
+            "initial_condition_loss": 0.039925605058670044,
+            "boundary_condition_loss": 0.020850377157330513,
+            "validation_loss": 0.04295322299003601
+        },
+        {
+            "update": 117,
+            "total_loss": 0.11217770725488663,
+            "data_loss": 0.04452691972255707,
+            "pde_loss": 0.0015234729507938027,
+            "initial_condition_loss": 0.05129227787256241,
+            "boundary_condition_loss": 0.014835035428404808,
+            "validation_loss": 0.03850065916776657
+        },
+        {
+            "update": 118,
+            "total_loss": 0.10274599492549896,
+            "data_loss": 0.039863720536231995,
+            "pde_loss": 0.0014825938269495964,
+            "initial_condition_loss": 0.04170455038547516,
+            "boundary_condition_loss": 0.019695129245519638,
+            "validation_loss": 0.03422238677740097
+        },
+        {
+            "update": 119,
+            "total_loss": 0.09986963123083115,
+            "data_loss": 0.031226517632603645,
+            "pde_loss": 0.0017342398641631007,
+            "initial_condition_loss": 0.035944510251283646,
+            "boundary_condition_loss": 0.03096436709165573,
+            "validation_loss": 0.034542568027973175
+        },
+        {
+            "update": 120,
+            "total_loss": 0.09948158264160156,
+            "data_loss": 0.03208206221461296,
+            "pde_loss": 0.0016709503252059221,
+            "initial_condition_loss": 0.0356333926320076,
+            "boundary_condition_loss": 0.0300951786339283,
+            "validation_loss": 0.04139642044901848
+        },
+        {
+            "update": 121,
+            "total_loss": 0.10177348554134369,
+            "data_loss": 0.038369227200746536,
+            "pde_loss": 0.0017927130684256554,
+            "initial_condition_loss": 0.04499154910445213,
+            "boundary_condition_loss": 0.01661999709904194,
+            "validation_loss": 0.04120076075196266
+        },
+        {
+            "update": 122,
+            "total_loss": 0.1150502860546112,
+            "data_loss": 0.036177221685647964,
+            "pde_loss": 0.0015119160525500774,
+            "initial_condition_loss": 0.055784180760383606,
+            "boundary_condition_loss": 0.02157696522772312,
+            "validation_loss": 0.03491394594311714
+        },
+        {
+            "update": 123,
+            "total_loss": 0.0949825793504715,
+            "data_loss": 0.03143436461687088,
+            "pde_loss": 0.0014355952152982354,
+            "initial_condition_loss": 0.0364735946059227,
+            "boundary_condition_loss": 0.025639023631811142,
+            "validation_loss": 0.033506739884614944
+        },
+        {
+            "update": 124,
+            "total_loss": 0.08449947088956833,
+            "data_loss": 0.027766527608036995,
+            "pde_loss": 0.0011682206531986594,
+            "initial_condition_loss": 0.028931111097335815,
+            "boundary_condition_loss": 0.0266336128115654,
+            "validation_loss": 0.037714507430791855
+        },
+        {
+            "update": 125,
+            "total_loss": 0.10410252213478088,
+            "data_loss": 0.04107465595006943,
+            "pde_loss": 0.0014454108895733953,
+            "initial_condition_loss": 0.04417170211672783,
+            "boundary_condition_loss": 0.017410753294825554,
+            "validation_loss": 0.03838931769132614
+        },
+        {
+            "update": 126,
+            "total_loss": 0.08825621008872986,
+            "data_loss": 0.03770265355706215,
+            "pde_loss": 0.0012564570643007755,
+            "initial_condition_loss": 0.03242864832282066,
+            "boundary_condition_loss": 0.01686844602227211,
+            "validation_loss": 0.03626495599746704
+        },
+        {
+            "update": 127,
+            "total_loss": 0.0965554267168045,
+            "data_loss": 0.03393509238958359,
+            "pde_loss": 0.0007927636615931988,
+            "initial_condition_loss": 0.040079064667224884,
+            "boundary_condition_loss": 0.021748507395386696,
+            "validation_loss": 0.033632926642894745
+        },
+        {
+            "update": 128,
+            "total_loss": 0.1067575216293335,
+            "data_loss": 0.030414769425988197,
+            "pde_loss": 0.0009170363773591816,
+            "initial_condition_loss": 0.04999896138906479,
+            "boundary_condition_loss": 0.025426756590604782,
+            "validation_loss": 0.03289654850959778
+        },
+        {
+            "update": 129,
+            "total_loss": 0.0902891755104065,
+            "data_loss": 0.03243330866098404,
+            "pde_loss": 0.0014088965253904462,
+            "initial_condition_loss": 0.027412641793489456,
+            "boundary_condition_loss": 0.029034331440925598,
+            "validation_loss": 0.039976831525564194
+        },
+        {
+            "update": 130,
+            "total_loss": 0.09552232921123505,
+            "data_loss": 0.04025550186634064,
+            "pde_loss": 0.002384541090577841,
+            "initial_condition_loss": 0.037162501364946365,
+            "boundary_condition_loss": 0.015719782561063766,
+            "validation_loss": 0.04422994330525398
+        },
+        {
+            "update": 131,
+            "total_loss": 0.10678677260875702,
+            "data_loss": 0.0406455360352993,
+            "pde_loss": 0.002493291161954403,
+            "initial_condition_loss": 0.048510901629924774,
+            "boundary_condition_loss": 0.015137039124965668,
+            "validation_loss": 0.034292832016944885
+        },
+        {
+            "update": 132,
+            "total_loss": 0.09593940526247025,
+            "data_loss": 0.03791607916355133,
+            "pde_loss": 0.002064964734017849,
+            "initial_condition_loss": 0.03403664007782936,
+            "boundary_condition_loss": 0.02192172221839428,
+            "validation_loss": 0.03142398223280907
+        },
+        {
+            "update": 133,
+            "total_loss": 0.10618229955434799,
+            "data_loss": 0.02900122106075287,
+            "pde_loss": 0.0011945291189476848,
+            "initial_condition_loss": 0.04087140038609505,
+            "boundary_condition_loss": 0.03511514887213707,
+            "validation_loss": 0.032939549535512924
+        },
+        {
+            "update": 134,
+            "total_loss": 0.09129469096660614,
+            "data_loss": 0.03289368376135826,
+            "pde_loss": 0.0009099041926674545,
+            "initial_condition_loss": 0.033183496445417404,
+            "boundary_condition_loss": 0.0243076104670763,
+            "validation_loss": 0.04049375280737877
+        },
+        {
+            "update": 135,
+            "total_loss": 0.09984640777111053,
+            "data_loss": 0.04390960559248924,
+            "pde_loss": 0.0008495925576426089,
+            "initial_condition_loss": 0.03972986340522766,
+            "boundary_condition_loss": 0.015357347205281258,
+            "validation_loss": 0.03693724423646927
+        },
+        {
+            "update": 136,
+            "total_loss": 0.09822873026132584,
+            "data_loss": 0.03662526607513428,
+            "pde_loss": 0.0007042857469059527,
+            "initial_condition_loss": 0.04476533830165863,
+            "boundary_condition_loss": 0.01613384298980236,
+            "validation_loss": 0.030787978321313858
+        },
+        {
+            "update": 137,
+            "total_loss": 0.10259369015693665,
+            "data_loss": 0.03596555441617966,
+            "pde_loss": 0.0007431508274748921,
+            "initial_condition_loss": 0.037877656519412994,
+            "boundary_condition_loss": 0.028007326647639275,
+            "validation_loss": 0.03067915514111519
+        },
+        {
+            "update": 138,
+            "total_loss": 0.10119357705116272,
+            "data_loss": 0.03097515180706978,
+            "pde_loss": 0.0008454268099740148,
+            "initial_condition_loss": 0.03368139639496803,
+            "boundary_condition_loss": 0.035691604018211365,
+            "validation_loss": 0.03563762456178665
+        },
+        {
+            "update": 139,
+            "total_loss": 0.08938370645046234,
+            "data_loss": 0.03546351566910744,
+            "pde_loss": 0.0019625681452453136,
+            "initial_condition_loss": 0.036282170563936234,
+            "boundary_condition_loss": 0.015675457194447517,
+            "validation_loss": 0.04256625473499298
+        },
+        {
+            "update": 140,
+            "total_loss": 0.10435900092124939,
+            "data_loss": 0.042160823941230774,
+            "pde_loss": 0.002689000219106674,
+            "initial_condition_loss": 0.04753722995519638,
+            "boundary_condition_loss": 0.011971942149102688,
+            "validation_loss": 0.03284174203872681
+        },
+        {
+            "update": 141,
+            "total_loss": 0.09689968079328537,
+            "data_loss": 0.03905985504388809,
+            "pde_loss": 0.0021785348653793335,
+            "initial_condition_loss": 0.031640082597732544,
+            "boundary_condition_loss": 0.0240212082862854,
+            "validation_loss": 0.029767056927084923
+        },
+        {
+            "update": 142,
+            "total_loss": 0.09430614113807678,
+            "data_loss": 0.029638439416885376,
+            "pde_loss": 0.0013356971321627498,
+            "initial_condition_loss": 0.034038662910461426,
+            "boundary_condition_loss": 0.029293347150087357,
+            "validation_loss": 0.0312974750995636
+        },
+        {
+            "update": 143,
+            "total_loss": 0.09150604903697968,
+            "data_loss": 0.03149498626589775,
+            "pde_loss": 0.0008340890635736287,
+            "initial_condition_loss": 0.038374025374650955,
+            "boundary_condition_loss": 0.020802943035960197,
+            "validation_loss": 0.03475309908390045
+        },
+        {
+            "update": 144,
+            "total_loss": 0.09401167184114456,
+            "data_loss": 0.03891493380069733,
+            "pde_loss": 0.0006594987935386598,
+            "initial_condition_loss": 0.03934676572680473,
+            "boundary_condition_loss": 0.015090472996234894,
+            "validation_loss": 0.033466991037130356
+        },
+        {
+            "update": 145,
+            "total_loss": 0.11276344954967499,
+            "data_loss": 0.03695336729288101,
+            "pde_loss": 0.0007172083714976907,
+            "initial_condition_loss": 0.05752449482679367,
+            "boundary_condition_loss": 0.017568379640579224,
+            "validation_loss": 0.02893226034939289
+        },
+        {
+            "update": 146,
+            "total_loss": 0.09229101985692978,
+            "data_loss": 0.02610139548778534,
+            "pde_loss": 0.0006893051904626191,
+            "initial_condition_loss": 0.033813707530498505,
+            "boundary_condition_loss": 0.03168661147356033,
+            "validation_loss": 0.029188528656959534
+        },
+        {
+            "update": 147,
+            "total_loss": 0.10316874831914902,
+            "data_loss": 0.0349566787481308,
+            "pde_loss": 0.0013379103038460016,
+            "initial_condition_loss": 0.03814531862735748,
+            "boundary_condition_loss": 0.028728840872645378,
+            "validation_loss": 0.03460871800780296
+        },
+        {
+            "update": 148,
+            "total_loss": 0.08356902003288269,
+            "data_loss": 0.031593918800354004,
+            "pde_loss": 0.002976152813062072,
+            "initial_condition_loss": 0.03477559983730316,
+            "boundary_condition_loss": 0.01422334834933281,
+            "validation_loss": 0.035142503678798676
+        },
+        {
+            "update": 149,
+            "total_loss": 0.0883614718914032,
+            "data_loss": 0.03782099112868309,
+            "pde_loss": 0.002518372144550085,
+            "initial_condition_loss": 0.033584367483854294,
+            "boundary_condition_loss": 0.014437738806009293,
+            "validation_loss": 0.030239809304475784
+        },
+        {
+            "update": 150,
+            "total_loss": 0.09334318339824677,
+            "data_loss": 0.03602378070354462,
+            "pde_loss": 0.001774847274646163,
+            "initial_condition_loss": 0.03605860471725464,
+            "boundary_condition_loss": 0.019485950469970703,
+            "validation_loss": 0.027156786993145943
+        },
+        {
+            "update": 151,
+            "total_loss": 0.08915790170431137,
+            "data_loss": 0.02760266698896885,
+            "pde_loss": 0.0007270185742527246,
+            "initial_condition_loss": 0.03258718550205231,
+            "boundary_condition_loss": 0.028241032734513283,
+            "validation_loss": 0.028229007497429848
+        },
+        {
+            "update": 152,
+            "total_loss": 0.07473132759332657,
+            "data_loss": 0.027603400871157646,
+            "pde_loss": 0.0006836216198280454,
+            "initial_condition_loss": 0.02463415451347828,
+            "boundary_condition_loss": 0.021810151636600494,
+            "validation_loss": 0.034262798726558685
+        },
+        {
+            "update": 153,
+            "total_loss": 0.0846027359366417,
+            "data_loss": 0.03311289846897125,
+            "pde_loss": 0.0008214754052460194,
+            "initial_condition_loss": 0.03390468657016754,
+            "boundary_condition_loss": 0.016763674095273018,
+            "validation_loss": 0.03328733518719673
+        },
+        {
+            "update": 154,
+            "total_loss": 0.07555748522281647,
+            "data_loss": 0.0304954145103693,
+            "pde_loss": 0.0007892713183537126,
+            "initial_condition_loss": 0.032706357538700104,
+            "boundary_condition_loss": 0.01156644057482481,
+            "validation_loss": 0.02719946578145027
+        },
+        {
+            "update": 155,
+            "total_loss": 0.06951425969600677,
+            "data_loss": 0.029003705829381943,
+            "pde_loss": 0.0007273207884281874,
+            "initial_condition_loss": 0.02344699762761593,
+            "boundary_condition_loss": 0.016336239874362946,
+            "validation_loss": 0.025821072980761528
+        },
+        {
+            "update": 156,
+            "total_loss": 0.0981796607375145,
+            "data_loss": 0.033920444548130035,
+            "pde_loss": 0.0013136782217770815,
+            "initial_condition_loss": 0.036024488508701324,
+            "boundary_condition_loss": 0.026921045035123825,
+            "validation_loss": 0.02639680914580822
+        },
+        {
+            "update": 157,
+            "total_loss": 0.07843423634767532,
+            "data_loss": 0.02667257748544216,
+            "pde_loss": 0.0014616482658311725,
+            "initial_condition_loss": 0.030402403324842453,
+            "boundary_condition_loss": 0.01989760994911194,
+            "validation_loss": 0.031090641394257545
+        },
+        {
+            "update": 158,
+            "total_loss": 0.08290120959281921,
+            "data_loss": 0.03672858327627182,
+            "pde_loss": 0.0014154184609651566,
+            "initial_condition_loss": 0.03168841078877449,
+            "boundary_condition_loss": 0.013068797998130322,
+            "validation_loss": 0.027197159826755524
+        },
+        {
+            "update": 159,
+            "total_loss": 0.07359785586595535,
+            "data_loss": 0.0283171609044075,
+            "pde_loss": 0.00107042514719069,
+            "initial_condition_loss": 0.027020717039704323,
+            "boundary_condition_loss": 0.01718955487012863,
+            "validation_loss": 0.02461349032819271
+        },
+        {
+            "update": 160,
+            "total_loss": 0.07594258338212967,
+            "data_loss": 0.024304330348968506,
+            "pde_loss": 0.0005689077661372721,
+            "initial_condition_loss": 0.028277313336730003,
+            "boundary_condition_loss": 0.022792033851146698,
+            "validation_loss": 0.025671103969216347
+        },
+        {
+            "update": 161,
+            "total_loss": 0.08052615076303482,
+            "data_loss": 0.027868399396538734,
+            "pde_loss": 0.0007511177682317793,
+            "initial_condition_loss": 0.032477352768182755,
+            "boundary_condition_loss": 0.01942927949130535,
+            "validation_loss": 0.027933629229664803
+        },
+        {
+            "update": 162,
+            "total_loss": 0.07395201921463013,
+            "data_loss": 0.032389529049396515,
+            "pde_loss": 0.0006937516154721379,
+            "initial_condition_loss": 0.02454831264913082,
+            "boundary_condition_loss": 0.016320429742336273,
+            "validation_loss": 0.02632617950439453
+        },
+        {
+            "update": 163,
+            "total_loss": 0.07633998245000839,
+            "data_loss": 0.028439322486519814,
+            "pde_loss": 0.000990070984698832,
+            "initial_condition_loss": 0.03342429921030998,
+            "boundary_condition_loss": 0.013486288487911224,
+            "validation_loss": 0.023040158674120903
+        },
+        {
+            "update": 164,
+            "total_loss": 0.07583004981279373,
+            "data_loss": 0.021965377032756805,
+            "pde_loss": 0.0009379679104313254,
+            "initial_condition_loss": 0.026815447956323624,
+            "boundary_condition_loss": 0.026111258193850517,
+            "validation_loss": 0.02379787713289261
+        },
+        {
+            "update": 165,
+            "total_loss": 0.07632247358560562,
+            "data_loss": 0.025108883157372475,
+            "pde_loss": 0.0011372636072337627,
+            "initial_condition_loss": 0.03360610082745552,
+            "boundary_condition_loss": 0.016470223665237427,
+            "validation_loss": 0.02953021414577961
+        },
+        {
+            "update": 166,
+            "total_loss": 0.05774989724159241,
+            "data_loss": 0.0270396638661623,
+            "pde_loss": 0.0018566988874226809,
+            "initial_condition_loss": 0.015660690143704414,
+            "boundary_condition_loss": 0.013192841783165932,
+            "validation_loss": 0.028962990269064903
+        },
+        {
+            "update": 167,
+            "total_loss": 0.07418762147426605,
+            "data_loss": 0.02785452827811241,
+            "pde_loss": 0.0013223595451563597,
+            "initial_condition_loss": 0.03239051625132561,
+            "boundary_condition_loss": 0.012620215304195881,
+            "validation_loss": 0.02207566611468792
+        },
+        {
+            "update": 168,
+            "total_loss": 0.07201523333787918,
+            "data_loss": 0.024182552471756935,
+            "pde_loss": 0.000611740630120039,
+            "initial_condition_loss": 0.02468193508684635,
+            "boundary_condition_loss": 0.022539006546139717,
+            "validation_loss": 0.02184068039059639
+        },
+        {
+            "update": 169,
+            "total_loss": 0.07147328555583954,
+            "data_loss": 0.0179811492562294,
+            "pde_loss": 0.0006111880065873265,
+            "initial_condition_loss": 0.024913951754570007,
+            "boundary_condition_loss": 0.027967000380158424,
+            "validation_loss": 0.02786034345626831
+        },
+        {
+            "update": 170,
+            "total_loss": 0.06998299807310104,
+            "data_loss": 0.024789078161120415,
+            "pde_loss": 0.0006496571004390717,
+            "initial_condition_loss": 0.03182937949895859,
+            "boundary_condition_loss": 0.012714884243905544,
+            "validation_loss": 0.02606911212205887
+        },
+        {
+            "update": 171,
+            "total_loss": 0.06420760601758957,
+            "data_loss": 0.02666926570236683,
+            "pde_loss": 0.0006729534361511469,
+            "initial_condition_loss": 0.024762414395809174,
+            "boundary_condition_loss": 0.012102973647415638,
+            "validation_loss": 0.02062651701271534
+        },
+        {
+            "update": 172,
+            "total_loss": 0.06430970132350922,
+            "data_loss": 0.02109224908053875,
+            "pde_loss": 0.0007680169655941427,
+            "initial_condition_loss": 0.01906260848045349,
+            "boundary_condition_loss": 0.023386823013424873,
+            "validation_loss": 0.020844753831624985
+        },
+        {
+            "update": 173,
+            "total_loss": 0.05929005891084671,
+            "data_loss": 0.01966901682317257,
+            "pde_loss": 0.0008939572726376355,
+            "initial_condition_loss": 0.019587663933634758,
+            "boundary_condition_loss": 0.019139420241117477,
+            "validation_loss": 0.02681852877140045
+        },
+        {
+            "update": 174,
+            "total_loss": 0.07342219352722168,
+            "data_loss": 0.022179879248142242,
+            "pde_loss": 0.0009769273456186056,
+            "initial_condition_loss": 0.037308838218450546,
+            "boundary_condition_loss": 0.012956544756889343,
+            "validation_loss": 0.023087643086910248
+        },
+        {
+            "update": 175,
+            "total_loss": 0.05330388620495796,
+            "data_loss": 0.018898800015449524,
+            "pde_loss": 0.0008668056689202785,
+            "initial_condition_loss": 0.01903482899069786,
+            "boundary_condition_loss": 0.014503451064229012,
+            "validation_loss": 0.020307527855038643
+        },
+        {
+            "update": 176,
+            "total_loss": 0.05867195129394531,
+            "data_loss": 0.020524414256215096,
+            "pde_loss": 0.0006807532045058906,
+            "initial_condition_loss": 0.021812284365296364,
+            "boundary_condition_loss": 0.01565450057387352,
+            "validation_loss": 0.01959943398833275
+        },
+        {
+            "update": 177,
+            "total_loss": 0.061480648815631866,
+            "data_loss": 0.020174378529191017,
+            "pde_loss": 0.0007801538449712098,
+            "initial_condition_loss": 0.02350495755672455,
+            "boundary_condition_loss": 0.01702115871012211,
+            "validation_loss": 0.02119099535048008
+        },
+        {
+            "update": 178,
+            "total_loss": 0.06059424579143524,
+            "data_loss": 0.01991843990981579,
+            "pde_loss": 0.0006293716141954064,
+            "initial_condition_loss": 0.025585636496543884,
+            "boundary_condition_loss": 0.014460797421634197,
+            "validation_loss": 0.022530779242515564
+        },
+        {
+            "update": 179,
+            "total_loss": 0.06083010882139206,
+            "data_loss": 0.021229714155197144,
+            "pde_loss": 0.0006675997283309698,
+            "initial_condition_loss": 0.02220984362065792,
+            "boundary_condition_loss": 0.01672295108437538,
+            "validation_loss": 0.019895872101187706
+        },
+        {
+            "update": 180,
+            "total_loss": 0.05311178043484688,
+            "data_loss": 0.017825745046138763,
+            "pde_loss": 0.0007524109096266329,
+            "initial_condition_loss": 0.02067512646317482,
+            "boundary_condition_loss": 0.013858497142791748,
+            "validation_loss": 0.01845644600689411
+        },
+        {
+            "update": 181,
+            "total_loss": 0.0565740242600441,
+            "data_loss": 0.017071649432182312,
+            "pde_loss": 0.0009650056017562747,
+            "initial_condition_loss": 0.01947357878088951,
+            "boundary_condition_loss": 0.019063793122768402,
+            "validation_loss": 0.01920025609433651
+        },
+        {
+            "update": 182,
+            "total_loss": 0.04953749105334282,
+            "data_loss": 0.018802277743816376,
+            "pde_loss": 0.0010274499654769897,
+            "initial_condition_loss": 0.014531114138662815,
+            "boundary_condition_loss": 0.015176650136709213,
+            "validation_loss": 0.02248343825340271
+        },
+        {
+            "update": 183,
+            "total_loss": 0.05924488604068756,
+            "data_loss": 0.022659117355942726,
+            "pde_loss": 0.0010008561657741666,
+            "initial_condition_loss": 0.02309863269329071,
+            "boundary_condition_loss": 0.012486281804740429,
+            "validation_loss": 0.01941612735390663
+        },
+        {
+            "update": 184,
+            "total_loss": 0.04630119353532791,
+            "data_loss": 0.01502644270658493,
+            "pde_loss": 0.0006540987524203956,
+            "initial_condition_loss": 0.01641090027987957,
+            "boundary_condition_loss": 0.014209751039743423,
+            "validation_loss": 0.0180948656052351
+        },
+        {
+            "update": 185,
+            "total_loss": 0.05628272145986557,
+            "data_loss": 0.01826843060553074,
+            "pde_loss": 0.000693835667334497,
+            "initial_condition_loss": 0.022047633305191994,
+            "boundary_condition_loss": 0.015272825956344604,
+            "validation_loss": 0.017379507422447205
+        },
+        {
+            "update": 186,
+            "total_loss": 0.05531281977891922,
+            "data_loss": 0.01589759811758995,
+            "pde_loss": 0.0006872207159176469,
+            "initial_condition_loss": 0.021693546324968338,
+            "boundary_condition_loss": 0.01703445427119732,
+            "validation_loss": 0.0180437583476305
+        },
+        {
+            "update": 187,
+            "total_loss": 0.05936118960380554,
+            "data_loss": 0.021240944042801857,
+            "pde_loss": 0.0007455148152075708,
+            "initial_condition_loss": 0.023578107357025146,
+            "boundary_condition_loss": 0.013796627521514893,
+            "validation_loss": 0.01697263866662979
+        },
+        {
+            "update": 188,
+            "total_loss": 0.06288577616214752,
+            "data_loss": 0.018787620589137077,
+            "pde_loss": 0.0009144555078819394,
+            "initial_condition_loss": 0.024066707119345665,
+            "boundary_condition_loss": 0.019116993993520737,
+            "validation_loss": 0.018083594739437103
+        },
+        {
+            "update": 189,
+            "total_loss": 0.05227871239185333,
+            "data_loss": 0.01706893928349018,
+            "pde_loss": 0.0009660759242251515,
+            "initial_condition_loss": 0.021779945120215416,
+            "boundary_condition_loss": 0.012463755905628204,
+            "validation_loss": 0.018189726397395134
+        },
+        {
+            "update": 190,
+            "total_loss": 0.04773125797510147,
+            "data_loss": 0.019062308594584465,
+            "pde_loss": 0.0009423649171367288,
+            "initial_condition_loss": 0.016605157405138016,
+            "boundary_condition_loss": 0.01112142764031887,
+            "validation_loss": 0.01657966896891594
+        },
+        {
+            "update": 191,
+            "total_loss": 0.05154724046587944,
+            "data_loss": 0.01892055943608284,
+            "pde_loss": 0.0007535130134783685,
+            "initial_condition_loss": 0.019656751304864883,
+            "boundary_condition_loss": 0.01221641805022955,
+            "validation_loss": 0.015495911240577698
+        },
+        {
+            "update": 192,
+            "total_loss": 0.05696602165699005,
+            "data_loss": 0.01625150442123413,
+            "pde_loss": 0.0008133837836794555,
+            "initial_condition_loss": 0.022233841940760612,
+            "boundary_condition_loss": 0.017667293548583984,
+            "validation_loss": 0.016009794548153877
+        },
+        {
+            "update": 193,
+            "total_loss": 0.04751976579427719,
+            "data_loss": 0.014225287362933159,
+            "pde_loss": 0.0007337515708059072,
+            "initial_condition_loss": 0.01817176677286625,
+            "boundary_condition_loss": 0.014388958923518658,
+            "validation_loss": 0.017870374023914337
+        },
+        {
+            "update": 194,
+            "total_loss": 0.05337224155664444,
+            "data_loss": 0.0152937863022089,
+            "pde_loss": 0.0011346503160893917,
+            "initial_condition_loss": 0.023031732067465782,
+            "boundary_condition_loss": 0.013912072405219078,
+            "validation_loss": 0.01635231263935566
+        },
+        {
+            "update": 195,
+            "total_loss": 0.04734203591942787,
+            "data_loss": 0.01567860320210457,
+            "pde_loss": 0.00102152896579355,
+            "initial_condition_loss": 0.016552457585930824,
+            "boundary_condition_loss": 0.014089446514844894,
+            "validation_loss": 0.014669043943285942
+        },
+        {
+            "update": 196,
+            "total_loss": 0.049423690885305405,
+            "data_loss": 0.013548839837312698,
+            "pde_loss": 0.001016120659187436,
+            "initial_condition_loss": 0.014128769747912884,
+            "boundary_condition_loss": 0.02072995901107788,
+            "validation_loss": 0.014973754063248634
+        },
+        {
+            "update": 197,
+            "total_loss": 0.0484529472887516,
+            "data_loss": 0.01681618019938469,
+            "pde_loss": 0.0012036033440381289,
+            "initial_condition_loss": 0.016718298196792603,
+            "boundary_condition_loss": 0.013714862987399101,
+            "validation_loss": 0.0163822490721941
+        },
+        {
+            "update": 198,
+            "total_loss": 0.044733915477991104,
+            "data_loss": 0.015396672300994396,
+            "pde_loss": 0.0008026509894989431,
+            "initial_condition_loss": 0.015473492443561554,
+            "boundary_condition_loss": 0.013061100617051125,
+            "validation_loss": 0.014905081130564213
+        },
+        {
+            "update": 199,
+            "total_loss": 0.04712184518575668,
+            "data_loss": 0.01686089299619198,
+            "pde_loss": 0.0006925328052602708,
+            "initial_condition_loss": 0.013268440030515194,
+            "boundary_condition_loss": 0.016299981623888016,
+            "validation_loss": 0.013927077874541283
+        },
+        {
+            "update": 200,
+            "total_loss": 0.04618117958307266,
+            "data_loss": 0.014047622680664062,
+            "pde_loss": 0.0007958040223456919,
+            "initial_condition_loss": 0.015985051169991493,
+            "boundary_condition_loss": 0.015352699905633926,
+            "validation_loss": 0.013592706993222237
+        },
+        {
+            "update": 201,
+            "total_loss": 0.045111387968063354,
+            "data_loss": 0.012397839687764645,
+            "pde_loss": 0.0006182596553117037,
+            "initial_condition_loss": 0.017299730330705643,
+            "boundary_condition_loss": 0.014795556664466858,
+            "validation_loss": 0.014603614807128906
+        },
+        {
+            "update": 202,
+            "total_loss": 0.048004150390625,
+            "data_loss": 0.015508475713431835,
+            "pde_loss": 0.0009159335168078542,
+            "initial_condition_loss": 0.018962005153298378,
+            "boundary_condition_loss": 0.012617734260857105,
+            "validation_loss": 0.014216973446309566
+        },
+        {
+            "update": 203,
+            "total_loss": 0.03892973065376282,
+            "data_loss": 0.013150894083082676,
+            "pde_loss": 0.0011195478728041053,
+            "initial_condition_loss": 0.012135736644268036,
+            "boundary_condition_loss": 0.012523554265499115,
+            "validation_loss": 0.016003206372261047
+        },
+        {
+            "update": 204,
+            "total_loss": 0.046357978135347366,
+            "data_loss": 0.015430234372615814,
+            "pde_loss": 0.0012666567927226424,
+            "initial_condition_loss": 0.016119031235575676,
+            "boundary_condition_loss": 0.013542057015001774,
+            "validation_loss": 0.012913640588521957
+        },
+        {
+            "update": 205,
+            "total_loss": 0.04546504467725754,
+            "data_loss": 0.01364908181130886,
+            "pde_loss": 0.0007858077296987176,
+            "initial_condition_loss": 0.01671893708407879,
+            "boundary_condition_loss": 0.01431121863424778,
+            "validation_loss": 0.012478567659854889
+        },
+        {
+            "update": 206,
+            "total_loss": 0.04606664180755615,
+            "data_loss": 0.0146885234862566,
+            "pde_loss": 0.000760762020945549,
+            "initial_condition_loss": 0.014616314321756363,
+            "boundary_condition_loss": 0.01600104197859764,
+            "validation_loss": 0.01639069803059101
+        },
+        {
+            "update": 207,
+            "total_loss": 0.045125797390937805,
+            "data_loss": 0.01792498491704464,
+            "pde_loss": 0.0007373732514679432,
+            "initial_condition_loss": 0.015717970207333565,
+            "boundary_condition_loss": 0.010745471343398094,
+            "validation_loss": 0.013415263034403324
+        },
+        {
+            "update": 208,
+            "total_loss": 0.04504232853651047,
+            "data_loss": 0.013468928635120392,
+            "pde_loss": 0.000648768967948854,
+            "initial_condition_loss": 0.01860174722969532,
+            "boundary_condition_loss": 0.012322883121669292,
+            "validation_loss": 0.012430300004780293
+        },
+        {
+            "update": 209,
+            "total_loss": 0.04797092080116272,
+            "data_loss": 0.014531206339597702,
+            "pde_loss": 0.0007839624304324389,
+            "initial_condition_loss": 0.01337702851742506,
+            "boundary_condition_loss": 0.019278723746538162,
+            "validation_loss": 0.0128025459125638
+        },
+        {
+            "update": 210,
+            "total_loss": 0.044706396758556366,
+            "data_loss": 0.015855614095926285,
+            "pde_loss": 0.0009457839769311249,
+            "initial_condition_loss": 0.014654738828539848,
+            "boundary_condition_loss": 0.013250257819890976,
+            "validation_loss": 0.0177699513733387
+        },
+        {
+            "update": 211,
+            "total_loss": 0.047336019575595856,
+            "data_loss": 0.01581139862537384,
+            "pde_loss": 0.0008822203380987048,
+            "initial_condition_loss": 0.017976177856326103,
+            "boundary_condition_loss": 0.012666221708059311,
+            "validation_loss": 0.012052708305418491
+        },
+        {
+            "update": 212,
+            "total_loss": 0.047509655356407166,
+            "data_loss": 0.012634510174393654,
+            "pde_loss": 0.0007460119086317718,
+            "initial_condition_loss": 0.016617141664028168,
+            "boundary_condition_loss": 0.017511989921331406,
+            "validation_loss": 0.011520504020154476
+        },
+        {
+            "update": 213,
+            "total_loss": 0.03945338726043701,
+            "data_loss": 0.010849328711628914,
+            "pde_loss": 0.000879365426953882,
+            "initial_condition_loss": 0.011132486164569855,
+            "boundary_condition_loss": 0.016592204570770264,
+            "validation_loss": 0.014172710478305817
+        },
+        {
+            "update": 214,
+            "total_loss": 0.04966326057910919,
+            "data_loss": 0.01399252749979496,
+            "pde_loss": 0.0006374477525241673,
+            "initial_condition_loss": 0.020176667720079422,
+            "boundary_condition_loss": 0.014856620691716671,
+            "validation_loss": 0.01237188745290041
+        },
+        {
+            "update": 215,
+            "total_loss": 0.04177287966012955,
+            "data_loss": 0.011522466316819191,
+            "pde_loss": 0.0010388800874352455,
+            "initial_condition_loss": 0.013232097029685974,
+            "boundary_condition_loss": 0.015979435294866562,
+            "validation_loss": 0.011213711462914944
+        },
+        {
+            "update": 216,
+            "total_loss": 0.043215107172727585,
+            "data_loss": 0.010472671128809452,
+            "pde_loss": 0.0009123709751293063,
+            "initial_condition_loss": 0.014317955821752548,
+            "boundary_condition_loss": 0.017512109130620956,
+            "validation_loss": 0.01084152888506651
+        },
+        {
+            "update": 217,
+            "total_loss": 0.038919851183891296,
+            "data_loss": 0.011267172172665596,
+            "pde_loss": 0.0009081157040782273,
+            "initial_condition_loss": 0.009734392166137695,
+            "boundary_condition_loss": 0.017010170966386795,
+            "validation_loss": 0.01542145200073719
+        },
+        {
+            "update": 218,
+            "total_loss": 0.04680892825126648,
+            "data_loss": 0.01202045101672411,
+            "pde_loss": 0.0009835928212851286,
+            "initial_condition_loss": 0.018914297223091125,
+            "boundary_condition_loss": 0.014890588819980621,
+            "validation_loss": 0.011470751836895943
+        },
+        {
+            "update": 219,
+            "total_loss": 0.043191347271203995,
+            "data_loss": 0.010999607853591442,
+            "pde_loss": 0.0006305724382400513,
+            "initial_condition_loss": 0.015815189108252525,
+            "boundary_condition_loss": 0.01574597880244255,
+            "validation_loss": 0.01141494419425726
+        },
+        {
+            "update": 220,
+            "total_loss": 0.04203510284423828,
+            "data_loss": 0.012115906924009323,
+            "pde_loss": 0.0008042125264182687,
+            "initial_condition_loss": 0.014744567684829235,
+            "boundary_condition_loss": 0.014370417222380638,
+            "validation_loss": 0.013032407499849796
+        },
+        {
+            "update": 221,
+            "total_loss": 0.03968917578458786,
+            "data_loss": 0.011665979400277138,
+            "pde_loss": 0.0006477344431914389,
+            "initial_condition_loss": 0.015986472368240356,
+            "boundary_condition_loss": 0.011388991959393024,
+            "validation_loss": 0.011776776984333992
+        },
+        {
+            "update": 222,
+            "total_loss": 0.03649996966123581,
+            "data_loss": 0.012667780742049217,
+            "pde_loss": 0.0006840560236014426,
+            "initial_condition_loss": 0.010082513093948364,
+            "boundary_condition_loss": 0.01306561753153801,
+            "validation_loss": 0.010529539547860622
+        },
+        {
+            "update": 223,
+            "total_loss": 0.0406348891556263,
+            "data_loss": 0.01014882791787386,
+            "pde_loss": 0.000572485791053623,
+            "initial_condition_loss": 0.014023798517882824,
+            "boundary_condition_loss": 0.01588977873325348,
+            "validation_loss": 0.010451368987560272
+        },
+        {
+            "update": 224,
+            "total_loss": 0.037556909024715424,
+            "data_loss": 0.011042799800634384,
+            "pde_loss": 0.0007769778021611273,
+            "initial_condition_loss": 0.012369433417916298,
+            "boundary_condition_loss": 0.013367695733904839,
+            "validation_loss": 0.011226247064769268
+        },
+        {
+            "update": 225,
+            "total_loss": 0.039259713143110275,
+            "data_loss": 0.01022301334887743,
+            "pde_loss": 0.000787589349783957,
+            "initial_condition_loss": 0.013548603281378746,
+            "boundary_condition_loss": 0.014700505882501602,
+            "validation_loss": 0.011276017874479294
+        },
+        {
+            "update": 226,
+            "total_loss": 0.04093806818127632,
+            "data_loss": 0.010230936110019684,
+            "pde_loss": 0.0006840520072728395,
+            "initial_condition_loss": 0.013920995406806469,
+            "boundary_condition_loss": 0.016102084890007973,
+            "validation_loss": 0.0102699538692832
+        },
+        {
+            "update": 227,
+            "total_loss": 0.038823336362838745,
+            "data_loss": 0.010683685541152954,
+            "pde_loss": 0.0006458264542743564,
+            "initial_condition_loss": 0.012546764686703682,
+            "boundary_condition_loss": 0.014947060495615005,
+            "validation_loss": 0.010265891440212727
+        },
+        {
+            "update": 228,
+            "total_loss": 0.041529301553964615,
+            "data_loss": 0.011855431832373142,
+            "pde_loss": 0.0005045924917794764,
+            "initial_condition_loss": 0.01283916924148798,
+            "boundary_condition_loss": 0.016330109909176826,
+            "validation_loss": 0.010250802151858807
+        },
+        {
+            "update": 229,
+            "total_loss": 0.03484126925468445,
+            "data_loss": 0.010992524214088917,
+            "pde_loss": 0.0006068464717827737,
+            "initial_condition_loss": 0.0113690085709095,
+            "boundary_condition_loss": 0.011872891336679459,
+            "validation_loss": 0.010758412070572376
+        },
+        {
+            "update": 230,
+            "total_loss": 0.03669598698616028,
+            "data_loss": 0.010284502059221268,
+            "pde_loss": 0.0008766389219090343,
+            "initial_condition_loss": 0.012313402257859707,
+            "boundary_condition_loss": 0.013221442699432373,
+            "validation_loss": 0.009865001775324345
+        },
+        {
+            "update": 231,
+            "total_loss": 0.04131205007433891,
+            "data_loss": 0.011401819996535778,
+            "pde_loss": 0.0009040763834491372,
+            "initial_condition_loss": 0.012161865830421448,
+            "boundary_condition_loss": 0.016844287514686584,
+            "validation_loss": 0.00966385193169117
+        },
+        {
+            "update": 232,
+            "total_loss": 0.04206690937280655,
+            "data_loss": 0.011389278806746006,
+            "pde_loss": 0.0006733459304086864,
+            "initial_condition_loss": 0.012424838729202747,
+            "boundary_condition_loss": 0.017579445615410805,
+            "validation_loss": 0.01241777278482914
+        },
+        {
+            "update": 233,
+            "total_loss": 0.037145912647247314,
+            "data_loss": 0.009992936626076698,
+            "pde_loss": 0.000627223402261734,
+            "initial_condition_loss": 0.01309970673173666,
+            "boundary_condition_loss": 0.013426047749817371,
+            "validation_loss": 0.009930464439094067
+        },
+        {
+            "update": 234,
+            "total_loss": 0.03408641368150711,
+            "data_loss": 0.008923647925257683,
+            "pde_loss": 0.0007040929631330073,
+            "initial_condition_loss": 0.01170287188142538,
+            "boundary_condition_loss": 0.012755800038576126,
+            "validation_loss": 0.009853615425527096
+        },
+        {
+            "update": 235,
+            "total_loss": 0.039351463317871094,
+            "data_loss": 0.0092850336804986,
+            "pde_loss": 0.000723952311091125,
+            "initial_condition_loss": 0.012682490982115269,
+            "boundary_condition_loss": 0.016659988090395927,
+            "validation_loss": 0.010480020195245743
+        },
+        {
+            "update": 236,
+            "total_loss": 0.03804447129368782,
+            "data_loss": 0.011002746410667896,
+            "pde_loss": 0.0005917075322940946,
+            "initial_condition_loss": 0.010771410539746284,
+            "boundary_condition_loss": 0.015678606927394867,
+            "validation_loss": 0.009665885008871555
+        },
+        {
+            "update": 237,
+            "total_loss": 0.03841237351298332,
+            "data_loss": 0.0095053156837821,
+            "pde_loss": 0.0006064997287467122,
+            "initial_condition_loss": 0.012022076174616814,
+            "boundary_condition_loss": 0.016278481110930443,
+            "validation_loss": 0.009126266464591026
+        },
+        {
+            "update": 238,
+            "total_loss": 0.03481841832399368,
+            "data_loss": 0.009151815436780453,
+            "pde_loss": 0.0006037528510205448,
+            "initial_condition_loss": 0.009768521413207054,
+            "boundary_condition_loss": 0.015294329263269901,
+            "validation_loss": 0.009474998340010643
+        },
+        {
+            "update": 239,
+            "total_loss": 0.036311157047748566,
+            "data_loss": 0.009030608460307121,
+            "pde_loss": 0.000757453148253262,
+            "initial_condition_loss": 0.012362996116280556,
+            "boundary_condition_loss": 0.014160102233290672,
+            "validation_loss": 0.011022585444152355
+        },
+        {
+            "update": 240,
+            "total_loss": 0.032709959894418716,
+            "data_loss": 0.009028240106999874,
+            "pde_loss": 0.000615590950474143,
+            "initial_condition_loss": 0.010484078899025917,
+            "boundary_condition_loss": 0.012582049705088139,
+            "validation_loss": 0.009069697931408882
+        },
+        {
+            "update": 241,
+            "total_loss": 0.03610599413514137,
+            "data_loss": 0.00926855206489563,
+            "pde_loss": 0.0005870850873179734,
+            "initial_condition_loss": 0.01073415670543909,
+            "boundary_condition_loss": 0.015516199171543121,
+            "validation_loss": 0.008942688815295696
+        },
+        {
+            "update": 242,
+            "total_loss": 0.037491004914045334,
+            "data_loss": 0.008325819857418537,
+            "pde_loss": 0.0004970359150320292,
+            "initial_condition_loss": 0.012720559723675251,
+            "boundary_condition_loss": 0.01594758965075016,
+            "validation_loss": 0.010786249302327633
+        },
+        {
+            "update": 243,
+            "total_loss": 0.030298693105578423,
+            "data_loss": 0.008563177660107613,
+            "pde_loss": 0.0005881329998373985,
+            "initial_condition_loss": 0.00786709226667881,
+            "boundary_condition_loss": 0.013280289247632027,
+            "validation_loss": 0.010280068963766098
+        },
+        {
+            "update": 244,
+            "total_loss": 0.03541705012321472,
+            "data_loss": 0.012192937545478344,
+            "pde_loss": 0.0004232736537232995,
+            "initial_condition_loss": 0.00929536297917366,
+            "boundary_condition_loss": 0.013505473732948303,
+            "validation_loss": 0.009674259461462498
+        },
+        {
+            "update": 245,
+            "total_loss": 0.0441327728331089,
+            "data_loss": 0.009660929441452026,
+            "pde_loss": 0.0004800118913408369,
+            "initial_condition_loss": 0.011523062363266945,
+            "boundary_condition_loss": 0.022468768060207367,
+            "validation_loss": 0.011994961649179459
+        },
+        {
+            "update": 246,
+            "total_loss": 0.036045417189598083,
+            "data_loss": 0.012387994676828384,
+            "pde_loss": 0.00047113446635194123,
+            "initial_condition_loss": 0.009592636488378048,
+            "boundary_condition_loss": 0.013593649491667747,
+            "validation_loss": 0.011212287470698357
+        },
+        {
+            "update": 247,
+            "total_loss": 0.03967713937163353,
+            "data_loss": 0.011836312711238861,
+            "pde_loss": 0.0005291951820254326,
+            "initial_condition_loss": 0.012143068015575409,
+            "boundary_condition_loss": 0.015168563462793827,
+            "validation_loss": 0.009869481436908245
+        },
+        {
+            "update": 248,
+            "total_loss": 0.04196547716856003,
+            "data_loss": 0.00949510745704174,
+            "pde_loss": 0.0004326024791225791,
+            "initial_condition_loss": 0.012874091975390911,
+            "boundary_condition_loss": 0.019163671880960464,
+            "validation_loss": 0.00879292469471693
+        },
+        {
+            "update": 249,
+            "total_loss": 0.0346335843205452,
+            "data_loss": 0.010315579362213612,
+            "pde_loss": 0.0005036125076003373,
+            "initial_condition_loss": 0.011505793780088425,
+            "boundary_condition_loss": 0.01230860035866499,
+            "validation_loss": 0.012160222046077251
+        },
+        {
+            "update": 250,
+            "total_loss": 0.04007391631603241,
+            "data_loss": 0.011513365432620049,
+            "pde_loss": 0.0007646516896784306,
+            "initial_condition_loss": 0.012627718038856983,
+            "boundary_condition_loss": 0.01516818255186081,
+            "validation_loss": 0.008631892502307892
+        },
+        {
+            "update": 251,
+            "total_loss": 0.035768210887908936,
+            "data_loss": 0.007833318784832954,
+            "pde_loss": 0.00043870703666470945,
+            "initial_condition_loss": 0.011358384042978287,
+            "boundary_condition_loss": 0.016137799248099327,
+            "validation_loss": 0.008889708667993546
+        },
+        {
+            "update": 252,
+            "total_loss": 0.03676554188132286,
+            "data_loss": 0.008316034451127052,
+            "pde_loss": 0.0004779658338520676,
+            "initial_condition_loss": 0.010609040036797523,
+            "boundary_condition_loss": 0.017362501472234726,
+            "validation_loss": 0.01089150458574295
+        },
+        {
+            "update": 253,
+            "total_loss": 0.033160846680402756,
+            "data_loss": 0.009456786327064037,
+            "pde_loss": 0.0004689775814767927,
+            "initial_condition_loss": 0.010405749082565308,
+            "boundary_condition_loss": 0.012829332612454891,
+            "validation_loss": 0.00948493741452694
+        },
+        {
+            "update": 254,
+            "total_loss": 0.03184586763381958,
+            "data_loss": 0.009077112190425396,
+            "pde_loss": 0.00042282167123630643,
+            "initial_condition_loss": 0.006881250999867916,
+            "boundary_condition_loss": 0.01546468399465084,
+            "validation_loss": 0.008597776293754578
+        },
+        {
+            "update": 255,
+            "total_loss": 0.034147460013628006,
+            "data_loss": 0.008563925512135029,
+            "pde_loss": 0.0004296881961636245,
+            "initial_condition_loss": 0.008771942928433418,
+            "boundary_condition_loss": 0.01638190448284149,
+            "validation_loss": 0.009432588703930378
+        },
+        {
+            "update": 256,
+            "total_loss": 0.035476721823215485,
+            "data_loss": 0.00833882112056017,
+            "pde_loss": 0.0005520966951735318,
+            "initial_condition_loss": 0.010825464501976967,
+            "boundary_condition_loss": 0.01576033979654312,
+            "validation_loss": 0.009454254992306232
+        },
+        {
+            "update": 257,
+            "total_loss": 0.03157203644514084,
+            "data_loss": 0.007720005698502064,
+            "pde_loss": 0.0003766072331927717,
+            "initial_condition_loss": 0.009539212100207806,
+            "boundary_condition_loss": 0.013936212286353111,
+            "validation_loss": 0.008582528680562973
+        },
+        {
+            "update": 258,
+            "total_loss": 0.03965451940894127,
+            "data_loss": 0.008492163382470608,
+            "pde_loss": 0.0004049187700729817,
+            "initial_condition_loss": 0.01272344309836626,
+            "boundary_condition_loss": 0.018033992499113083,
+            "validation_loss": 0.00882677361369133
+        },
+        {
+            "update": 259,
+            "total_loss": 0.03470918536186218,
+            "data_loss": 0.009711382910609245,
+            "pde_loss": 0.00040323854773305357,
+            "initial_condition_loss": 0.00981237180531025,
+            "boundary_condition_loss": 0.014782191254198551,
+            "validation_loss": 0.00935415644198656
+        },
+        {
+            "update": 260,
+            "total_loss": 0.03615941107273102,
+            "data_loss": 0.009729688987135887,
+            "pde_loss": 0.0003568579850252718,
+            "initial_condition_loss": 0.009823975153267384,
+            "boundary_condition_loss": 0.01624888926744461,
+            "validation_loss": 0.008964139968156815
+        },
+        {
+            "update": 261,
+            "total_loss": 0.03334895148873329,
+            "data_loss": 0.009180106222629547,
+            "pde_loss": 0.000479488488053903,
+            "initial_condition_loss": 0.010324846021831036,
+            "boundary_condition_loss": 0.013364511542022228,
+            "validation_loss": 0.008715489879250526
+        },
+        {
+            "update": 262,
+            "total_loss": 0.034747540950775146,
+            "data_loss": 0.008505238220095634,
+            "pde_loss": 0.0005374004831537604,
+            "initial_condition_loss": 0.010616766288876534,
+            "boundary_condition_loss": 0.015088136307895184,
+            "validation_loss": 0.008800104260444641
+        },
+        {
+            "update": 263,
+            "total_loss": 0.03173137828707695,
+            "data_loss": 0.008882448077201843,
+            "pde_loss": 0.0004378958838060498,
+            "initial_condition_loss": 0.009779748506844044,
+            "boundary_condition_loss": 0.012631285935640335,
+            "validation_loss": 0.009526540525257587
+        },
+        {
+            "update": 264,
+            "total_loss": 0.0354444645345211,
+            "data_loss": 0.008817892521619797,
+            "pde_loss": 0.00039874669164419174,
+            "initial_condition_loss": 0.012834747321903706,
+            "boundary_condition_loss": 0.013393077999353409,
+            "validation_loss": 0.00823399517685175
+        },
+        {
+            "update": 265,
+            "total_loss": 0.03535018861293793,
+            "data_loss": 0.009826233610510826,
+            "pde_loss": 0.00046311135520227253,
+            "initial_condition_loss": 0.011160883121192455,
+            "boundary_condition_loss": 0.013899960555136204,
+            "validation_loss": 0.008260300382971764
+        },
+        {
+            "update": 266,
+            "total_loss": 0.037160903215408325,
+            "data_loss": 0.009832574985921383,
+            "pde_loss": 0.00047247641487047076,
+            "initial_condition_loss": 0.012621101923286915,
+            "boundary_condition_loss": 0.014234750531613827,
+            "validation_loss": 0.009439751505851746
+        },
+        {
+            "update": 267,
+            "total_loss": 0.03546429052948952,
+            "data_loss": 0.008447298780083656,
+            "pde_loss": 0.0003483179025352001,
+            "initial_condition_loss": 0.012131298892199993,
+            "boundary_condition_loss": 0.014537375420331955,
+            "validation_loss": 0.008172156289219856
+        },
+        {
+            "update": 268,
+            "total_loss": 0.0329061895608902,
+            "data_loss": 0.008466335944831371,
+            "pde_loss": 0.0003432138473726809,
+            "initial_condition_loss": 0.010204059071838856,
+            "boundary_condition_loss": 0.013892578892409801,
+            "validation_loss": 0.008163385093212128
+        },
+        {
+            "update": 269,
+            "total_loss": 0.03283596783876419,
+            "data_loss": 0.008187725208699703,
+            "pde_loss": 0.0003656502813100815,
+            "initial_condition_loss": 0.008815547451376915,
+            "boundary_condition_loss": 0.015467045828700066,
+            "validation_loss": 0.009877471253275871
+        },
+        {
+            "update": 270,
+            "total_loss": 0.03543137386441231,
+            "data_loss": 0.010875470004975796,
+            "pde_loss": 0.00037478440208360553,
+            "initial_condition_loss": 0.010616877116262913,
+            "boundary_condition_loss": 0.01356424205005169,
+            "validation_loss": 0.008202296681702137
+        },
+        {
+            "update": 271,
+            "total_loss": 0.03547829017043114,
+            "data_loss": 0.00779422651976347,
+            "pde_loss": 0.0003285040147602558,
+            "initial_condition_loss": 0.011373874731361866,
+            "boundary_condition_loss": 0.015981685370206833,
+            "validation_loss": 0.008644448593258858
+        },
+        {
+            "update": 272,
+            "total_loss": 0.04034508764743805,
+            "data_loss": 0.008451453410089016,
+            "pde_loss": 0.0004158261581324041,
+            "initial_condition_loss": 0.014408420771360397,
+            "boundary_condition_loss": 0.017069384455680847,
+            "validation_loss": 0.010120373219251633
+        },
+        {
+            "update": 273,
+            "total_loss": 0.03625235706567764,
+            "data_loss": 0.010227056220173836,
+            "pde_loss": 0.000793165061622858,
+            "initial_condition_loss": 0.010135547257959843,
+            "boundary_condition_loss": 0.015096588060259819,
+            "validation_loss": 0.009122329764068127
+        },
+        {
+            "update": 274,
+            "total_loss": 0.03030075505375862,
+            "data_loss": 0.008270866237580776,
+            "pde_loss": 0.0004355557030066848,
+            "initial_condition_loss": 0.009190239943563938,
+            "boundary_condition_loss": 0.012404091656208038,
+            "validation_loss": 0.009051349945366383
+        },
+        {
+            "update": 275,
+            "total_loss": 0.03954995796084404,
+            "data_loss": 0.009352593682706356,
+            "pde_loss": 0.00036315692705102265,
+            "initial_condition_loss": 0.01025354489684105,
+            "boundary_condition_loss": 0.01958066038787365,
+            "validation_loss": 0.008520162664353848
+        },
+        {
+            "update": 276,
+            "total_loss": 0.03485896438360214,
+            "data_loss": 0.00826486386358738,
+            "pde_loss": 0.00041960293310694396,
+            "initial_condition_loss": 0.013195199891924858,
+            "boundary_condition_loss": 0.01297929510474205,
+            "validation_loss": 0.00823261123150587
+        },
+        {
+            "update": 277,
+            "total_loss": 0.029141683131456375,
+            "data_loss": 0.007506712339818478,
+            "pde_loss": 0.0002453808265272528,
+            "initial_condition_loss": 0.008469423279166222,
+            "boundary_condition_loss": 0.012920164503157139,
+            "validation_loss": 0.008095928467810154
+        },
+        {
+            "update": 278,
+            "total_loss": 0.03415380418300629,
+            "data_loss": 0.00843674037605524,
+            "pde_loss": 0.0003774573269765824,
+            "initial_condition_loss": 0.011496232822537422,
+            "boundary_condition_loss": 0.013843372464179993,
+            "validation_loss": 0.008324649184942245
+        },
+        {
+            "update": 279,
+            "total_loss": 0.02997600845992565,
+            "data_loss": 0.00818895734846592,
+            "pde_loss": 0.0003801626735366881,
+            "initial_condition_loss": 0.010829235427081585,
+            "boundary_condition_loss": 0.010577653534710407,
+            "validation_loss": 0.008071339689195156
+        },
+        {
+            "update": 280,
+            "total_loss": 0.03574417904019356,
+            "data_loss": 0.006477088201791048,
+            "pde_loss": 0.00035823017242364585,
+            "initial_condition_loss": 0.008369936607778072,
+            "boundary_condition_loss": 0.020538922399282455,
+            "validation_loss": 0.008320584893226624
+        },
+        {
+            "update": 281,
+            "total_loss": 0.027828216552734375,
+            "data_loss": 0.00937741994857788,
+            "pde_loss": 0.00028619193471968174,
+            "initial_condition_loss": 0.008523430675268173,
+            "boundary_condition_loss": 0.009641175158321857,
+            "validation_loss": 0.0086474334821105
+        },
+        {
+            "update": 282,
+            "total_loss": 0.031355299055576324,
+            "data_loss": 0.009674062952399254,
+            "pde_loss": 0.0002910922048613429,
+            "initial_condition_loss": 0.007121835835278034,
+            "boundary_condition_loss": 0.014268310740590096,
+            "validation_loss": 0.007886500097811222
+        },
+        {
+            "update": 283,
+            "total_loss": 0.03114495426416397,
+            "data_loss": 0.00807869154959917,
+            "pde_loss": 0.00030386296566575766,
+            "initial_condition_loss": 0.008784898556768894,
+            "boundary_condition_loss": 0.013977503404021263,
+            "validation_loss": 0.007922431454062462
+        },
+        {
+            "update": 284,
+            "total_loss": 0.034359827637672424,
+            "data_loss": 0.007971031591296196,
+            "pde_loss": 0.000267682655248791,
+            "initial_condition_loss": 0.009781255386769772,
+            "boundary_condition_loss": 0.016339857131242752,
+            "validation_loss": 0.009531863033771515
+        },
+        {
+            "update": 285,
+            "total_loss": 0.03382423520088196,
+            "data_loss": 0.009029065258800983,
+            "pde_loss": 0.00037557067116722465,
+            "initial_condition_loss": 0.010149638168513775,
+            "boundary_condition_loss": 0.014269962906837463,
+            "validation_loss": 0.008288517594337463
+        },
+        {
+            "update": 286,
+            "total_loss": 0.03724415600299835,
+            "data_loss": 0.008996578864753246,
+            "pde_loss": 0.00042616392602212727,
+            "initial_condition_loss": 0.007982403039932251,
+            "boundary_condition_loss": 0.019839011132717133,
+            "validation_loss": 0.007994955405592918
+        },
+        {
+            "update": 287,
+            "total_loss": 0.033610280603170395,
+            "data_loss": 0.007898617535829544,
+            "pde_loss": 0.0003340558323543519,
+            "initial_condition_loss": 0.008958245627582073,
+            "boundary_condition_loss": 0.016419362276792526,
+            "validation_loss": 0.008530997671186924
+        },
+        {
+            "update": 288,
+            "total_loss": 0.029432766139507294,
+            "data_loss": 0.0077921440824866295,
+            "pde_loss": 0.0003031708183698356,
+            "initial_condition_loss": 0.010760672390460968,
+            "boundary_condition_loss": 0.010576778091490269,
+            "validation_loss": 0.009432743303477764
+        },
+        {
+            "update": 289,
+            "total_loss": 0.03027942217886448,
+            "data_loss": 0.008391806855797768,
+            "pde_loss": 0.0003193157317582518,
+            "initial_condition_loss": 0.012024225667119026,
+            "boundary_condition_loss": 0.009544072672724724,
+            "validation_loss": 0.00767853669822216
+        },
+        {
+            "update": 290,
+            "total_loss": 0.030808325856924057,
+            "data_loss": 0.008414819836616516,
+            "pde_loss": 0.000290069030597806,
+            "initial_condition_loss": 0.007967168465256691,
+            "boundary_condition_loss": 0.014136267825961113,
+            "validation_loss": 0.008047985844314098
+        },
+        {
+            "update": 291,
+            "total_loss": 0.03490423783659935,
+            "data_loss": 0.008511381223797798,
+            "pde_loss": 0.00026360899209976196,
+            "initial_condition_loss": 0.010941995307803154,
+            "boundary_condition_loss": 0.015187252312898636,
+            "validation_loss": 0.008984921500086784
+        },
+        {
+            "update": 292,
+            "total_loss": 0.03085055947303772,
+            "data_loss": 0.009091785177588463,
+            "pde_loss": 0.0003129002870991826,
+            "initial_condition_loss": 0.00934117566794157,
+            "boundary_condition_loss": 0.012104698456823826,
+            "validation_loss": 0.009030130691826344
+        },
+        {
+            "update": 293,
+            "total_loss": 0.034713856875896454,
+            "data_loss": 0.010654767043888569,
+            "pde_loss": 0.0002769697748590261,
+            "initial_condition_loss": 0.009307239204645157,
+            "boundary_condition_loss": 0.014474879950284958,
+            "validation_loss": 0.008751243352890015
+        },
+        {
+            "update": 294,
+            "total_loss": 0.04040812328457832,
+            "data_loss": 0.008412211202085018,
+            "pde_loss": 0.00028446235228329897,
+            "initial_condition_loss": 0.011077772825956345,
+            "boundary_condition_loss": 0.020633677020668983,
+            "validation_loss": 0.008376873098313808
+        },
+        {
+            "update": 295,
+            "total_loss": 0.03275141492486,
+            "data_loss": 0.008951038122177124,
+            "pde_loss": 0.00035574068897403777,
+            "initial_condition_loss": 0.011238161474466324,
+            "boundary_condition_loss": 0.012206475250422955,
+            "validation_loss": 0.009215998463332653
+        },
+        {
+            "update": 296,
+            "total_loss": 0.029350323602557182,
+            "data_loss": 0.008562317118048668,
+            "pde_loss": 0.0005093588260933757,
+            "initial_condition_loss": 0.009368469938635826,
+            "boundary_condition_loss": 0.01091017760336399,
+            "validation_loss": 0.007687679026275873
+        },
+        {
+            "update": 297,
+            "total_loss": 0.033664800226688385,
+            "data_loss": 0.009374324232339859,
+            "pde_loss": 0.0003302551922388375,
+            "initial_condition_loss": 0.010514878667891026,
+            "boundary_condition_loss": 0.01344534195959568,
+            "validation_loss": 0.007536272052675486
+        },
+        {
+            "update": 298,
+            "total_loss": 0.030223440378904343,
+            "data_loss": 0.00773360300809145,
+            "pde_loss": 0.00027644980582408607,
+            "initial_condition_loss": 0.0077506122179329395,
+            "boundary_condition_loss": 0.01446277555078268,
+            "validation_loss": 0.008708569221198559
+        },
+        {
+            "update": 299,
+            "total_loss": 0.029442571103572845,
+            "data_loss": 0.010946076363325119,
+            "pde_loss": 0.00032868009293451905,
+            "initial_condition_loss": 0.009932972490787506,
+            "boundary_condition_loss": 0.0082348408177495,
+            "validation_loss": 0.007668924983590841
+        },
+        {
+            "update": 300,
+            "total_loss": 0.03372739255428314,
+            "data_loss": 0.007706824224442244,
+            "pde_loss": 0.0003228518180549145,
+            "initial_condition_loss": 0.009102349169552326,
+            "boundary_condition_loss": 0.016595367342233658,
+            "validation_loss": 0.008052508346736431
+        },
+        {
+            "update": 301,
+            "total_loss": 0.03294193372130394,
+            "data_loss": 0.008940274827182293,
+            "pde_loss": 0.0003273804613854736,
+            "initial_condition_loss": 0.008618112653493881,
+            "boundary_condition_loss": 0.015056164003908634,
+            "validation_loss": 0.008846146985888481
+        },
+        {
+            "update": 302,
+            "total_loss": 0.031718477606773376,
+            "data_loss": 0.00849959347397089,
+            "pde_loss": 0.0002870782045647502,
+            "initial_condition_loss": 0.01112939789891243,
+            "boundary_condition_loss": 0.011802409775555134,
+            "validation_loss": 0.00835611205548048
+        },
+        {
+            "update": 303,
+            "total_loss": 0.03201833739876747,
+            "data_loss": 0.01024348009377718,
+            "pde_loss": 0.000381515477783978,
+            "initial_condition_loss": 0.008837406523525715,
+            "boundary_condition_loss": 0.012555934488773346,
+            "validation_loss": 0.007477322593331337
+        },
+        {
+            "update": 304,
+            "total_loss": 0.03068593144416809,
+            "data_loss": 0.006804716307669878,
+            "pde_loss": 0.0002675036375876516,
+            "initial_condition_loss": 0.009438649751245975,
+            "boundary_condition_loss": 0.014175062999129295,
+            "validation_loss": 0.007346133701503277
+        },
+        {
+            "update": 305,
+            "total_loss": 0.03323965519666672,
+            "data_loss": 0.009167836047708988,
+            "pde_loss": 0.0002496518718544394,
+            "initial_condition_loss": 0.008219094946980476,
+            "boundary_condition_loss": 0.015603073872625828,
+            "validation_loss": 0.010494347661733627
+        },
+        {
+            "update": 306,
+            "total_loss": 0.034725721925497055,
+            "data_loss": 0.008951135911047459,
+            "pde_loss": 0.00031526637030765414,
+            "initial_condition_loss": 0.012692708522081375,
+            "boundary_condition_loss": 0.012766612693667412,
+            "validation_loss": 0.007295094430446625
+        },
+        {
+            "update": 307,
+            "total_loss": 0.028294961899518967,
+            "data_loss": 0.006474870257079601,
+            "pde_loss": 0.0003146463423036039,
+            "initial_condition_loss": 0.0115232327952981,
+            "boundary_condition_loss": 0.009982210583984852,
+            "validation_loss": 0.008376140147447586
+        },
+        {
+            "update": 308,
+            "total_loss": 0.034985169768333435,
+            "data_loss": 0.008791953325271606,
+            "pde_loss": 0.00030377088114619255,
+            "initial_condition_loss": 0.011223173700273037,
+            "boundary_condition_loss": 0.014666270464658737,
+            "validation_loss": 0.009742110967636108
+        },
+        {
+            "update": 309,
+            "total_loss": 0.033266548067331314,
+            "data_loss": 0.00887093786150217,
+            "pde_loss": 0.00035396465682424605,
+            "initial_condition_loss": 0.010780871845781803,
+            "boundary_condition_loss": 0.013260775245726109,
+            "validation_loss": 0.007957721129059792
+        },
+        {
+            "update": 310,
+            "total_loss": 0.027201175689697266,
+            "data_loss": 0.007368207443505526,
+            "pde_loss": 0.00023879190848674625,
+            "initial_condition_loss": 0.007319487165659666,
+            "boundary_condition_loss": 0.012274689972400665,
+            "validation_loss": 0.007677700836211443
+        },
+        {
+            "update": 311,
+            "total_loss": 0.03256109356880188,
+            "data_loss": 0.007904373109340668,
+            "pde_loss": 0.0003189100243616849,
+            "initial_condition_loss": 0.007734701037406921,
+            "boundary_condition_loss": 0.01660311035811901,
+            "validation_loss": 0.007272341754287481
+        },
+        {
+            "update": 312,
+            "total_loss": 0.027755916118621826,
+            "data_loss": 0.006785166449844837,
+            "pde_loss": 0.0002706940285861492,
+            "initial_condition_loss": 0.009175854735076427,
+            "boundary_condition_loss": 0.011524200439453125,
+            "validation_loss": 0.008467175997793674
+        },
+        {
+            "update": 313,
+            "total_loss": 0.033437810838222504,
+            "data_loss": 0.00984952598810196,
+            "pde_loss": 0.0004335539706517011,
+            "initial_condition_loss": 0.009996490553021431,
+            "boundary_condition_loss": 0.013158242218196392,
+            "validation_loss": 0.007243983913213015
+        },
+        {
+            "update": 314,
+            "total_loss": 0.02916419506072998,
+            "data_loss": 0.007366863079369068,
+            "pde_loss": 0.0005450521130114794,
+            "initial_condition_loss": 0.007223380729556084,
+            "boundary_condition_loss": 0.014028901234269142,
+            "validation_loss": 0.007282290607690811
+        },
+        {
+            "update": 315,
+            "total_loss": 0.029883526265621185,
+            "data_loss": 0.007281417492777109,
+            "pde_loss": 0.0004227511817589402,
+            "initial_condition_loss": 0.009083368815481663,
+            "boundary_condition_loss": 0.013095988892018795,
+            "validation_loss": 0.0076313503086566925
+        },
+        {
+            "update": 316,
+            "total_loss": 0.02697279490530491,
+            "data_loss": 0.007539419922977686,
+            "pde_loss": 0.0003405004972591996,
+            "initial_condition_loss": 0.007113249972462654,
+            "boundary_condition_loss": 0.011979624629020691,
+            "validation_loss": 0.007049809210002422
+        },
+        {
+            "update": 317,
+            "total_loss": 0.032745979726314545,
+            "data_loss": 0.008100179024040699,
+            "pde_loss": 0.00026683780015446246,
+            "initial_condition_loss": 0.009331927634775639,
+            "boundary_condition_loss": 0.015047036111354828,
+            "validation_loss": 0.007031028158962727
+        },
+        {
+            "update": 318,
+            "total_loss": 0.03151299059391022,
+            "data_loss": 0.007617425173521042,
+            "pde_loss": 0.00042860914254561067,
+            "initial_condition_loss": 0.009322129189968109,
+            "boundary_condition_loss": 0.01414482668042183,
+            "validation_loss": 0.007570941001176834
+        },
+        {
+            "update": 319,
+            "total_loss": 0.02647111937403679,
+            "data_loss": 0.008235213346779346,
+            "pde_loss": 0.0003289647283963859,
+            "initial_condition_loss": 0.007794241886585951,
+            "boundary_condition_loss": 0.010112698189914227,
+            "validation_loss": 0.007453655358403921
+        },
+        {
+            "update": 320,
+            "total_loss": 0.029329344630241394,
+            "data_loss": 0.008447141386568546,
+            "pde_loss": 0.0003121851186733693,
+            "initial_condition_loss": 0.0073997462168335915,
+            "boundary_condition_loss": 0.0131702721118927,
+            "validation_loss": 0.007307702209800482
+        },
+        {
+            "update": 321,
+            "total_loss": 0.02791137993335724,
+            "data_loss": 0.006946020293980837,
+            "pde_loss": 0.0004845464718528092,
+            "initial_condition_loss": 0.008626444265246391,
+            "boundary_condition_loss": 0.011854368261992931,
+            "validation_loss": 0.007615790236741304
+        },
+        {
+            "update": 322,
+            "total_loss": 0.02970856800675392,
+            "data_loss": 0.007526922971010208,
+            "pde_loss": 0.0007082994561642408,
+            "initial_condition_loss": 0.007425993215292692,
+            "boundary_condition_loss": 0.014047352597117424,
+            "validation_loss": 0.007581709418445826
+        },
+        {
+            "update": 323,
+            "total_loss": 0.030161002650856972,
+            "data_loss": 0.007706029806286097,
+            "pde_loss": 0.0002909561153501272,
+            "initial_condition_loss": 0.009617974981665611,
+            "boundary_condition_loss": 0.01254604198038578,
+            "validation_loss": 0.006895928177982569
+        },
+        {
+            "update": 324,
+            "total_loss": 0.02870161645114422,
+            "data_loss": 0.007414018735289574,
+            "pde_loss": 0.0002844146220013499,
+            "initial_condition_loss": 0.008704552426934242,
+            "boundary_condition_loss": 0.01229863055050373,
+            "validation_loss": 0.007055238820612431
+        },
+        {
+            "update": 325,
+            "total_loss": 0.032951001077890396,
+            "data_loss": 0.006763700861483812,
+            "pde_loss": 0.0002938619290944189,
+            "initial_condition_loss": 0.010806042701005936,
+            "boundary_condition_loss": 0.015087394043803215,
+            "validation_loss": 0.007304975297302008
+        },
+        {
+            "update": 326,
+            "total_loss": 0.029212430119514465,
+            "data_loss": 0.008298586122691631,
+            "pde_loss": 0.0002579928550403565,
+            "initial_condition_loss": 0.008094318211078644,
+            "boundary_condition_loss": 0.012561533600091934,
+            "validation_loss": 0.007184665184468031
+        },
+        {
+            "update": 327,
+            "total_loss": 0.029286600649356842,
+            "data_loss": 0.007294569164514542,
+            "pde_loss": 0.00023798257461749017,
+            "initial_condition_loss": 0.009596280753612518,
+            "boundary_condition_loss": 0.01215776801109314,
+            "validation_loss": 0.006825190503150225
+        },
+        {
+            "update": 328,
+            "total_loss": 0.027520310133695602,
+            "data_loss": 0.007306702900677919,
+            "pde_loss": 0.0002537442196626216,
+            "initial_condition_loss": 0.007932132109999657,
+            "boundary_condition_loss": 0.012027730233967304,
+            "validation_loss": 0.007245308253914118
+        },
+        {
+            "update": 329,
+            "total_loss": 0.028036708012223244,
+            "data_loss": 0.006780048832297325,
+            "pde_loss": 0.0002489030594006181,
+            "initial_condition_loss": 0.007808651775121689,
+            "boundary_condition_loss": 0.013199103064835072,
+            "validation_loss": 0.00674480851739645
+        },
+        {
+            "update": 330,
+            "total_loss": 0.02793981321156025,
+            "data_loss": 0.0072732046246528625,
+            "pde_loss": 0.00024074414977803826,
+            "initial_condition_loss": 0.008887427859008312,
+            "boundary_condition_loss": 0.011538436636328697,
+            "validation_loss": 0.007069248240441084
+        },
+        {
+            "update": 331,
+            "total_loss": 0.02968357503414154,
+            "data_loss": 0.006990964058786631,
+            "pde_loss": 0.00032937672222033143,
+            "initial_condition_loss": 0.009656275622546673,
+            "boundary_condition_loss": 0.012706958688795567,
+            "validation_loss": 0.006743408273905516
+        },
+        {
+            "update": 332,
+            "total_loss": 0.031161407008767128,
+            "data_loss": 0.006899272557348013,
+            "pde_loss": 0.00023577084357384592,
+            "initial_condition_loss": 0.007815620861947536,
+            "boundary_condition_loss": 0.01621074229478836,
+            "validation_loss": 0.006962914951145649
+        },
+        {
+            "update": 333,
+            "total_loss": 0.026094742119312286,
+            "data_loss": 0.006206921301782131,
+            "pde_loss": 0.0002902200212702155,
+            "initial_condition_loss": 0.007954930886626244,
+            "boundary_condition_loss": 0.011642668396234512,
+            "validation_loss": 0.007918410003185272
+        },
+        {
+            "update": 334,
+            "total_loss": 0.032132700085639954,
+            "data_loss": 0.008272926323115826,
+            "pde_loss": 0.00037918705493211746,
+            "initial_condition_loss": 0.009773938916623592,
+            "boundary_condition_loss": 0.013706645928323269,
+            "validation_loss": 0.006741662044078112
+        },
+        {
+            "update": 335,
+            "total_loss": 0.02853841707110405,
+            "data_loss": 0.007024356629699469,
+            "pde_loss": 0.0002135632385034114,
+            "initial_condition_loss": 0.008579620160162449,
+            "boundary_condition_loss": 0.01272087637335062,
+            "validation_loss": 0.006656893063336611
+        },
+        {
+            "update": 336,
+            "total_loss": 0.03016979619860649,
+            "data_loss": 0.006483020260930061,
+            "pde_loss": 0.00024617553572170436,
+            "initial_condition_loss": 0.00785139575600624,
+            "boundary_condition_loss": 0.015589204616844654,
+            "validation_loss": 0.008115902543067932
+        },
+        {
+            "update": 337,
+            "total_loss": 0.03147035092115402,
+            "data_loss": 0.007176470011472702,
+            "pde_loss": 0.00024237025354523212,
+            "initial_condition_loss": 0.00946751143783331,
+            "boundary_condition_loss": 0.01458399835973978,
+            "validation_loss": 0.006692192982882261
+        },
+        {
+            "update": 338,
+            "total_loss": 0.02776263654232025,
+            "data_loss": 0.006749463267624378,
+            "pde_loss": 0.00022245370200835168,
+            "initial_condition_loss": 0.008207935839891434,
+            "boundary_condition_loss": 0.01258278451859951,
+            "validation_loss": 0.006675515789538622
+        },
+        {
+            "update": 339,
+            "total_loss": 0.030317172408103943,
+            "data_loss": 0.006914100609719753,
+            "pde_loss": 0.00029504825943149626,
+            "initial_condition_loss": 0.009725078009068966,
+            "boundary_condition_loss": 0.013382944278419018,
+            "validation_loss": 0.007084994111210108
+        },
+        {
+            "update": 340,
+            "total_loss": 0.025530284270644188,
+            "data_loss": 0.006524147465825081,
+            "pde_loss": 0.00045536900870501995,
+            "initial_condition_loss": 0.007395980879664421,
+            "boundary_condition_loss": 0.011154786683619022,
+            "validation_loss": 0.008536800742149353
+        },
+        {
+            "update": 341,
+            "total_loss": 0.026289798319339752,
+            "data_loss": 0.006549057550728321,
+            "pde_loss": 0.0003725590941030532,
+            "initial_condition_loss": 0.008030867204070091,
+            "boundary_condition_loss": 0.011337315663695335,
+            "validation_loss": 0.0067032440565526485
+        },
+        {
+            "update": 342,
+            "total_loss": 0.026554953306913376,
+            "data_loss": 0.006406397558748722,
+            "pde_loss": 0.00029185667517594993,
+            "initial_condition_loss": 0.00849911943078041,
+            "boundary_condition_loss": 0.011357580311596394,
+            "validation_loss": 0.006646011024713516
+        },
+        {
+            "update": 343,
+            "total_loss": 0.0270847175270319,
+            "data_loss": 0.007323058787733316,
+            "pde_loss": 0.0005198954604566097,
+            "initial_condition_loss": 0.005525604356080294,
+            "boundary_condition_loss": 0.013716158457100391,
+            "validation_loss": 0.00776585191488266
+        },
+        {
+            "update": 344,
+            "total_loss": 0.029318826273083687,
+            "data_loss": 0.007262109313160181,
+            "pde_loss": 0.00032994989305734634,
+            "initial_condition_loss": 0.010104851797223091,
+            "boundary_condition_loss": 0.01162191666662693,
+            "validation_loss": 0.0067014796659350395
+        },
+        {
+            "update": 345,
+            "total_loss": 0.024188783019781113,
+            "data_loss": 0.006481820717453957,
+            "pde_loss": 0.0002553534577600658,
+            "initial_condition_loss": 0.0073806485161185265,
+            "boundary_condition_loss": 0.010070960968732834,
+            "validation_loss": 0.006774470210075378
+        },
+        {
+            "update": 346,
+            "total_loss": 0.02897578477859497,
+            "data_loss": 0.00715830409899354,
+            "pde_loss": 0.00029784353682771325,
+            "initial_condition_loss": 0.007502714637666941,
+            "boundary_condition_loss": 0.014016922563314438,
+            "validation_loss": 0.008187275379896164
+        },
+        {
+            "update": 347,
+            "total_loss": 0.029333684593439102,
+            "data_loss": 0.008233223110437393,
+            "pde_loss": 0.00037947745295241475,
+            "initial_condition_loss": 0.007342048920691013,
+            "boundary_condition_loss": 0.013378935866057873,
+            "validation_loss": 0.007000824902206659
+        },
+        {
+            "update": 348,
+            "total_loss": 0.029267314821481705,
+            "data_loss": 0.007616311311721802,
+            "pde_loss": 0.00022853922564536333,
+            "initial_condition_loss": 0.0082930913195014,
+            "boundary_condition_loss": 0.013129372149705887,
+            "validation_loss": 0.006638366263359785
+        },
+        {
+            "update": 349,
+            "total_loss": 0.029548443853855133,
+            "data_loss": 0.006367113906890154,
+            "pde_loss": 0.0002473838976584375,
+            "initial_condition_loss": 0.008611191064119339,
+            "boundary_condition_loss": 0.014322756789624691,
+            "validation_loss": 0.006393378134816885
+        },
+        {
+            "update": 350,
+            "total_loss": 0.025932423770427704,
+            "data_loss": 0.007145109586417675,
+            "pde_loss": 0.0003130932163912803,
+            "initial_condition_loss": 0.005795550066977739,
+            "boundary_condition_loss": 0.012678670696914196,
+            "validation_loss": 0.007275132462382317
+        },
+        {
+            "update": 351,
+            "total_loss": 0.025776416063308716,
+            "data_loss": 0.00828444305807352,
+            "pde_loss": 0.00022761948639526963,
+            "initial_condition_loss": 0.007008650340139866,
+            "boundary_condition_loss": 0.010255703702569008,
+            "validation_loss": 0.00671073142439127
+        },
+        {
+            "update": 352,
+            "total_loss": 0.024523483589291573,
+            "data_loss": 0.0066389967687428,
+            "pde_loss": 0.00023661427258048207,
+            "initial_condition_loss": 0.0056165228597819805,
+            "boundary_condition_loss": 0.012031350284814835,
+            "validation_loss": 0.006460611708462238
+        },
+        {
+            "update": 353,
+            "total_loss": 0.03035244159400463,
+            "data_loss": 0.00710161542519927,
+            "pde_loss": 0.00033984187757596374,
+            "initial_condition_loss": 0.00855681300163269,
+            "boundary_condition_loss": 0.014354171231389046,
+            "validation_loss": 0.0066795810125768185
+        },
+        {
+            "update": 354,
+            "total_loss": 0.025438431650400162,
+            "data_loss": 0.006463043391704559,
+            "pde_loss": 0.0003977517772000283,
+            "initial_condition_loss": 0.006768021732568741,
+            "boundary_condition_loss": 0.011809615418314934,
+            "validation_loss": 0.006442328914999962
+        },
+        {
+            "update": 355,
+            "total_loss": 0.029401488602161407,
+            "data_loss": 0.006523605436086655,
+            "pde_loss": 0.00021333408949431032,
+            "initial_condition_loss": 0.008305549621582031,
+            "boundary_condition_loss": 0.014358998276293278,
+            "validation_loss": 0.007966607809066772
+        },
+        {
+            "update": 356,
+            "total_loss": 0.02727993205189705,
+            "data_loss": 0.008360006846487522,
+            "pde_loss": 0.00022183937835507095,
+            "initial_condition_loss": 0.00924442894756794,
+            "boundary_condition_loss": 0.009453656151890755,
+            "validation_loss": 0.006548883393406868
+        },
+        {
+            "update": 357,
+            "total_loss": 0.02783614583313465,
+            "data_loss": 0.007341768126934767,
+            "pde_loss": 0.00028251699404791,
+            "initial_condition_loss": 0.008448644541203976,
+            "boundary_condition_loss": 0.011763215996325016,
+            "validation_loss": 0.0067233494482934475
+        },
+        {
+            "update": 358,
+            "total_loss": 0.027764495462179184,
+            "data_loss": 0.006504821591079235,
+            "pde_loss": 0.00035558390663936734,
+            "initial_condition_loss": 0.006127495318651199,
+            "boundary_condition_loss": 0.014776593074202538,
+            "validation_loss": 0.008296016603708267
+        },
+        {
+            "update": 359,
+            "total_loss": 0.03131997585296631,
+            "data_loss": 0.009091624058783054,
+            "pde_loss": 0.00020558203686960042,
+            "initial_condition_loss": 0.009308245033025742,
+            "boundary_condition_loss": 0.012714523822069168,
+            "validation_loss": 0.006559041794389486
+        },
+        {
+            "update": 360,
+            "total_loss": 0.025392593815922737,
+            "data_loss": 0.006508525460958481,
+            "pde_loss": 0.0003281493845861405,
+            "initial_condition_loss": 0.00543320132419467,
+            "boundary_condition_loss": 0.01312271784991026,
+            "validation_loss": 0.006495144683867693
+        },
+        {
+            "update": 361,
+            "total_loss": 0.025592967867851257,
+            "data_loss": 0.006067578215152025,
+            "pde_loss": 0.0004027012619189918,
+            "initial_condition_loss": 0.005770216695964336,
+            "boundary_condition_loss": 0.0133524714037776,
+            "validation_loss": 0.006935158744454384
+        },
+        {
+            "update": 362,
+            "total_loss": 0.022641314193606377,
+            "data_loss": 0.0064185247756540775,
+            "pde_loss": 0.000428118888521567,
+            "initial_condition_loss": 0.007235933095216751,
+            "boundary_condition_loss": 0.00855873804539442,
+            "validation_loss": 0.007548115681856871
+        },
+        {
+            "update": 363,
+            "total_loss": 0.031280118972063065,
+            "data_loss": 0.008441192097961903,
+            "pde_loss": 0.0002550114586483687,
+            "initial_condition_loss": 0.010524075478315353,
+            "boundary_condition_loss": 0.012059839442372322,
+            "validation_loss": 0.006754373665899038
+        },
+        {
+            "update": 364,
+            "total_loss": 0.030109025537967682,
+            "data_loss": 0.006048459559679031,
+            "pde_loss": 0.0003209188289474696,
+            "initial_condition_loss": 0.007942941971123219,
+            "boundary_condition_loss": 0.015796706080436707,
+            "validation_loss": 0.006210185121744871
+        },
+        {
+            "update": 365,
+            "total_loss": 0.022084131836891174,
+            "data_loss": 0.00638878857716918,
+            "pde_loss": 0.0002957471879199147,
+            "initial_condition_loss": 0.00657909968867898,
+            "boundary_condition_loss": 0.008820496499538422,
+            "validation_loss": 0.007600388955324888
+        },
+        {
+            "update": 366,
+            "total_loss": 0.02921947091817856,
+            "data_loss": 0.007332083769142628,
+            "pde_loss": 0.0002536370884627104,
+            "initial_condition_loss": 0.009453714825212955,
+            "boundary_condition_loss": 0.012180035933852196,
+            "validation_loss": 0.006396223790943623
+        },
+        {
+            "update": 367,
+            "total_loss": 0.02747734822332859,
+            "data_loss": 0.0063537489622831345,
+            "pde_loss": 0.00029694149270653725,
+            "initial_condition_loss": 0.006540381349623203,
+            "boundary_condition_loss": 0.014286275953054428,
+            "validation_loss": 0.006256168708205223
+        },
+        {
+            "update": 368,
+            "total_loss": 0.02657678909599781,
+            "data_loss": 0.00658424710854888,
+            "pde_loss": 0.00028063333593308926,
+            "initial_condition_loss": 0.007552000693976879,
+            "boundary_condition_loss": 0.012159908190369606,
+            "validation_loss": 0.006302786059677601
+        },
+        {
+            "update": 369,
+            "total_loss": 0.021385706961154938,
+            "data_loss": 0.006376081146299839,
+            "pde_loss": 0.0002238553570350632,
+            "initial_condition_loss": 0.005711011588573456,
+            "boundary_condition_loss": 0.009074758738279343,
+            "validation_loss": 0.0069182212464511395
+        },
+        {
+            "update": 370,
+            "total_loss": 0.026781320571899414,
+            "data_loss": 0.007842044346034527,
+            "pde_loss": 0.00024128812947310507,
+            "initial_condition_loss": 0.008762863464653492,
+            "boundary_condition_loss": 0.009935122914612293,
+            "validation_loss": 0.006262810435146093
+        },
+        {
+            "update": 371,
+            "total_loss": 0.028685159981250763,
+            "data_loss": 0.006037390790879726,
+            "pde_loss": 0.00022033958521205932,
+            "initial_condition_loss": 0.00916681531816721,
+            "boundary_condition_loss": 0.013260613195598125,
+            "validation_loss": 0.006127809640020132
+        },
+        {
+            "update": 372,
+            "total_loss": 0.02483869343996048,
+            "data_loss": 0.006752242334187031,
+            "pde_loss": 0.00028059491887688637,
+            "initial_condition_loss": 0.0072212135419249535,
+            "boundary_condition_loss": 0.010584642179310322,
+            "validation_loss": 0.006364630535244942
+        },
+        {
+            "update": 373,
+            "total_loss": 0.023742325603961945,
+            "data_loss": 0.00612807460129261,
+            "pde_loss": 0.00028904262580908835,
+            "initial_condition_loss": 0.006989594548940659,
+            "boundary_condition_loss": 0.01033561397343874,
+            "validation_loss": 0.006972874514758587
+        },
+        {
+            "update": 374,
+            "total_loss": 0.026082618162035942,
+            "data_loss": 0.0062357415445148945,
+            "pde_loss": 0.0004416492593009025,
+            "initial_condition_loss": 0.007040873635560274,
+            "boundary_condition_loss": 0.012364353984594345,
+            "validation_loss": 0.006395056378096342
+        },
+        {
+            "update": 375,
+            "total_loss": 0.026354802772402763,
+            "data_loss": 0.006866971030831337,
+            "pde_loss": 0.0002786996483337134,
+            "initial_condition_loss": 0.006263005081564188,
+            "boundary_condition_loss": 0.01294612605124712,
+            "validation_loss": 0.006534959189593792
+        },
+        {
+            "update": 376,
+            "total_loss": 0.02970120683312416,
+            "data_loss": 0.0075570764020085335,
+            "pde_loss": 0.00028019436285831034,
+            "initial_condition_loss": 0.008117693476378918,
+            "boundary_condition_loss": 0.013746242970228195,
+            "validation_loss": 0.006521415896713734
+        },
+        {
+            "update": 377,
+            "total_loss": 0.02723833918571472,
+            "data_loss": 0.005932494532316923,
+            "pde_loss": 0.000348115514498204,
+            "initial_condition_loss": 0.00822017714381218,
+            "boundary_condition_loss": 0.012737550772726536,
+            "validation_loss": 0.006577086169272661
+        },
+        {
+            "update": 378,
+            "total_loss": 0.02466731145977974,
+            "data_loss": 0.006178811192512512,
+            "pde_loss": 0.00028910516994073987,
+            "initial_condition_loss": 0.006043928675353527,
+            "boundary_condition_loss": 0.012155466713011265,
+            "validation_loss": 0.006534782238304615
+        },
+        {
+            "update": 379,
+            "total_loss": 0.026926346123218536,
+            "data_loss": 0.007142467889934778,
+            "pde_loss": 0.00021803961135447025,
+            "initial_condition_loss": 0.007133075967431068,
+            "boundary_condition_loss": 0.01243276335299015,
+            "validation_loss": 0.0060997335240244865
+        },
+        {
+            "update": 380,
+            "total_loss": 0.024672523140907288,
+            "data_loss": 0.005642998963594437,
+            "pde_loss": 0.0003481919120531529,
+            "initial_condition_loss": 0.006893215700984001,
+            "boundary_condition_loss": 0.011788117699325085,
+            "validation_loss": 0.007114794570952654
+        },
+        {
+            "update": 381,
+            "total_loss": 0.024793965741991997,
+            "data_loss": 0.007381902541965246,
+            "pde_loss": 0.0002908353344537318,
+            "initial_condition_loss": 0.007528586313128471,
+            "boundary_condition_loss": 0.009592642076313496,
+            "validation_loss": 0.006385566666722298
+        },
+        {
+            "update": 382,
+            "total_loss": 0.02677585929632187,
+            "data_loss": 0.005955482833087444,
+            "pde_loss": 0.0002004376146942377,
+            "initial_condition_loss": 0.007731424178928137,
+            "boundary_condition_loss": 0.012888514436781406,
+            "validation_loss": 0.005911745596677065
+        },
+        {
+            "update": 383,
+            "total_loss": 0.02463969774544239,
+            "data_loss": 0.0056352815590798855,
+            "pde_loss": 0.00022456306032836437,
+            "initial_condition_loss": 0.006910962983965874,
+            "boundary_condition_loss": 0.011868888512253761,
+            "validation_loss": 0.006184268277138472
+        },
+        {
+            "update": 384,
+            "total_loss": 0.022122370079159737,
+            "data_loss": 0.004966316279023886,
+            "pde_loss": 0.0002497571986168623,
+            "initial_condition_loss": 0.005201256368309259,
+            "boundary_condition_loss": 0.011705039069056511,
+            "validation_loss": 0.006132477428764105
+        },
+        {
+            "update": 385,
+            "total_loss": 0.030154697597026825,
+            "data_loss": 0.00656708050519228,
+            "pde_loss": 0.00025611897581256926,
+            "initial_condition_loss": 0.007711879909038544,
+            "boundary_condition_loss": 0.015619619749486446,
+            "validation_loss": 0.005892555695027113
+        },
+        {
+            "update": 386,
+            "total_loss": 0.024271227419376373,
+            "data_loss": 0.00600739661604166,
+            "pde_loss": 0.00022792071104049683,
+            "initial_condition_loss": 0.005378845613449812,
+            "boundary_condition_loss": 0.012657065875828266,
+            "validation_loss": 0.006299597676843405
+        },
+        {
+            "update": 387,
+            "total_loss": 0.023183541372418404,
+            "data_loss": 0.006420904770493507,
+            "pde_loss": 0.00021495124383363873,
+            "initial_condition_loss": 0.007975639775395393,
+            "boundary_condition_loss": 0.008572044782340527,
+            "validation_loss": 0.006222440395504236
+        },
+        {
+            "update": 388,
+            "total_loss": 0.028557701036334038,
+            "data_loss": 0.0071555245667696,
+            "pde_loss": 0.00024547564680688083,
+            "initial_condition_loss": 0.008230816572904587,
+            "boundary_condition_loss": 0.012925884686410427,
+            "validation_loss": 0.005904150661081076
+        },
+        {
+            "update": 389,
+            "total_loss": 0.023522336035966873,
+            "data_loss": 0.005398419685661793,
+            "pde_loss": 0.00020136342209298164,
+            "initial_condition_loss": 0.008410118520259857,
+            "boundary_condition_loss": 0.00951243657618761,
+            "validation_loss": 0.005876512732356787
+        },
+        {
+            "update": 390,
+            "total_loss": 0.023029077798128128,
+            "data_loss": 0.006328057497739792,
+            "pde_loss": 0.0001693727244855836,
+            "initial_condition_loss": 0.007412052247673273,
+            "boundary_condition_loss": 0.009119595400989056,
+            "validation_loss": 0.006158468779176474
+        },
+        {
+            "update": 391,
+            "total_loss": 0.0263800248503685,
+            "data_loss": 0.006184581201523542,
+            "pde_loss": 0.00025282055139541626,
+            "initial_condition_loss": 0.007227202877402306,
+            "boundary_condition_loss": 0.012715419754385948,
+            "validation_loss": 0.0064452039077878
+        },
+        {
+            "update": 392,
+            "total_loss": 0.023559099063277245,
+            "data_loss": 0.00669941445812583,
+            "pde_loss": 0.00029552343767136335,
+            "initial_condition_loss": 0.007268887013196945,
+            "boundary_condition_loss": 0.009295273572206497,
+            "validation_loss": 0.005779815837740898
+        },
+        {
+            "update": 393,
+            "total_loss": 0.026247242465615273,
+            "data_loss": 0.006743303034454584,
+            "pde_loss": 0.0002416897186776623,
+            "initial_condition_loss": 0.007016731891781092,
+            "boundary_condition_loss": 0.01224551908671856,
+            "validation_loss": 0.005955731496214867
+        },
+        {
+            "update": 394,
+            "total_loss": 0.02343025431036949,
+            "data_loss": 0.006556665990501642,
+            "pde_loss": 0.0002728584222495556,
+            "initial_condition_loss": 0.005558825563639402,
+            "boundary_condition_loss": 0.011041904799640179,
+            "validation_loss": 0.006560286972671747
+        },
+        {
+            "update": 395,
+            "total_loss": 0.023789316415786743,
+            "data_loss": 0.006695479620248079,
+            "pde_loss": 0.0002342514635529369,
+            "initial_condition_loss": 0.008166668936610222,
+            "boundary_condition_loss": 0.008692915551364422,
+            "validation_loss": 0.005745755974203348
+        },
+        {
+            "update": 396,
+            "total_loss": 0.022183721885085106,
+            "data_loss": 0.005406072363257408,
+            "pde_loss": 0.00023253650579135865,
+            "initial_condition_loss": 0.006822036579251289,
+            "boundary_condition_loss": 0.009723076596856117,
+            "validation_loss": 0.0058091613464057446
+        },
+        {
+            "update": 397,
+            "total_loss": 0.024010326713323593,
+            "data_loss": 0.005485596600919962,
+            "pde_loss": 0.00021033475059084594,
+            "initial_condition_loss": 0.007316348608583212,
+            "boundary_condition_loss": 0.010998046956956387,
+            "validation_loss": 0.00640803761780262
+        },
+        {
+            "update": 398,
+            "total_loss": 0.02220446802675724,
+            "data_loss": 0.005892484914511442,
+            "pde_loss": 0.0002360207145102322,
+            "initial_condition_loss": 0.008604136295616627,
+            "boundary_condition_loss": 0.007471825461834669,
+            "validation_loss": 0.006098744459450245
+        },
+        {
+            "update": 399,
+            "total_loss": 0.024181973189115524,
+            "data_loss": 0.006321718916296959,
+            "pde_loss": 0.00022351955703925341,
+            "initial_condition_loss": 0.004395006224513054,
+            "boundary_condition_loss": 0.013241728767752647,
+            "validation_loss": 0.005878572352230549
+        },
+        {
+            "update": 400,
+            "total_loss": 0.02285962924361229,
+            "data_loss": 0.004980885423719883,
+            "pde_loss": 0.0002770159044303,
+            "initial_condition_loss": 0.006983343977481127,
+            "boundary_condition_loss": 0.01061838399618864,
+            "validation_loss": 0.005767782684415579
+        },
+        {
+            "update": 401,
+            "total_loss": 0.021863706409931183,
+            "data_loss": 0.005067975260317326,
+            "pde_loss": 0.00022308863117359579,
+            "initial_condition_loss": 0.007563804741948843,
+            "boundary_condition_loss": 0.009008836932480335,
+            "validation_loss": 0.006921026390045881
+        },
+        {
+            "update": 402,
+            "total_loss": 0.027966972440481186,
+            "data_loss": 0.00683792307972908,
+            "pde_loss": 0.0002498120302334428,
+            "initial_condition_loss": 0.009443825110793114,
+            "boundary_condition_loss": 0.011435411870479584,
+            "validation_loss": 0.005575852934271097
+        },
+        {
+            "update": 403,
+            "total_loss": 0.024446427822113037,
+            "data_loss": 0.005580390803515911,
+            "pde_loss": 0.0003259179356973618,
+            "initial_condition_loss": 0.0057790097780525684,
+            "boundary_condition_loss": 0.012761110439896584,
+            "validation_loss": 0.0055916341952979565
+        },
+        {
+            "update": 404,
+            "total_loss": 0.02349354326725006,
+            "data_loss": 0.005656936205923557,
+            "pde_loss": 0.0005425154813565314,
+            "initial_condition_loss": 0.005720717832446098,
+            "boundary_condition_loss": 0.011573374271392822,
+            "validation_loss": 0.006077948492020369
+        },
+        {
+            "update": 405,
+            "total_loss": 0.024503571912646294,
+            "data_loss": 0.006462723016738892,
+            "pde_loss": 0.0003884245816152543,
+            "initial_condition_loss": 0.006694238632917404,
+            "boundary_condition_loss": 0.010958186350762844,
+            "validation_loss": 0.005543150939047337
+        },
+        {
+            "update": 406,
+            "total_loss": 0.023518260568380356,
+            "data_loss": 0.005476544611155987,
+            "pde_loss": 0.0002087546745315194,
+            "initial_condition_loss": 0.006289780139923096,
+            "boundary_condition_loss": 0.011543182656168938,
+            "validation_loss": 0.0056258756667375565
+        },
+        {
+            "update": 407,
+            "total_loss": 0.024403482675552368,
+            "data_loss": 0.005910045467317104,
+            "pde_loss": 0.0004440864722710103,
+            "initial_condition_loss": 0.007084534503519535,
+            "boundary_condition_loss": 0.010964815504848957,
+            "validation_loss": 0.005898740608245134
+        },
+        {
+            "update": 408,
+            "total_loss": 0.02612225152552128,
+            "data_loss": 0.006848866119980812,
+            "pde_loss": 0.00021628073591273278,
+            "initial_condition_loss": 0.007809581235051155,
+            "boundary_condition_loss": 0.011247523128986359,
+            "validation_loss": 0.005484426859766245
+        },
+        {
+            "update": 409,
+            "total_loss": 0.021419554948806763,
+            "data_loss": 0.0054345885291695595,
+            "pde_loss": 0.00024399715766776353,
+            "initial_condition_loss": 0.006750371772795916,
+            "boundary_condition_loss": 0.008990597911179066,
+            "validation_loss": 0.005539095960557461
+        },
+        {
+            "update": 410,
+            "total_loss": 0.02363327518105507,
+            "data_loss": 0.00660280603915453,
+            "pde_loss": 0.00048573146341368556,
+            "initial_condition_loss": 0.006773557513952255,
+            "boundary_condition_loss": 0.009771179407835007,
+            "validation_loss": 0.005870402324944735
+        },
+        {
+            "update": 411,
+            "total_loss": 0.021633662283420563,
+            "data_loss": 0.005759615451097488,
+            "pde_loss": 0.0006761025288142264,
+            "initial_condition_loss": 0.006596838124096394,
+            "boundary_condition_loss": 0.008601106703281403,
+            "validation_loss": 0.006203160621225834
+        },
+        {
+            "update": 412,
+            "total_loss": 0.02515411004424095,
+            "data_loss": 0.006167230196297169,
+            "pde_loss": 0.00046500618918798864,
+            "initial_condition_loss": 0.006565455347299576,
+            "boundary_condition_loss": 0.011956417001783848,
+            "validation_loss": 0.005581593606621027
+        },
+        {
+            "update": 413,
+            "total_loss": 0.020733170211315155,
+            "data_loss": 0.006126484367996454,
+            "pde_loss": 0.00035524461418390274,
+            "initial_condition_loss": 0.005443853791803122,
+            "boundary_condition_loss": 0.008807588368654251,
+            "validation_loss": 0.005467567127197981
+        },
+        {
+            "update": 414,
+            "total_loss": 0.026003601029515266,
+            "data_loss": 0.006542283575981855,
+            "pde_loss": 0.00044734650873579085,
+            "initial_condition_loss": 0.0059342654421925545,
+            "boundary_condition_loss": 0.013079704716801643,
+            "validation_loss": 0.005772772710770369
+        },
+        {
+            "update": 415,
+            "total_loss": 0.023220624774694443,
+            "data_loss": 0.0059264106675982475,
+            "pde_loss": 0.0005699304747395217,
+            "initial_condition_loss": 0.005658640526235104,
+            "boundary_condition_loss": 0.011065642349421978,
+            "validation_loss": 0.005404100753366947
+        },
+        {
+            "update": 416,
+            "total_loss": 0.023768838495016098,
+            "data_loss": 0.005317256320267916,
+            "pde_loss": 0.00021867253235541284,
+            "initial_condition_loss": 0.007941407151520252,
+            "boundary_condition_loss": 0.010291503742337227,
+            "validation_loss": 0.005667261779308319
+        },
+        {
+            "update": 417,
+            "total_loss": 0.020951353013515472,
+            "data_loss": 0.005508509464561939,
+            "pde_loss": 0.0002641623723320663,
+            "initial_condition_loss": 0.006583456415683031,
+            "boundary_condition_loss": 0.008595223538577557,
+            "validation_loss": 0.005535915028303862
+        },
+        {
+            "update": 418,
+            "total_loss": 0.023536641150712967,
+            "data_loss": 0.005021319724619389,
+            "pde_loss": 0.00036766030825674534,
+            "initial_condition_loss": 0.0072943647392094135,
+            "boundary_condition_loss": 0.010853298008441925,
+            "validation_loss": 0.0057180169969797134
+        },
+        {
+            "update": 419,
+            "total_loss": 0.02321096882224083,
+            "data_loss": 0.0044832369312644005,
+            "pde_loss": 0.0002811721642501652,
+            "initial_condition_loss": 0.006142076104879379,
+            "boundary_condition_loss": 0.012304482981562614,
+            "validation_loss": 0.006192146334797144
+        },
+        {
+            "update": 420,
+            "total_loss": 0.025623884052038193,
+            "data_loss": 0.007075900677591562,
+            "pde_loss": 0.00018268261919729412,
+            "initial_condition_loss": 0.008677899837493896,
+            "boundary_condition_loss": 0.009687401354312897,
+            "validation_loss": 0.0057440390810370445
+        },
+        {
+            "update": 421,
+            "total_loss": 0.02326061949133873,
+            "data_loss": 0.005774524994194508,
+            "pde_loss": 0.0004461312491912395,
+            "initial_condition_loss": 0.007438408210873604,
+            "boundary_condition_loss": 0.00960155576467514,
+            "validation_loss": 0.005424967035651207
+        },
+        {
+            "update": 422,
+            "total_loss": 0.021500682458281517,
+            "data_loss": 0.005463052541017532,
+            "pde_loss": 0.00023022881941869855,
+            "initial_condition_loss": 0.005747206509113312,
+            "boundary_condition_loss": 0.010060194879770279,
+            "validation_loss": 0.006136798765510321
+        },
+        {
+            "update": 423,
+            "total_loss": 0.023884467780590057,
+            "data_loss": 0.005979476496577263,
+            "pde_loss": 0.00030580529710277915,
+            "initial_condition_loss": 0.007299245800822973,
+            "boundary_condition_loss": 0.010299940593540668,
+            "validation_loss": 0.005500597879290581
+        },
+        {
+            "update": 424,
+            "total_loss": 0.022620772942900658,
+            "data_loss": 0.0057182926684618,
+            "pde_loss": 0.0005765963578596711,
+            "initial_condition_loss": 0.006773272529244423,
+            "boundary_condition_loss": 0.009552611038088799,
+            "validation_loss": 0.005328829865902662
+        },
+        {
+            "update": 425,
+            "total_loss": 0.023155096918344498,
+            "data_loss": 0.005013023037463427,
+            "pde_loss": 0.0003833693917840719,
+            "initial_condition_loss": 0.007692510262131691,
+            "boundary_condition_loss": 0.010066194459795952,
+            "validation_loss": 0.0059073809534311295
+        },
+        {
+            "update": 426,
+            "total_loss": 0.022937016561627388,
+            "data_loss": 0.006543541327118874,
+            "pde_loss": 0.0002583408204372972,
+            "initial_condition_loss": 0.006112002767622471,
+            "boundary_condition_loss": 0.010023131966590881,
+            "validation_loss": 0.0052366130985319614
+        },
+        {
+            "update": 427,
+            "total_loss": 0.019803358241915703,
+            "data_loss": 0.005066181067377329,
+            "pde_loss": 0.00036153141991235316,
+            "initial_condition_loss": 0.00558831449598074,
+            "boundary_condition_loss": 0.00878733117133379,
+            "validation_loss": 0.00530436122789979
+        },
+        {
+            "update": 428,
+            "total_loss": 0.024569576606154442,
+            "data_loss": 0.005944391246885061,
+            "pde_loss": 0.0003081092145293951,
+            "initial_condition_loss": 0.005884127225726843,
+            "boundary_condition_loss": 0.012432949617505074,
+            "validation_loss": 0.005448114592581987
+        },
+        {
+            "update": 429,
+            "total_loss": 0.021347766742110252,
+            "data_loss": 0.0053751529194414616,
+            "pde_loss": 0.0002839686057996005,
+            "initial_condition_loss": 0.006815842352807522,
+            "boundary_condition_loss": 0.008872803300619125,
+            "validation_loss": 0.006289887707680464
+        },
+        {
+            "update": 430,
+            "total_loss": 0.020837649703025818,
+            "data_loss": 0.007100516930222511,
+            "pde_loss": 0.00042898429092019796,
+            "initial_condition_loss": 0.006452526431530714,
+            "boundary_condition_loss": 0.0068556214682757854,
+            "validation_loss": 0.005275252275168896
+        },
+        {
+            "update": 431,
+            "total_loss": 0.02186110056936741,
+            "data_loss": 0.005585361737757921,
+            "pde_loss": 0.00030783022521063685,
+            "initial_condition_loss": 0.005676671862602234,
+            "boundary_condition_loss": 0.010291237384080887,
+            "validation_loss": 0.00538587523624301
+        },
+        {
+            "update": 432,
+            "total_loss": 0.020568829029798508,
+            "data_loss": 0.005438279360532761,
+            "pde_loss": 0.0002353293530177325,
+            "initial_condition_loss": 0.006585670635104179,
+            "boundary_condition_loss": 0.00830954872071743,
+            "validation_loss": 0.005612023640424013
+        },
+        {
+            "update": 433,
+            "total_loss": 0.022692441940307617,
+            "data_loss": 0.006625097244977951,
+            "pde_loss": 0.0003252234891988337,
+            "initial_condition_loss": 0.007235591299831867,
+            "boundary_condition_loss": 0.008506529033184052,
+            "validation_loss": 0.00504144374281168
+        },
+        {
+            "update": 434,
+            "total_loss": 0.020825691521167755,
+            "data_loss": 0.005585609935224056,
+            "pde_loss": 0.000259274645941332,
+            "initial_condition_loss": 0.006147841457277536,
+            "boundary_condition_loss": 0.008832965046167374,
+            "validation_loss": 0.005166982766240835
+        },
+        {
+            "update": 435,
+            "total_loss": 0.020546456798911095,
+            "data_loss": 0.005366572644561529,
+            "pde_loss": 0.00022032138076610863,
+            "initial_condition_loss": 0.006190093699842691,
+            "boundary_condition_loss": 0.008769468404352665,
+            "validation_loss": 0.005019651260226965
+        },
+        {
+            "update": 436,
+            "total_loss": 0.02317962236702442,
+            "data_loss": 0.004517400171607733,
+            "pde_loss": 0.0002399842778686434,
+            "initial_condition_loss": 0.006130852736532688,
+            "boundary_condition_loss": 0.012291384860873222,
+            "validation_loss": 0.005174385383725166
+        },
+        {
+            "update": 437,
+            "total_loss": 0.020222410559654236,
+            "data_loss": 0.004756448790431023,
+            "pde_loss": 0.00023580933338962495,
+            "initial_condition_loss": 0.006270273122936487,
+            "boundary_condition_loss": 0.008959880098700523,
+            "validation_loss": 0.005356444977223873
+        },
+        {
+            "update": 438,
+            "total_loss": 0.01810166984796524,
+            "data_loss": 0.00487196771427989,
+            "pde_loss": 0.00021580826432909817,
+            "initial_condition_loss": 0.004940461833029985,
+            "boundary_condition_loss": 0.008073431439697742,
+            "validation_loss": 0.005298470612615347
+        },
+        {
+            "update": 439,
+            "total_loss": 0.024518677964806557,
+            "data_loss": 0.005163360387086868,
+            "pde_loss": 0.00028250040486454964,
+            "initial_condition_loss": 0.007313133217394352,
+            "boundary_condition_loss": 0.0117596834897995,
+            "validation_loss": 0.005941446404904127
+        },
+        {
+            "update": 440,
+            "total_loss": 0.02371027134358883,
+            "data_loss": 0.006325795780867338,
+            "pde_loss": 0.00022128228738438338,
+            "initial_condition_loss": 0.005840818863362074,
+            "boundary_condition_loss": 0.011322373524308205,
+            "validation_loss": 0.005411181598901749
+        },
+        {
+            "update": 441,
+            "total_loss": 0.022026024758815765,
+            "data_loss": 0.005789410322904587,
+            "pde_loss": 0.0003708526201080531,
+            "initial_condition_loss": 0.006460112985223532,
+            "boundary_condition_loss": 0.009405648335814476,
+            "validation_loss": 0.007162903901189566
+        },
+        {
+            "update": 442,
+            "total_loss": 0.026675719767808914,
+            "data_loss": 0.006663882173597813,
+            "pde_loss": 0.0004209951148368418,
+            "initial_condition_loss": 0.009567376226186752,
+            "boundary_condition_loss": 0.010023465380072594,
+            "validation_loss": 0.005240799859166145
+        },
+        {
+            "update": 443,
+            "total_loss": 0.02166156843304634,
+            "data_loss": 0.00490667624399066,
+            "pde_loss": 0.0002630786329973489,
+            "initial_condition_loss": 0.0063010407611727715,
+            "boundary_condition_loss": 0.010190771892666817,
+            "validation_loss": 0.00523250550031662
+        },
+        {
+            "update": 444,
+            "total_loss": 0.02228461764752865,
+            "data_loss": 0.005227180663496256,
+            "pde_loss": 0.00021528505021706223,
+            "initial_condition_loss": 0.005715852603316307,
+            "boundary_condition_loss": 0.011126300320029259,
+            "validation_loss": 0.005959969945251942
+        },
+        {
+            "update": 445,
+            "total_loss": 0.02334519848227501,
+            "data_loss": 0.005870193243026733,
+            "pde_loss": 0.0002525903983041644,
+            "initial_condition_loss": 0.00626220740377903,
+            "boundary_condition_loss": 0.010960206389427185,
+            "validation_loss": 0.00504462793469429
+        },
+        {
+            "update": 446,
+            "total_loss": 0.022211488336324692,
+            "data_loss": 0.005613158456981182,
+            "pde_loss": 0.0002479160320945084,
+            "initial_condition_loss": 0.005494443234056234,
+            "boundary_condition_loss": 0.010855970904231071,
+            "validation_loss": 0.004970679059624672
+        },
+        {
+            "update": 447,
+            "total_loss": 0.022112226113677025,
+            "data_loss": 0.00511172553524375,
+            "pde_loss": 0.00036269534029997885,
+            "initial_condition_loss": 0.006513651460409164,
+            "boundary_condition_loss": 0.010124153457581997,
+            "validation_loss": 0.0049189007841050625
+        },
+        {
+            "update": 448,
+            "total_loss": 0.0222784336656332,
+            "data_loss": 0.005412120372056961,
+            "pde_loss": 0.00025875860592350364,
+            "initial_condition_loss": 0.005693923216313124,
+            "boundary_condition_loss": 0.01091363187879324,
+            "validation_loss": 0.005567786283791065
+        },
+        {
+            "update": 449,
+            "total_loss": 0.02264874055981636,
+            "data_loss": 0.005727022420614958,
+            "pde_loss": 0.0003579211770556867,
+            "initial_condition_loss": 0.006852786056697369,
+            "boundary_condition_loss": 0.009711011312901974,
+            "validation_loss": 0.004988858476281166
+        },
+        {
+            "update": 450,
+            "total_loss": 0.019821487367153168,
+            "data_loss": 0.004919365979731083,
+            "pde_loss": 0.000265926297288388,
+            "initial_condition_loss": 0.006804933305829763,
+            "boundary_condition_loss": 0.007831261493265629,
+            "validation_loss": 0.005880195647478104
+        },
+        {
+            "update": 451,
+            "total_loss": 0.025442708283662796,
+            "data_loss": 0.005481225438416004,
+            "pde_loss": 0.00025387475034222007,
+            "initial_condition_loss": 0.007896819151937962,
+            "boundary_condition_loss": 0.011810790747404099,
+            "validation_loss": 0.006130152381956577
+        },
+        {
+            "update": 452,
+            "total_loss": 0.02120654471218586,
+            "data_loss": 0.006981022655963898,
+            "pde_loss": 0.00034097989555448294,
+            "initial_condition_loss": 0.0050049033015966415,
+            "boundary_condition_loss": 0.008879638276994228,
+            "validation_loss": 0.006713060662150383
+        },
+        {
+            "update": 453,
+            "total_loss": 0.02158227190375328,
+            "data_loss": 0.005871208384633064,
+            "pde_loss": 0.0002663128834683448,
+            "initial_condition_loss": 0.006865262053906918,
+            "boundary_condition_loss": 0.008579487912356853,
+            "validation_loss": 0.005688291974365711
+        },
+        {
+            "update": 454,
+            "total_loss": 0.023509297519922256,
+            "data_loss": 0.005935878027230501,
+            "pde_loss": 0.00027168766246177256,
+            "initial_condition_loss": 0.006509716156870127,
+            "boundary_condition_loss": 0.010792015120387077,
+            "validation_loss": 0.005420680623501539
+        },
+        {
+            "update": 455,
+            "total_loss": 0.023210283368825912,
+            "data_loss": 0.006755865179002285,
+            "pde_loss": 0.00034904544008895755,
+            "initial_condition_loss": 0.006896264851093292,
+            "boundary_condition_loss": 0.009209106676280499,
+            "validation_loss": 0.0073212324641644955
+        },
+        {
+            "update": 456,
+            "total_loss": 0.02386186458170414,
+            "data_loss": 0.0064742728136479855,
+            "pde_loss": 0.0002958600234705955,
+            "initial_condition_loss": 0.008241306990385056,
+            "boundary_condition_loss": 0.008850425481796265,
+            "validation_loss": 0.005946656689047813
+        },
+        {
+            "update": 457,
+            "total_loss": 0.025486119091510773,
+            "data_loss": 0.00684079434722662,
+            "pde_loss": 0.00030323173268698156,
+            "initial_condition_loss": 0.006458765361458063,
+            "boundary_condition_loss": 0.01188332587480545,
+            "validation_loss": 0.006692137569189072
+        },
+        {
+            "update": 458,
+            "total_loss": 0.025930989533662796,
+            "data_loss": 0.0074446615763008595,
+            "pde_loss": 0.00022593536414206028,
+            "initial_condition_loss": 0.006226757541298866,
+            "boundary_condition_loss": 0.012033635750412941,
+            "validation_loss": 0.004845858085900545
+        },
+        {
+            "update": 459,
+            "total_loss": 0.019171753898262978,
+            "data_loss": 0.004830116871744394,
+            "pde_loss": 0.0002642492181621492,
+            "initial_condition_loss": 0.005054480396211147,
+            "boundary_condition_loss": 0.0090229082852602,
+            "validation_loss": 0.008406835608184338
+        },
+        {
+            "update": 460,
+            "total_loss": 0.026929212734103203,
+            "data_loss": 0.009208844974637032,
+            "pde_loss": 0.00036341752274893224,
+            "initial_condition_loss": 0.007663758005946875,
+            "boundary_condition_loss": 0.00969319324940443,
+            "validation_loss": 0.005007100757211447
+        },
+        {
+            "update": 461,
+            "total_loss": 0.021025706082582474,
+            "data_loss": 0.004817065317183733,
+            "pde_loss": 0.0002948127512354404,
+            "initial_condition_loss": 0.005607316270470619,
+            "boundary_condition_loss": 0.010306512005627155,
+            "validation_loss": 0.0064510987140238285
+        },
+        {
+            "update": 462,
+            "total_loss": 0.025495819747447968,
+            "data_loss": 0.006310747005045414,
+            "pde_loss": 0.00023296978906728327,
+            "initial_condition_loss": 0.006418983452022076,
+            "boundary_condition_loss": 0.01253311987966299,
+            "validation_loss": 0.005820950958877802
+        },
+        {
+            "update": 463,
+            "total_loss": 0.02018352597951889,
+            "data_loss": 0.005097144283354282,
+            "pde_loss": 0.00023167954350356013,
+            "initial_condition_loss": 0.006463945377618074,
+            "boundary_condition_loss": 0.008390756323933601,
+            "validation_loss": 0.006702922750264406
+        },
+        {
+            "update": 464,
+            "total_loss": 0.02253669872879982,
+            "data_loss": 0.007431528531014919,
+            "pde_loss": 0.00029059668304398656,
+            "initial_condition_loss": 0.006712194066494703,
+            "boundary_condition_loss": 0.00810237880796194,
+            "validation_loss": 0.005452898796647787
+        },
+        {
+            "update": 465,
+            "total_loss": 0.02358398213982582,
+            "data_loss": 0.005635650362819433,
+            "pde_loss": 0.0002270365075673908,
+            "initial_condition_loss": 0.0070704007521271706,
+            "boundary_condition_loss": 0.010650893673300743,
+            "validation_loss": 0.005536812357604504
+        },
+        {
+            "update": 466,
+            "total_loss": 0.023912064731121063,
+            "data_loss": 0.005256750620901585,
+            "pde_loss": 0.0002692830457817763,
+            "initial_condition_loss": 0.006228484213352203,
+            "boundary_condition_loss": 0.012157546356320381,
+            "validation_loss": 0.006891615688800812
+        },
+        {
+            "update": 467,
+            "total_loss": 0.022924836724996567,
+            "data_loss": 0.007246068213135004,
+            "pde_loss": 0.00026516473735682666,
+            "initial_condition_loss": 0.00726864580065012,
+            "boundary_condition_loss": 0.008144957944750786,
+            "validation_loss": 0.005414800718426704
+        },
+        {
+            "update": 468,
+            "total_loss": 0.02169044315814972,
+            "data_loss": 0.005631064064800739,
+            "pde_loss": 0.000255985272815451,
+            "initial_condition_loss": 0.006852845195680857,
+            "boundary_condition_loss": 0.008950547315180302,
+            "validation_loss": 0.005537376273423433
+        },
+        {
+            "update": 469,
+            "total_loss": 0.02190522849559784,
+            "data_loss": 0.005491106770932674,
+            "pde_loss": 0.00029262155294418335,
+            "initial_condition_loss": 0.0059582688845694065,
+            "boundary_condition_loss": 0.010163231752812862,
+            "validation_loss": 0.004829344339668751
+        },
+        {
+            "update": 470,
+            "total_loss": 0.01846255734562874,
+            "data_loss": 0.004593063145875931,
+            "pde_loss": 0.0002911830088123679,
+            "initial_condition_loss": 0.005262680351734161,
+            "boundary_condition_loss": 0.008315631188452244,
+            "validation_loss": 0.006441676989197731
+        },
+        {
+            "update": 471,
+            "total_loss": 0.021170223131775856,
+            "data_loss": 0.006109739188104868,
+            "pde_loss": 0.0003167051763739437,
+            "initial_condition_loss": 0.007058294489979744,
+            "boundary_condition_loss": 0.007685485295951366,
+            "validation_loss": 0.004670943133533001
+        },
+        {
+            "update": 472,
+            "total_loss": 0.01819452829658985,
+            "data_loss": 0.004575710278004408,
+            "pde_loss": 0.0002976145769935101,
+            "initial_condition_loss": 0.005126187577843666,
+            "boundary_condition_loss": 0.008195016533136368,
+            "validation_loss": 0.005128851160407066
+        },
+        {
+            "update": 473,
+            "total_loss": 0.021158911287784576,
+            "data_loss": 0.005166216287761927,
+            "pde_loss": 0.00031125740497373044,
+            "initial_condition_loss": 0.005785458255559206,
+            "boundary_condition_loss": 0.00989598035812378,
+            "validation_loss": 0.005162450019270182
+        },
+        {
+            "update": 474,
+            "total_loss": 0.020268354564905167,
+            "data_loss": 0.0056490059942007065,
+            "pde_loss": 0.00029213534435257316,
+            "initial_condition_loss": 0.004693232011049986,
+            "boundary_condition_loss": 0.009633980691432953,
+            "validation_loss": 0.005260906647890806
+        },
+        {
+            "update": 475,
+            "total_loss": 0.022480446845293045,
+            "data_loss": 0.006186450831592083,
+            "pde_loss": 0.0002755927271209657,
+            "initial_condition_loss": 0.0058710891753435135,
+            "boundary_condition_loss": 0.01014731265604496,
+            "validation_loss": 0.005176530219614506
+        },
+        {
+            "update": 476,
+            "total_loss": 0.019064657390117645,
+            "data_loss": 0.005226132459938526,
+            "pde_loss": 0.00026827084366232157,
+            "initial_condition_loss": 0.00712908711284399,
+            "boundary_condition_loss": 0.006441166158765554,
+            "validation_loss": 0.0051277438178658485
+        },
+        {
+            "update": 477,
+            "total_loss": 0.02080579288303852,
+            "data_loss": 0.0052118306048214436,
+            "pde_loss": 0.0003001503355335444,
+            "initial_condition_loss": 0.006506969686597586,
+            "boundary_condition_loss": 0.008786843158304691,
+            "validation_loss": 0.004988144617527723
+        },
+        {
+            "update": 478,
+            "total_loss": 0.01739651896059513,
+            "data_loss": 0.004723748657852411,
+            "pde_loss": 0.00031216390198096633,
+            "initial_condition_loss": 0.0046826633624732494,
+            "boundary_condition_loss": 0.007677943911403418,
+            "validation_loss": 0.00628117099404335
+        },
+        {
+            "update": 479,
+            "total_loss": 0.022049499675631523,
+            "data_loss": 0.00633779913187027,
+            "pde_loss": 0.0003564465732779354,
+            "initial_condition_loss": 0.005890761502087116,
+            "boundary_condition_loss": 0.009464492090046406,
+            "validation_loss": 0.004819948226213455
+        },
+        {
+            "update": 480,
+            "total_loss": 0.02174064889550209,
+            "data_loss": 0.005393140483647585,
+            "pde_loss": 0.0002579315332695842,
+            "initial_condition_loss": 0.005543198436498642,
+            "boundary_condition_loss": 0.010546378791332245,
+            "validation_loss": 0.005279346369206905
+        },
+        {
+            "update": 481,
+            "total_loss": 0.023337379097938538,
+            "data_loss": 0.005096758715808392,
+            "pde_loss": 0.00028813962126150727,
+            "initial_condition_loss": 0.007043182849884033,
+            "boundary_condition_loss": 0.010909299366176128,
+            "validation_loss": 0.006116807926446199
+        },
+        {
+            "update": 482,
+            "total_loss": 0.021992571651935577,
+            "data_loss": 0.00487581267952919,
+            "pde_loss": 0.0002865414717234671,
+            "initial_condition_loss": 0.007954944856464863,
+            "boundary_condition_loss": 0.008875273168087006,
+            "validation_loss": 0.005480172578245401
+        },
+        {
+            "update": 483,
+            "total_loss": 0.02002193219959736,
+            "data_loss": 0.0049187373369932175,
+            "pde_loss": 0.00026291952235624194,
+            "initial_condition_loss": 0.006138078402727842,
+            "boundary_condition_loss": 0.00870219711214304,
+            "validation_loss": 0.00576420733705163
+        },
+        {
+            "update": 484,
+            "total_loss": 0.023506363853812218,
+            "data_loss": 0.006802914664149284,
+            "pde_loss": 0.00027961443993262947,
+            "initial_condition_loss": 0.005561733152717352,
+            "boundary_condition_loss": 0.01086210273206234,
+            "validation_loss": 0.005204714834690094
+        },
+        {
+            "update": 485,
+            "total_loss": 0.01853945292532444,
+            "data_loss": 0.005224750377237797,
+            "pde_loss": 0.00026400081696920097,
+            "initial_condition_loss": 0.005669537466019392,
+            "boundary_condition_loss": 0.0073811644688248634,
+            "validation_loss": 0.006417625118046999
+        },
+        {
+            "update": 486,
+            "total_loss": 0.023109562695026398,
+            "data_loss": 0.006616013124585152,
+            "pde_loss": 0.00029077602084726095,
+            "initial_condition_loss": 0.007093684282153845,
+            "boundary_condition_loss": 0.009109089151024818,
+            "validation_loss": 0.005465162452310324
+        },
+        {
+            "update": 487,
+            "total_loss": 0.02224150486290455,
+            "data_loss": 0.005540539976209402,
+            "pde_loss": 0.0002664707717485726,
+            "initial_condition_loss": 0.006663310341536999,
+            "boundary_condition_loss": 0.00977118220180273,
+            "validation_loss": 0.005198369733989239
+        },
+        {
+            "update": 488,
+            "total_loss": 0.0206681527197361,
+            "data_loss": 0.0057062748819589615,
+            "pde_loss": 0.00028177566127851605,
+            "initial_condition_loss": 0.006101141218096018,
+            "boundary_condition_loss": 0.008578960783779621,
+            "validation_loss": 0.006381469313055277
+        },
+        {
+            "update": 489,
+            "total_loss": 0.023524049669504166,
+            "data_loss": 0.006518231704831123,
+            "pde_loss": 0.00040634674951434135,
+            "initial_condition_loss": 0.008190717548131943,
+            "boundary_condition_loss": 0.008408753201365471,
+            "validation_loss": 0.0062059336341917515
+        },
+        {
+            "update": 490,
+            "total_loss": 0.023269765079021454,
+            "data_loss": 0.006248083431273699,
+            "pde_loss": 0.0003227547858841717,
+            "initial_condition_loss": 0.005410006269812584,
+            "boundary_condition_loss": 0.011288920417428017,
+            "validation_loss": 0.005394396837800741
+        },
+        {
+            "update": 491,
+            "total_loss": 0.022597499191761017,
+            "data_loss": 0.0048414068296551704,
+            "pde_loss": 0.00023429462453350425,
+            "initial_condition_loss": 0.0059308554045856,
+            "boundary_condition_loss": 0.011590943671762943,
+            "validation_loss": 0.004574740771204233
+        },
+        {
+            "update": 492,
+            "total_loss": 0.01786583662033081,
+            "data_loss": 0.004498480819165707,
+            "pde_loss": 0.00035621007555164397,
+            "initial_condition_loss": 0.005554587114602327,
+            "boundary_condition_loss": 0.007456557359546423,
+            "validation_loss": 0.006052101496607065
+        },
+        {
+            "update": 493,
+            "total_loss": 0.024261776357889175,
+            "data_loss": 0.006691248156130314,
+            "pde_loss": 0.0002863680711016059,
+            "initial_condition_loss": 0.008637593127787113,
+            "boundary_condition_loss": 0.008646568283438683,
+            "validation_loss": 0.0047631775960326195
+        },
+        {
+            "update": 494,
+            "total_loss": 0.018166137859225273,
+            "data_loss": 0.004274178761988878,
+            "pde_loss": 0.00031930621480569243,
+            "initial_condition_loss": 0.005787150003015995,
+            "boundary_condition_loss": 0.007785503286868334,
+            "validation_loss": 0.004634563811123371
+        },
+        {
+            "update": 495,
+            "total_loss": 0.01824149116873741,
+            "data_loss": 0.005337657872587442,
+            "pde_loss": 0.0002786799450404942,
+            "initial_condition_loss": 0.005530949681997299,
+            "boundary_condition_loss": 0.007094204425811768,
+            "validation_loss": 0.004699744749814272
+        },
+        {
+            "update": 496,
+            "total_loss": 0.0170762799680233,
+            "data_loss": 0.0038618086837232113,
+            "pde_loss": 0.00031107920221984386,
+            "initial_condition_loss": 0.004899763502180576,
+            "boundary_condition_loss": 0.008003627881407738,
+            "validation_loss": 0.005615951493382454
+        },
+        {
+            "update": 497,
+            "total_loss": 0.01922532729804516,
+            "data_loss": 0.005025045946240425,
+            "pde_loss": 0.0004975609481334686,
+            "initial_condition_loss": 0.006032231263816357,
+            "boundary_condition_loss": 0.007670489139854908,
+            "validation_loss": 0.005457249470055103
+        },
+        {
+            "update": 498,
+            "total_loss": 0.018750369548797607,
+            "data_loss": 0.0053420523181557655,
+            "pde_loss": 0.00036147586070001125,
+            "initial_condition_loss": 0.005400794092565775,
+            "boundary_condition_loss": 0.007646048441529274,
+            "validation_loss": 0.004887885879725218
+        },
+        {
+            "update": 499,
+            "total_loss": 0.019866757094860077,
+            "data_loss": 0.0050052860751748085,
+            "pde_loss": 0.0002403945691185072,
+            "initial_condition_loss": 0.005617471877485514,
+            "boundary_condition_loss": 0.009003604762256145,
+            "validation_loss": 0.0045957742258906364
+        },
+        {
+            "update": 500,
+            "total_loss": 0.0199136920273304,
+            "data_loss": 0.004769768565893173,
+            "pde_loss": 0.0003325153375044465,
+            "initial_condition_loss": 0.005915770307183266,
+            "boundary_condition_loss": 0.008895638398826122,
+            "validation_loss": 0.005167111288756132
+        }
+    ]
+}

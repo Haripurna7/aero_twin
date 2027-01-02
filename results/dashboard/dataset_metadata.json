@@ -1,0 +1,46 @@
+{
+    "project": "AeroTwin",
+    "source_file": "thermal_dataset.pt",
+    "sample_count": 10000,
+    "training_samples": 8000,
+    "validation_samples": 2000,
+    "training_random_seed": 42,
+    "inputs": {
+        "variable_names": [
+            "X",
+            "Y",
+            "Z",
+            "tau"
+        ],
+        "dimension": 4,
+        "shape": [
+            10000,
+            4
+        ],
+        "dtype": "torch.float32",
+        "observed_minimum": 2.205371856689453e-06,
+        "observed_maximum": 0.9999793171882629,
+        "coordinate_domain": [
+            0.0,
+            1.0
+        ]
+    },
+    "target": {
+        "name": "u",
+        "description": "Normalized dimensionless temperature from the analytical 3D transient heat-conduction solution.",
+        "dimension": 1,
+        "shape": [
+            10000,
+            1
+        ],
+        "dtype": "torch.float32",
+        "observed_minimum": 1.3051014775555814e-06,
+        "observed_maximum": 0.9843270778656006
+    },
+    "generation": {
+        "random_seed": 42,
+        "diffusion": 0.0030232183166720413,
+        "sampling": "Uniform torch.rand samples over [0, 1]^4.",
+        "settings_verified": true
+    }
+}

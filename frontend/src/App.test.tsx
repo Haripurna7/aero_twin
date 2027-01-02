@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import App from "./App";
 import {
   datasetMetadataFixture,
@@ -257,6 +257,12 @@ describe("dashboard", () => {
     expect(screen.getByText("Measured values by training seed")).toBeInTheDocument();
     expect(screen.getByText("Documented limitations")).toBeInTheDocument();
     expect(screen.getByText("The comparison does not establish statistical significance.")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Turbine blade thermal field" })).toBeInTheDocument();
+    expect(screen.getByText(/not a CAD-specific turbine simulation/)).toBeInTheDocument();
+    const fieldSelector = await screen.findByRole("combobox", { name: "Temperature field" });
+    expect(fieldSelector).toHaveValue("analytical");
+    fireEvent.change(fieldSelector, { target: { value: "ml" } });
+    expect(fieldSelector).toHaveValue("ml");
     expect(screen.getByRole("link", { name: "Prediction errors" })).toHaveAttribute(
       "href",
       "#prediction-errors",

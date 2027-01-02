@@ -1,0 +1,331 @@
+{
+    "report": "AeroTwin PINN experiment report",
+    "source_files": {
+        "model_comparison": "results/evaluations/model_comparison.json",
+        "robustness": "results/robustness_evaluation/robustness_summary.json",
+        "prediction_error_distribution": "results/prediction_error_distribution.json"
+    },
+    "model_comparison": {
+        "evaluation_reference": "Analytical heat-equation solution",
+        "evaluation_samples": 5000,
+        "evaluation_seed": 2026,
+        "models": [
+            {
+                "model": "baseline",
+                "epochs": 500,
+                "dataset_samples": 10000,
+                "training_seed": 42,
+                "loss_weights": {
+                    "pde": 1.0,
+                    "initial": 1.0,
+                    "boundary": 1.0
+                },
+                "sampling_configuration": null,
+                "independent_prediction_metrics": {
+                    "mae": 0.059088464826345444,
+                    "rmse": 0.07365844398736954,
+                    "max_absolute_error": 0.30485665798187256,
+                    "relative_l2_error": 0.21309661865234375
+                },
+                "final_validation_loss": 0.005167111288756132
+            },
+            {
+                "model": "experiment_A",
+                "epochs": 500,
+                "dataset_samples": 10000,
+                "training_seed": 42,
+                "loss_weights": {
+                    "pde": 1.0,
+                    "initial": 5.0,
+                    "boundary": 5.0
+                },
+                "sampling_configuration": null,
+                "independent_prediction_metrics": {
+                    "mae": 0.07361273467540741,
+                    "rmse": 0.09083949029445648,
+                    "max_absolute_error": 0.3177091181278229,
+                    "relative_l2_error": 0.26280203461647034
+                },
+                "final_validation_loss": 0.008038252592086792
+            },
+            {
+                "model": "experiment_B",
+                "epochs": 500,
+                "dataset_samples": 10000,
+                "training_seed": 42,
+                "loss_weights": {
+                    "pde": 1.0,
+                    "initial": 10.0,
+                    "boundary": 10.0
+                },
+                "sampling_configuration": null,
+                "independent_prediction_metrics": {
+                    "mae": 0.08176472038030624,
+                    "rmse": 0.10297919064760208,
+                    "max_absolute_error": 0.3183106780052185,
+                    "relative_l2_error": 0.29792261123657227
+                },
+                "final_validation_loss": 0.010443507693707943
+            },
+            {
+                "model": "experiment_C_adaptive",
+                "epochs": 500,
+                "dataset_samples": 10000,
+                "training_seed": 42,
+                "loss_weights": {
+                    "pde": 1.0,
+                    "initial": 1.0,
+                    "boundary": 1.0
+                },
+                "sampling_configuration": {
+                    "learning_rate": 0.001,
+                    "batch_size": 256,
+                    "n_pde": 256,
+                    "n_pde_candidates": 1024,
+                    "adaptive_fraction": 0.75,
+                    "exploration_fraction": 0.25,
+                    "n_initial": 128,
+                    "n_boundary": 128,
+                    "lambda_pde": 1.0,
+                    "lambda_ic": 1.0,
+                    "lambda_bc": 1.0
+                },
+                "independent_prediction_metrics": {
+                    "mae": 0.06485236436128616,
+                    "rmse": 0.08153489977121353,
+                    "max_absolute_error": 0.3496492803096771,
+                    "relative_l2_error": 0.23588348925113678
+                },
+                "final_validation_loss": 0.006296089384704828
+            }
+        ]
+    },
+    "robustness": {
+        "training_seeds": [
+            42,
+            2026,
+            7
+        ],
+        "configuration": {
+            "epochs": 500,
+            "learning_rate": 0.001,
+            "batch_size": 256,
+            "n_pde": 256,
+            "n_initial": 128,
+            "n_boundary": 128,
+            "dataset_samples": 10000,
+            "validation_fraction": 0.2,
+            "experiment_C": {
+                "n_pde_candidates": 1024,
+                "adaptive_fraction": 0.75
+            }
+        },
+        "statistics": {
+            "baseline": {
+                "mae": {
+                    "mean": 0.05088491986195246,
+                    "standard_deviation": 0.016828842065104575,
+                    "median": 0.05837549269199371,
+                    "minimum": 0.03161132335662842,
+                    "maximum": 0.06266794353723526,
+                    "coefficient_of_variation": 0.3307235642850603
+                },
+                "rmse": {
+                    "mean": 0.06388121098279953,
+                    "standard_deviation": 0.021180253655191477,
+                    "median": 0.07239847630262375,
+                    "minimum": 0.03976822644472122,
+                    "maximum": 0.07947693020105362,
+                    "coefficient_of_variation": 0.3315568588844443
+                },
+                "max_absolute_error": {
+                    "mean": 0.3163191229104996,
+                    "standard_deviation": 0.10325262124685926,
+                    "median": 0.2962779402732849,
+                    "minimum": 0.22455628216266632,
+                    "maximum": 0.4281231462955475,
+                    "coefficient_of_variation": 0.32641915637858515
+                },
+                "relative_l2_error": {
+                    "mean": 0.1872574562827746,
+                    "standard_deviation": 0.06208648246275449,
+                    "median": 0.21222445368766785,
+                    "minimum": 0.11657414585351944,
+                    "maximum": 0.23297376930713654,
+                    "coefficient_of_variation": 0.3315567972310734
+                },
+                "validation_loss": {
+                    "mean": 0.004348934589264293,
+                    "standard_deviation": 0.0024918139008813013,
+                    "median": 0.005167111288756132,
+                    "minimum": 0.001550897373817861,
+                    "maximum": 0.006328795105218887,
+                    "coefficient_of_variation": 0.5729711150479364
+                }
+            },
+            "experiment_C_adaptive": {
+                "mae": {
+                    "mean": 0.051675066351890564,
+                    "standard_deviation": 0.017492690711648218,
+                    "median": 0.060111671686172485,
+                    "minimum": 0.03156299144029617,
+                    "maximum": 0.06335053592920303,
+                    "coefficient_of_variation": 0.3385131736944202
+                },
+                "rmse": {
+                    "mean": 0.06500423451264699,
+                    "standard_deviation": 0.021293970903883627,
+                    "median": 0.07519654184579849,
+                    "minimum": 0.04052972048521042,
+                    "maximum": 0.07928644120693207,
+                    "coefficient_of_variation": 0.32757821184311847
+                },
+                "max_absolute_error": {
+                    "mean": 0.35219160715738934,
+                    "standard_deviation": 0.09034517763356642,
+                    "median": 0.35339027643203735,
+                    "minimum": 0.2612530589103699,
+                    "maximum": 0.44193148612976074,
+                    "coefficient_of_variation": 0.25652280121823706
+                },
+                "relative_l2_error": {
+                    "mean": 0.19054940591255823,
+                    "standard_deviation": 0.062419835175721174,
+                    "median": 0.22042648494243622,
+                    "minimum": 0.11880632489919662,
+                    "maximum": 0.23241540789604187,
+                    "coefficient_of_variation": 0.3275782198154173
+                },
+                "validation_loss": {
+                    "mean": 0.0044991509057581425,
+                    "standard_deviation": 0.0025472630104105857,
+                    "median": 0.005617314483970404,
+                    "minimum": 0.0015840488485991955,
+                    "maximum": 0.006296089384704828,
+                    "coefficient_of_variation": 0.5661652751301419
+                }
+            }
+        }
+    },
+    "prediction_error_distribution": {
+        "evaluation": {
+            "samples": 5000,
+            "seed": 314159,
+            "shared_independent_test_set": true,
+            "device": "cpu"
+        },
+        "metrics": [
+            "median_absolute_error",
+            "p90_absolute_error",
+            "p95_absolute_error",
+            "p99_absolute_error",
+            "max_absolute_error"
+        ],
+        "per_seed_results": [
+            {
+                "seed": 42,
+                "baseline": {
+                    "median_absolute_error": 0.04958665743470192,
+                    "p90_absolute_error": 0.11893288791179657,
+                    "p95_absolute_error": 0.14113470911979675,
+                    "p99_absolute_error": 0.17677563428878784,
+                    "max_absolute_error": 0.2962779402732849
+                },
+                "experiment_C_adaptive": {
+                    "median_absolute_error": 0.052295684814453125,
+                    "p90_absolute_error": 0.1345859169960022,
+                    "p95_absolute_error": 0.15794791281223297,
+                    "p99_absolute_error": 0.19226783514022827,
+                    "max_absolute_error": 0.35339027643203735
+                }
+            },
+            {
+                "seed": 2026,
+                "baseline": {
+                    "median_absolute_error": 0.026808978989720345,
+                    "p90_absolute_error": 0.06358177959918976,
+                    "p95_absolute_error": 0.07530970126390457,
+                    "p99_absolute_error": 0.09923483431339264,
+                    "max_absolute_error": 0.22455628216266632
+                },
+                "experiment_C_adaptive": {
+                    "median_absolute_error": 0.025966860353946686,
+                    "p90_absolute_error": 0.06473273783922195,
+                    "p95_absolute_error": 0.07819709926843643,
+                    "p99_absolute_error": 0.104616180062294,
+                    "max_absolute_error": 0.2612530589103699
+                }
+            },
+            {
+                "seed": 7,
+                "baseline": {
+                    "median_absolute_error": 0.05201583355665207,
+                    "p90_absolute_error": 0.13232822716236115,
+                    "p95_absolute_error": 0.15139688551425934,
+                    "p99_absolute_error": 0.1975031942129135,
+                    "max_absolute_error": 0.4281231462955475
+                },
+                "experiment_C_adaptive": {
+                    "median_absolute_error": 0.05122780054807663,
+                    "p90_absolute_error": 0.12538038194179535,
+                    "p95_absolute_error": 0.14656803011894226,
+                    "p99_absolute_error": 0.17990855872631073,
+                    "max_absolute_error": 0.44193148612976074
+                }
+            }
+        ]
+    },
+    "best_performing_configuration": {
+        "model": "baseline",
+        "selection_metric": "independent_prediction_metrics.mae",
+        "selection_rule": "lowest measured MAE; lower is better",
+        "measured_mae": 0.059088464826345444,
+        "epochs": 500,
+        "dataset_samples": 10000,
+        "training_seed": 42,
+        "loss_weights": {
+            "pde": 1.0,
+            "initial": 1.0,
+            "boundary": 1.0
+        },
+        "sampling_configuration": null
+    },
+    "findings": [
+        "The model comparison's lowest single-run independent MAE was 0.059088465 for baseline.",
+        "Across the recorded robustness seeds, baseline had the lower mean MAE (0.05088492 versus 0.051675066)."
+    ],
+    "limitations": [
+        "Robustness statistics are based on three training seeds.",
+        "The additional model comparison includes single-run results; it is not a multi-seed comparison for every configured model.",
+        "Prediction error distributions use the shared independent analytical test sample and do not establish performance on other data distributions.",
+        "The best-performing configuration is selected by one predefined metric and is not a statistical significance claim."
+    ],
+    "experiment_configuration": {
+        "robustness_training": {
+            "epochs": 500,
+            "learning_rate": 0.001,
+            "batch_size": 256,
+            "n_pde": 256,
+            "n_initial": 128,
+            "n_boundary": 128,
+            "dataset_samples": 10000,
+            "validation_fraction": 0.2,
+            "experiment_C": {
+                "n_pde_candidates": 1024,
+                "adaptive_fraction": 0.75
+            }
+        },
+        "robustness_evaluation": {
+            "reference": "Analytical heat-equation solution",
+            "samples": 5000,
+            "seed": 314159,
+            "shared_independent_test_set": true,
+            "device": "cpu"
+        },
+        "model_comparison_evaluation": {
+            "samples": 5000,
+            "seed": 2026,
+            "reference": "Analytical heat-equation solution"
+        }
+    }
+}
