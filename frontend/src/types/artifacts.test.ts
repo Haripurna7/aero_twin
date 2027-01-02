@@ -9,6 +9,7 @@ import {
   validateTemporalArtifact,
   validateTrainingHistory,
   validateThermalFieldArtifact,
+  validateInverseAnalysisArtifact,
 } from "./artifacts";
 import {
   datasetMetadataFixture,
@@ -278,5 +279,57 @@ describe("artifact validators", () => {
     const invalid = structuredClone(field);
     invalid.time_slices[1].absolute_error_k = [];
     expect(validateThermalFieldArtifact(invalid).success).toBe(false);
+  });
+
+  it("validates inverse diffusion recovery measurements and sensors", () => {
+    const sensors = Array.from({ length: 2 }, (_, index) => ({
+      sensor_id: `S${index + 1}`,
+      x: 0.1,
+      y: 0.2,
+      z: 0.3,
+      tau: 0.4,
+      clean_temperature: 0.5,
+      observed_temperature: 0.502,
+    }));
+    const artifact = {
+      project: "AeroTwin",
+      artifact: "inverse_diffusion_recovery",
+      reference: "Mock sensor data",
+      recovery: {
+        method: "Differentiable least-squares fitting",
+        seed: 2027,
+        sensor_count: 2,
+        noise_std_normalized: 0.002,
+        iterations: 300,
+        bootstrap_samples: 12,
+        initial_diffusion: 0.0015,
+        true_diffusion: 0.0030232183,
+        estimated_diffusion: 0.0029729358,
+        diffusion_absolute_error: 0.0000502825,
+        diffusion_relative_error: 0.0166,
+        uncertainty_std: 0.0000393592,
+        confidence_style: "bootstrap standard deviation",
+        sensor_mae: 0.0015,
+        sensor_rmse: 0.00186,
+      },
+      physical_parameters: {
+        rho: 4430,
+        cp: 560,
+        length_scale: 0.01,
+        time_scale: 0.1,
+        true_conductivity: 7.5,
+        estimated_conductivity: 7.375,
+        conductivity_relative_error: 0.0167,
+      },
+      loss_history: [0.1, 0.05, 0.01],
+      bootstrap_estimates: [0.0029, 0.0030],
+      sensors,
+    };
+
+    expect(validateInverseAnalysisArtifact(artifact).success).toBe(true);
+
+    const invalid = structuredClone(artifact);
+    invalid.sensors[0].observed_temperature = Number.NaN;
+    expect(validateInverseAnalysisArtifact(invalid).success).toBe(false);
   });
 });

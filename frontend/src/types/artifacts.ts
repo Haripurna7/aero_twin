@@ -337,6 +337,51 @@ export interface ThermalFieldArtifact {
   time_slices: ThermalFieldSlice[];
 }
 
+export interface SensorRecord {
+  sensor_id: string;
+  x: number;
+  y: number;
+  z: number;
+  tau: number;
+  clean_temperature: number;
+  observed_temperature: number;
+}
+
+export interface InverseAnalysisArtifact {
+  project: "AeroTwin";
+  artifact: "inverse_diffusion_recovery";
+  reference: string;
+  recovery: {
+    method: string;
+    seed: number;
+    sensor_count: number;
+    noise_std_normalized: number;
+    iterations: number;
+    bootstrap_samples: number;
+    initial_diffusion: number;
+    true_diffusion: number;
+    estimated_diffusion: number;
+    diffusion_absolute_error: number;
+    diffusion_relative_error: number;
+    uncertainty_std: number;
+    confidence_style: string;
+    sensor_mae: number;
+    sensor_rmse: number;
+  };
+  physical_parameters: {
+    rho: number;
+    cp: number;
+    length_scale: number;
+    time_scale: number;
+    true_conductivity: number;
+    estimated_conductivity: number;
+    conductivity_relative_error: number;
+  };
+  loss_history: number[];
+  bootstrap_estimates: number[];
+  sensors: SensorRecord[];
+}
+
 export function validateThermalFieldArtifact(
   value: unknown,
 ): ValidationResult<ThermalFieldArtifact> {
@@ -386,6 +431,70 @@ export function validateThermalFieldArtifact(
     success: true,
     data: value as unknown as ThermalFieldArtifact,
   };
+}
+
+export function validateInverseAnalysisArtifact(
+  value: unknown,
+): ValidationResult<InverseAnalysisArtifact> {
+  if (
+    !isRecord(value) ||
+    value.project !== "AeroTwin" ||
+    value.artifact !== "inverse_diffusion_recovery" ||
+    !isRecord(value.recovery) ||
+    !isRecord(value.physical_parameters) ||
+    !Array.isArray(value.loss_history) ||
+    !Array.isArray(value.bootstrap_estimates) ||
+    !Array.isArray(value.sensors)
+  ) {
+    return { success: false, message: "Inverse analysis metadata is missing or invalid." };
+  }
+
+  const recovery = value.recovery;
+  const finiteRecoveryKeys = [
+    "noise_std_normalized",
+    "initial_diffusion",
+    "true_diffusion",
+    "estimated_diffusion",
+    "diffusion_absolute_error",
+    "diffusion_relative_error",
+    "uncertainty_std",
+    "sensor_mae",
+    "sensor_rmse",
+  ];
+  if (
+    !finiteRecoveryKeys.every((key) =>
+      typeof recovery[key] === "number" &&
+      Number.isFinite(recovery[key]) &&
+      recovery[key] >= 0
+    ) ||
+    !isPositiveInteger(recovery.sensor_count) ||
+    !isPositiveInteger(recovery.iterations) ||
+    !isPositiveInteger(recovery.bootstrap_samples) ||
+    value.sensors.length !== recovery.sensor_count
+  ) {
+    return { success: false, message: "Inverse recovery measurements are incomplete or invalid." };
+  }
+
+  if (
+    !value.loss_history.every((item) => typeof item === "number" && Number.isFinite(item) && item >= 0) ||
+    !value.bootstrap_estimates.every((item) => typeof item === "number" && Number.isFinite(item) && item > 0)
+  ) {
+    return { success: false, message: "Inverse convergence or bootstrap values are invalid." };
+  }
+
+  for (const [index, sensor] of value.sensors.entries()) {
+    if (
+      !isRecord(sensor) ||
+      typeof sensor.sensor_id !== "string" ||
+      !["x", "y", "z", "tau", "clean_temperature", "observed_temperature"].every(
+        (key) => typeof sensor[key] === "number" && Number.isFinite(sensor[key]),
+      )
+    ) {
+      return { success: false, message: `Sensor record ${index + 1} is incomplete or invalid.` };
+    }
+  }
+
+  return { success: true, data: value as unknown as InverseAnalysisArtifact };
 }
 
 export type ValidationResult<T> =

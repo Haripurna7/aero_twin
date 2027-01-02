@@ -43,6 +43,10 @@ const artifacts = [
     "results/evaluations/baseline/ml_thermal_field.json",
     "dist/results/evaluations/baseline/ml_thermal_field.json",
   ],
+  [
+    "results/evaluations/baseline/inverse_analysis.json",
+    "dist/results/evaluations/baseline/inverse_analysis.json",
+  ],
 ];
 
 for (const [source, destination] of artifacts) {

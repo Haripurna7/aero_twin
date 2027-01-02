@@ -11,6 +11,7 @@ import {
 } from "./test/analysisFixtures";
 
 function artifactResponse(url: string) {
+  if (url.includes("inverse_analysis")) return inverseAnalysisFixture();
   if (url.includes("ml_thermal_field")) return thermalFieldFixture();
   if (url.includes("model_comparison")) return comparisonFixture();
   if (url.includes("robustness_summary")) return robustnessFixture();
@@ -161,6 +162,51 @@ function thermalFieldFixture() {
   };
 }
 
+function inverseAnalysisFixture() {
+  return {
+    project: "AeroTwin",
+    artifact: "inverse_diffusion_recovery",
+    reference: "Mock sensor data from the analytical heat solution",
+    recovery: {
+      method: "Differentiable least-squares fitting",
+      seed: 2027,
+      sensor_count: 64,
+      noise_std_normalized: 0.002,
+      iterations: 300,
+      bootstrap_samples: 12,
+      initial_diffusion: 0.0015,
+      true_diffusion: 0.0030232183166720413,
+      estimated_diffusion: 0.0029729357920587063,
+      diffusion_absolute_error: 0.000050282524613334996,
+      diffusion_relative_error: 0.016632118274768196,
+      uncertainty_std: 0.00003935921122937189,
+      confidence_style: "bootstrap standard deviation",
+      sensor_mae: 0.0015019889688119292,
+      sensor_rmse: 0.00186389428563416,
+    },
+    physical_parameters: {
+      rho: 4430,
+      cp: 560,
+      length_scale: 0.01,
+      time_scale: 0.1,
+      true_conductivity: 7.5,
+      estimated_conductivity: 7.3753,
+      conductivity_relative_error: 0.0166,
+    },
+    loss_history: [0.1, 0.05, 0.01],
+    bootstrap_estimates: [0.0029, 0.0030, 0.0031],
+    sensors: Array.from({ length: 64 }, (_, index) => ({
+      sensor_id: `S${String(index + 1).padStart(3, "0")}`,
+      x: 0.1,
+      y: 0.2,
+      z: 0.3,
+      tau: 0.4,
+      clean_temperature: 0.5,
+      observed_temperature: 0.502,
+    })),
+  };
+}
+
 describe("dashboard", () => {
   it("renders actual loaded comparison, robustness, temporal, and spatial results", async () => {
     vi.stubGlobal(
@@ -219,6 +265,9 @@ describe("dashboard", () => {
       "href",
       "#experiment-report",
     );
+    expect(await screen.findByRole("heading", { name: "Sensor-driven thermal recovery" })).toBeInTheDocument();
+    expect(screen.getByText("Inverse convergence")).toBeInTheDocument();
+    expect(screen.getByText("Mock sensor measurements")).toBeInTheDocument();
   }, 15000);
 
   it("shows a clear missing-artifact state without metric fallbacks", async () => {

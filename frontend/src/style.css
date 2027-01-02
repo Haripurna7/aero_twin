@@ -284,6 +284,30 @@ td:first-child { color: #34445a; font-weight: 600; }
 .thermal-field-status strong { color: #3568a9; font-size: 11px; }
 .thermal-field-status small { color: #7d8da3; font-size: 8px; line-height: 1.4; }
 .thermal-field-error { background: #fff7f3; border-color: #f1dfd5; }
+.inverse-metrics { margin-top: 14px; }
+.inverse-metric-card { min-height: 112px; }
+.inverse-metric-card .metric-card-icon.tone-blue { color: #316ce0; background: #edf3ff; }
+.inverse-metric-card .metric-card-icon.tone-teal { color: #168a83; background: #e8f7f4; }
+.inverse-metric-card .metric-card-icon.tone-violet { color: #8056d7; background: #f3efff; }
+.inverse-metric-card .tone-blue,
+.inverse-metric-card .tone-teal,
+.inverse-metric-card .tone-violet { display: grid; }
+.inverse-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(230px, .45fr); gap: 13px; margin-top: 13px; }
+.inverse-loss-panel { min-width: 0; }
+.inverse-chart { height: 250px; padding: 6px 12px 12px 4px; }
+.inverse-method-panel { padding-bottom: 14px; }
+.inverse-method-panel .panel-heading > svg { color: #8056d7; }
+.inverse-details { display: grid; margin: 12px 16px 0; }
+.inverse-details div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #eff2f6; }
+.inverse-details dt { color: #8794a7; font-size: 9px; }
+.inverse-details dd { margin: 0; color: #40516a; font-size: 10px; font-weight: 700; }
+.inverse-confidence { margin: 12px 16px 0; color: #7d8ba0; font-size: 9px; line-height: 1.55; }
+.inverse-sensor-panel { margin-top: 13px; overflow: hidden; }
+.inverse-sensor-heading { align-items: flex-end; padding-bottom: 10px; }
+.inverse-sensor-heading label { display: grid; gap: 5px; color: #8794a6; font-size: 8px; font-weight: 700; }
+.inverse-sensor-heading select { min-height: 32px; padding: 0 8px; color: #394a61; background: #fff; border: 1px solid #dfe5ee; border-radius: 6px; font: inherit; }
+.inverse-table-wrap { overflow-x: auto; border-top: 1px solid #edf1f5; }
+.inverse-table { min-width: 640px; }
 
 @media (max-width: 1120px) {
   .sidebar { width: 220px; }
@@ -293,6 +317,7 @@ td:first-child { color: #34445a; font-weight: 600; }
   .metric-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .thermal-twin-grid { grid-template-columns: 1fr; }
   .thermal-canvas-panel { height: 390px; }
+  .inverse-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .sidebar { width: 62px; align-items: center; padding: 17px 7px; }

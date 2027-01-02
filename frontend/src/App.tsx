@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   Clock3,
   FileText,
+  SlidersHorizontal,
 } from "lucide-react";
 import { ArtifactPanel, type AsyncValue } from "./components/ArtifactPanel";
 import { MetricCard } from "./components/MetricCard";
@@ -27,6 +28,7 @@ import {
   loadExperimentReport,
   loadPredictionErrorDistribution,
   loadTrainingHistory,
+  loadInverseAnalysis,
 } from "./services/artifactService";
 import type {
   DatasetMetadataArtifact,
@@ -37,11 +39,13 @@ import type {
   SpatialArtifact,
   TemporalArtifact,
   TrainingHistoryArtifact,
+  InverseAnalysisArtifact,
 } from "./types/artifacts";
 
 type SectionId =
   | "overview"
   | "thermal-twin"
+  | "inverse-analysis"
   | "comparison"
   | "robustness"
   | "temporal"
@@ -59,6 +63,11 @@ const ComparisonSection = lazy(() =>
 const ThermalTwinSection = lazy(() =>
   import("./components/ThermalTwinSection").then((module) => ({
     default: module.ThermalTwinSection,
+  })),
+);
+const InverseAnalysisSection = lazy(() =>
+  import("./components/InverseAnalysisSection").then((module) => ({
+    default: module.InverseAnalysisSection,
   })),
 );
 const RobustnessSection = lazy(() =>
@@ -123,6 +132,9 @@ function useArtifactData() {
   const [experimentReport, setExperimentReport] = useState<
     AsyncValue<ExperimentReportArtifact>
   >({ status: "loading" });
+  const [inverse, setInverse] = useState<
+    AsyncValue<InverseAnalysisArtifact>
+  >({ status: "loading" });
 
   useEffect(() => {
     let active = true;
@@ -134,6 +146,7 @@ function useArtifactData() {
     setTraining({ status: "loading" });
     setPredictionErrors({ status: "loading" });
     setExperimentReport({ status: "loading" });
+    setInverse({ status: "loading" });
 
     const load = <T,>(
       loader: () => Promise<T>,
@@ -170,6 +183,11 @@ function useArtifactData() {
       setExperimentReport,
       "Unable to load experiment report.",
     );
+    load(
+      loadInverseAnalysis,
+      setInverse,
+      "Unable to load inverse thermal analysis.",
+    );
 
     return () => {
       active = false;
@@ -185,6 +203,7 @@ function useArtifactData() {
     training,
     predictionErrors,
     experimentReport,
+    inverse,
     reload: () => setRefreshKey((key) => key + 1),
   };
 }
@@ -198,6 +217,7 @@ function OverviewSection({
   training,
   predictionErrors,
   experimentReport,
+  inverse,
   onRetry,
 }: {
   comparison: AsyncValue<ModelComparisonArtifact>;
@@ -208,6 +228,7 @@ function OverviewSection({
   training: AsyncValue<TrainingHistoryArtifact>;
   predictionErrors: AsyncValue<PredictionErrorDistributionArtifact>;
   experimentReport: AsyncValue<ExperimentReportArtifact>;
+  inverse: AsyncValue<InverseAnalysisArtifact>;
   onRetry: () => void;
 }) {
   const comparisonData =
@@ -223,6 +244,7 @@ function OverviewSection({
     training,
     predictionErrors,
     experimentReport,
+    inverse,
   ].filter((artifact) => artifact.status === "ready").length;
 
   return (
@@ -235,7 +257,7 @@ function OverviewSection({
         </div>
         <span className="availability-chip">
           <span className="availability-dot" />
-          {artifactCount}/8 artifacts available
+          {artifactCount}/9 artifacts available
         </span>
       </div>
 
@@ -393,6 +415,19 @@ function OverviewSection({
                 </div>
               )}
             </ArtifactPanel>
+            <ArtifactPanel
+              state={inverse}
+              artifactName="inverse thermal analysis"
+              onRetry={onRetry}
+            >
+              {() => (
+                <div className="source-row">
+                  <span className="source-file-icon"><SlidersHorizontal size={16} /></span>
+                  <span><strong>Inverse thermal analysis</strong><small>results/evaluations/baseline/inverse_analysis.json</small></span>
+                  <span className="source-ready"><CheckCircle2 size={16} /> Loaded</span>
+                </div>
+              )}
+            </ArtifactPanel>
           </div>
         </div>
         <aside className="panel overview-note">
@@ -409,6 +444,7 @@ function OverviewSection({
 const NAV_ITEMS: { id: SectionId; label: string; icon: typeof Activity }[] = [
   { id: "overview", label: "Overview", icon: Gauge },
   { id: "thermal-twin", label: "3D thermal twin", icon: Grid3X3 },
+  { id: "inverse-analysis", label: "Inverse analysis", icon: SlidersHorizontal },
   { id: "comparison", label: "Model comparison", icon: BarChart3 },
   { id: "robustness", label: "Robustness analysis", icon: ShieldCheck },
   { id: "temporal", label: "Temporal analysis", icon: Clock3 },
@@ -429,6 +465,7 @@ export default function App() {
     training,
     predictionErrors,
     experimentReport,
+    inverse,
     reload,
   } = useArtifactData();
   const [activeSection, setActiveSection] = useState<SectionId>("overview");
@@ -496,10 +533,14 @@ export default function App() {
             training={training}
             predictionErrors={predictionErrors}
             experimentReport={experimentReport}
+            inverse={inverse}
             onRetry={reload}
           />
           <Suspense fallback={<div className="artifact-state">Preparing 3D thermal twin…</div>}>
             <ThermalTwinSection />
+          </Suspense>
+          <Suspense fallback={<div className="artifact-state">Preparing inverse analysis…</div>}>
+            <InverseAnalysisSection state={inverse} onRetry={reload} />
           </Suspense>
           <Suspense fallback={<div className="artifact-state">Preparing chart view…</div>}>
             <ComparisonSection state={comparison} onRetry={reload} />

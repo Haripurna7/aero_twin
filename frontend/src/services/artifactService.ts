@@ -8,6 +8,7 @@ import {
   validateTemporalArtifact,
   validateTrainingHistory,
   validateThermalFieldArtifact,
+  validateInverseAnalysisArtifact,
   type DatasetMetadataArtifact,
   type ExperimentReportArtifact,
   type ModelComparisonArtifact,
@@ -17,6 +18,7 @@ import {
   type TemporalArtifact,
   type TrainingHistoryArtifact,
   type ThermalFieldArtifact,
+  type InverseAnalysisArtifact,
   type ValidationResult,
 } from "../types/artifacts";
 
@@ -33,6 +35,8 @@ export const ARTIFACT_URLS = {
     "/results/dashboard/experiment_analysis/experiment_report.json",
   thermalField:
     "/results/evaluations/baseline/ml_thermal_field.json",
+  inverse:
+    "/results/evaluations/baseline/inverse_analysis.json",
 } as const;
 
 export type ArtifactErrorKind = "missing" | "network" | "invalid";
@@ -180,6 +184,16 @@ export function loadThermalField(
   return loadJsonArtifact(
     ARTIFACT_URLS.thermalField,
     validateThermalFieldArtifact,
+    request,
+  );
+}
+
+export function loadInverseAnalysis(
+  request: typeof fetch = fetch,
+): Promise<InverseAnalysisArtifact> {
+  return loadJsonArtifact(
+    ARTIFACT_URLS.inverse,
+    validateInverseAnalysisArtifact,
     request,
   );
 }
